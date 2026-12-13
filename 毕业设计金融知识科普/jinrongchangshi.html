@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<!-- 文件名：jinrongchangshi.html -->
+<!-- 功能描述：金融科普网站金融常识页，包含页面横幅、左侧正文（什么是金融、
+             金融在经济生活中的作用、金融市场的分类）、右侧边栏、页脚 -->
+
+
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <title>金融知识科普网 - 金融常识</title>
+    <!-- 浏览器标签页上的logo 图标 、`rel="icon"`：代表这个外部的资源是网页图标-->
+    <link rel="icon" href="images/logotubiao.png">
+    <!-- 引入本页对应的CSS（相对路径）：本页全部样式都集中在这一个文件里 -->
+    <link rel="stylesheet" href="css/jinrongchangshi.css">
+</head>
+
+<body>
+
+    <!-- ==================== 顶部头部（固定定位） ==================== -->
+    <!-- 头部区域用 <header>、导航用 <nav>
+         <header> 就是"页面的头部区域"、<nav> 就是"导航区域"。用这些
+         看名字就懂的标签，网页结构对浏览器、对对读代码的人都更清楚。
+         整条头部用 CSS 固定定位钉在窗口顶部，页面滚动时始终可见。 -->
+    <header class="dingbu">
+
+        <!-- 第一行：logo、网站名称、宣传语 -->
+        <div class="dingbu-shang">
+            <!-- clearfix 是干吗的：
+                 这一行里 logo、网站名、宣传语都用了 float，这些小东西
+                 一“飘”起来，外面的父盒子就量不出它们有多高、自己缩没了。
+                 给父盒子加上 class="clearfix"，高度就能重新撑起来，
+                 免得下面的导航栏顶上来。 -->
+            <div class="banxin clearfix">
+                <!-- 网站 logo：使用 images 目录下的 logo 图标 -->
+                <img class="logo" src="images/logotubiao.png" alt="金融知识科普网logo" width="58" height="58">
+                <!-- 网站名称：全站唯一的 h1（一个页面只应有一个 h1，表示页面主标题） -->
+                <h1 class="wangzhanming">金融知识科普网</h1>
+                <!-- 网站宣传语：让它靠右站，贴到最右边 -->
+                <p class="xuanchuanyu">普及金融知识 · 提升金融素养 · 防范金融风险</p>
+            </div>
+        </div>
+
+        <!-- 第二行：主导航栏，包含全部 15 个页面的链接。
+             当前页面对应的菜单项由本页 JavaScript 自动加高亮类，HTML 里不用手写 -->
+        <nav class="daohang">
+            <!-- 外层再套一个版心，让 15 个菜单项和下面正文保持左右对齐 -->
+            <div class="banxin clearfix">
+                <!-- 导航就是一串链接，用 <ul><li> 的清单来装最顺手；
+                     每个 <li> 加上 float: left 之后，就从竖着排变成横向一行。 -->
+                <ul class="clearfix">
+                    <li><a href="shouye.html">首页</a></li>
+                    <li><a href="jinrongchangshi.html">金融常识</a></li>
+                    <li><a href="chuxulicai.html">储蓄理财</a></li>
+                    <li><a href="xinyongka.html">信用卡</a></li>
+                    <li><a href="daikuan.html">贷款</a></li>
+                    <li><a href="baoxian.html">保险</a></li>
+                    <li><a href="jijin.html">基金</a></li>
+                    <li><a href="gupiao.html">股票</a></li>
+                    <li><a href="zhaiquan.html">债券</a></li>
+                    <li><a href="waihui.html">外汇</a></li>
+                    <li><a href="fengxianfangfan.html">风险防范</a></li>
+                    <li><a href="zhengxin.html">个人征信</a></li>
+                    <li><a href="shuzihuobi.html">数字货币</a></li>
+                    <li><a href="jinrongfagui.html">金融法规</a></li>
+                    <li><a href="guanyuwomen.html">关于我们</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- ==================== 页面主体 ==================== -->
+    <!-- <main> 是 HTML 自带的一个标签，专门表示"页面主要内容"。
+         用 main 而不用普通 div，是为了让浏览器、搜索爬虫、读屏软件
+         一看就知道"这块是正文、不是导航也不是页脚"，结构更清楚。 -->
+    <main>
+
+        <!-- ---------- 页面横幅：栏目名称 + 副标题 + 面包屑 ---------- -->
+    <!-- <section> 也是 HTML 自带的标签，表示一个独立的内容区块。
+         这里放的是每页顶部那块深蓝渐变的"栏目横幅"：
+         大标题 + 一句副标题 + 面包屑导航。 -->
+        <section class="yemiantou">
+            <!-- 版心容器 .banxin：宽度固定 1200px 且水平居中（样式见 _base.css），
+                 保证横幅里的文字左右对齐、不会忽宽忽窄。 -->
+            <div class="banxin">
+                <h1>金融常识</h1>
+                <p>弄清楚金融是什么、有什么作用、由哪些部分构成</p>
+                <!-- 面包屑导航：像"面包屑路标"一样，告诉用户当前处在网站的哪个栏目，
+                     并提供一个能一键回到首页的链接（&gt; 是大于号的转义字符，显示成 >）。 -->
+                <div class="mianbaoxie">
+                    <a href="shouye.html">首页</a> &gt; 金融常识
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- 内容区：左侧正文 + 右侧边栏 ---------- -->
+        <!-- 这一层 .neirong 负责给内容区整体上下留白，把横幅和页脚隔开。 -->
+        <div class="neirong">
+    <!-- .banxin 版心居中；同时挂上 clearfix 类
+         （里面左右两栏都靠左/靠右横着排，clearfix 用来把父盒子的高度重新撑开，
+         原理见 _base.css 里的 .clearfix::after 注释）。 -->
+            <div class="banxin clearfix">
+
+                <!-- ========== 左侧主内容 ========== -->
+    <!-- <article> 是 HTML 自带标签，表示一篇独立的正文内容。
+         它靠左横着排、宽 830px，是页面左侧那块白色卡片。 -->
+                <article class="zhuneirong">
+
+                    <!-- 顶部快捷跳转。
+                         本页正文有三小节，篇幅不短。与其让人一路往下滚着找，
+                         不如在最上面放几个小按钮，点一下就跳到对应小节。
+                         每个按钮的 href 写的是 #jiaoyi 这种"井号加名字"，
+                         只要下面某个标题的 id 也叫 jiaoyi，浏览器就会自己滚过去，
+                         这一步不需要写任何脚本。 -->
+                    <div class="kuaijie">
+                        <span>本节速览</span>
+                        <a href="#shenmeshi">什么是金融</a>
+                        <a href="#zuoyong">在生活中的作用</a>
+                        <a href="#fenlei">市场的分类</a>
+                    </div>
+
+                    <!-- 小节一 -->
+                    <!-- <h2> 二级标题，class 用 .tongyibiaoti 套上统一的金色竖线样式。
+                         标题文字"一、什么是金融"是这一小节的题目，下面正文围绕它展开。 -->
+                    <h2 class="tongyibiaoti" id="shenmeshi">一、什么是金融</h2>
+                    <!-- .zhengwen 是正文容器，里面的 <p> 段落会自动首行缩进两个汉字
+                         （text-indent: 2em，样式见 _content.css）。
+                         <strong> 包裹的词语会被加粗并加深颜色，用来强调关键词。 -->
+                    <div class="zhengwen">
+                        <p>金融，简单地说就是<strong>资金的融通</strong>，也就是钱在不同的人、不同的机构之间流动的过程。手里暂时用不完钱的人把钱存进银行，需要用钱的人再从银行借出来，资金就从“有余”的一方流向了“不足”的一方，这个流动的全过程就是金融。</p>
+                        <p>围绕资金的流动，会自然产生三类东西：一是<strong>金融机构</strong>，比如银行、保险公司、证券公司、基金公司；二是<strong>金融工具</strong>，比如存款、贷款、债券、股票、保险单；三是<strong>金融市场和规则</strong>，也就是这些工具在哪儿买卖、按什么规矩买卖。这三样加在一起，就构成了一国的金融体系。</p>
+                        <p>金融要解决的核心问题有三个：第一，<strong>把钱聚集起来</strong>，把千家万户分散的小额资金汇集成可以办大事的大额资金；第二，<strong>让资金在时间和空间上跨越</strong>，今天的钱可以留给明天用，一个地方的钱可以调到另一个地方用；第三，<strong>给资金定价</strong>，通过利率、汇率、股价这些“价格”信号，告诉资金应该流向哪里、不该流向哪里。</p>
+                    </div>
+
+                    <!-- 小节二 -->
+                    <h2 class="tongyibiaoti" id="zuoyong">二、金融在经济生活中的作用</h2>
+                    <div class="zhengwen">
+                        <p>金融不是遥不可及的高深学问，它渗透在每个人的日常生活里。从工资卡里的活期存款，到手机上的扫码支付，再到买房时的按揭贷款，背后都是金融在运转。概括起来，金融主要有以下五个作用。</p>
+                    </div>
+    <!-- 无序列表 .liebiao：用来并列展示"五个作用"。
+         圆点由 CSS 在每项前面自动画成金色（见 _content.css .liebiao li::before），
+         所以这里 <li> 里只需写文字内容。 -->
+                    <ul class="liebiao">
+                        <li><strong>融通资金：</strong>把社会上闲置的资金集中起来，输送给需要资金的企业和个人，让储蓄转化为投资，提高整个社会的资金使用效率。</li>
+                        <li><strong>支付结算：</strong>通过银行账户、银行卡、移动支付等工具，让钱能够在不同人之间安全、快速地转移，一手交钱一手交货不再需要携带现金。</li>
+                        <li><strong>风险管理：</strong>通过保险、期货、期权等工具，把个人和企业面临的意外风险分摊到更多人身上，降低单个人承受的损失。</li>
+                        <li><strong>信息与价格发现：</strong>金融市场每天产生的利率、股价、汇率，集中反映了大量买卖双方对未来的判断，为资源配置提供了参考依据。</li>
+                        <li><strong>宏观调控的传导渠道：</strong>中央银行通过调整利率、存款准备金率等手段影响金融市场，进而影响企业和居民的行为，实现稳定物价、促进增长的目标。</li>
+                    </ul>
+
+                    <!-- 小节三 -->
+                    <h2 class="tongyibiaoti" id="fenlei">三、金融市场的分类</h2>
+                    <div class="zhengwen">
+                        <p>金融市场是资金供求双方进行交易的场所。按照不同的标准，可以把金融市场划分为不同的类型，下面这张表按最常见的三种划分方式做了整理。</p>
+                    </div>
+                    <!-- 表格 .biaoge：用 <thead> 放表头、<tbody> 放数据行，
+                         边框合并成单线（border-collapse，见 _content.css）。
+                         第一列单元格带 class="shuyu-ming"，会被加粗成"索引列"。 -->
+                    <table class="biaoge">
+                        <caption>表 1　金融市场的主要分类方式</caption>
+                        <thead>
+                            <tr>
+                                <th>划分标准</th>
+                                <th>类型</th>
+                                <th>主要特点</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="shuyu-ming">按期限长短</td>
+                                <td>货币市场</td>
+                                <td>融资期限在一年以内，资金周转快、风险低，如同业拆借、票据贴现</td>
+                            </tr>
+                            <tr>
+                                <td class="shuyu-ming">按期限长短</td>
+                                <td>资本市场</td>
+                                <td>融资期限在一年以上，主要用于长期投资，如股票市场、债券市场</td>
+                            </tr>
+                            <tr>
+                                <td class="shuyu-ming">按交易工具</td>
+                                <td>债券、股票、外汇、保险、黄金市场</td>
+                                <td>按交易的金融产品种类划分，不同市场的规则和参与者差别较大</td>
+                            </tr>
+                            <tr>
+                                <td class="shuyu-ming">按发行与流通</td>
+                                <td>一级市场（发行市场）</td>
+                                <td>新发行的证券第一次从发行者手中转到投资者手中，也叫初级市场</td>
+                            </tr>
+                            <tr>
+                                <td class="shuyu-ming">按发行与流通</td>
+                                <td>二级市场（流通市场）</td>
+                                <td>已发行的证券在投资者之间相互转让，如证券交易所，提供流动性</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </article>
+
+                <!-- ========== 右侧边栏 ========== -->
+    <!-- <aside> 是 HTML 自带标签，表示"正文旁边的辅助内容"（侧边栏）。
+         它靠右横着排、宽 340px，且用了会跟着滚动吸住的定位 sticky（见 _content.css .cebian），
+         页面往下滚时它会"吸"在固定导航下方一路陪着正文。 -->
+                <aside class="cebian">
+
+                    <!-- 边栏卡片一：相关推荐 -->
+                    <!-- .cebian-ka 是白色圆角卡片。里面放一个 .cebian-liebiao 链接列表，
+                         每条链接右侧留位画金色小圆点（见 _content.css .cebian-liebiao a::before），
+                         鼠标悬停时链接右移并变金色。 -->
+                    <div class="cebian-ka">
+                        <h3>相关知识点推荐</h3>
+                        <ul class="cebian-liebiao">
+                            <li><a href="chuxulicai.html">储蓄与理财：钱放哪里更合适</a></li>
+                            <li><a href="xinyongka.html">信用卡：先消费后还款的工具</a></li>
+                            <li><a href="daikuan.html">贷款：提前用上明天的钱</a></li>
+                            <li><a href="jijin.html">基金：把钱交给专业的人打理</a></li>
+                            <li><a href="fengxianfangfan.html">风险防范：守住自己的钱袋子</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 边栏卡片二：提示框 -->
+                    <!-- .cebian-tishi 是深蓝渐变底的"小贴士"卡片，
+                         用来放一句总结性的提示文字，和白色卡片形成视觉对比。 -->
+                    <div class="cebian-tishi">
+                        <h3>一句话记住金融</h3>
+                        <p>金融的本质是<strong>跨时间、跨空间地调配资金</strong>。凡是涉及“今天的钱和明天的钱”、“我的钱和你的钱”的事情，背后都有金融的影子。</p>
+                    </div>
+
+                    <!-- 边栏卡片三：术语速查 -->
+                    <!-- <dl> 是"描述列表"，专门做"术语 + 解释"的成对排版：
+                         <dt> 放术语名，<dd> 放对应解释，比表格更轻、比段落更清楚。
+                         class="cebian-dingyi" 负责这套术语列表在边栏里的小号字号样式。 -->
+                    <div class="cebian-ka">
+                        <h3>术语速查</h3>
+                        <dl class="cebian-dingyi">
+                            <dt>利率</dt>
+                            <dd>借用资金的价格，通常用百分比表示，是金融市场上最重要的价格信号。</dd>
+                            <dt>信用</dt>
+                            <dd>借了钱能不能按时还的信誉。信用好，借钱更容易、成本更低。</dd>
+                            <dt>本金</dt>
+                            <dd>最初投入或借出的那笔钱，利息就是按本金计算出来的。</dd>
+                            <dt>收益</dt>
+                            <dd>投资一段时间后赚到的钱，可能是利息、红利，也可能是买卖差价。</dd>
+                        </dl>
+                    </div>
+
+                </aside>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <!-- 页脚用 <footer>
+         <footer> 就是"页面的页脚区域"，放的是版权、联系方式、辅助链接
+         这类每个页面都有的收尾内容，比用 <div> 更清楚。 -->
+    <footer class="yejiao">
+        <div class="banxin">
+
+            <!-- 页脚三栏内容：三个栏目各占 1/3、都靠左站，排成一行三列 -->
+            <div class="clearfix">
+
+                <!-- 第一栏：基础知识（放基础类栏目的快捷入口） -->
+                <div class="yefoot-lie">
+                    <h3>基础知识</h3>
+                    <a href="jinrongchangshi.html">金融常识</a>
+                    <a href="chuxulicai.html">储蓄与理财</a>
+                    <a href="xinyongka.html">信用卡知识</a>
+                    <a href="daikuan.html">贷款知识</a>
+                    <a href="baoxian.html">保险知识</a>
+                </div>
+
+                <!-- 第二栏：投资与防范（放投资类和风险防范栏目的入口） -->
+                <div class="yefoot-lie">
+                    <h3>投资与防范</h3>
+                    <a href="jijin.html">基金知识</a>
+                    <a href="gupiao.html">股票知识</a>
+                    <a href="zhaiquan.html">债券知识</a>
+                    <a href="waihui.html">外汇知识</a>
+                    <a href="fengxianfangfan.html">金融风险防范</a>
+                </div>
+
+                <!-- 第三栏：关于本站（放制作信息） -->
+                <div class="yefoot-lie">
+                    <h3>关于本站</h3>
+                    <p>制作人：赵志浩</p>
+                    <p>指导教师：刘志静</p>
+                    <p>石家庄邮电职业技术学院</p>
+                    <p>计算机应用技术（金融信息技术方向）</p>
+                </div>
+
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="banquan">
+                <p>版权所有 &copy; 2026 金融知识科普网　赵志浩保留所有权利</p>
+                <p>本站内容仅用于金融知识普及与教学演示，部分数据有所偏差。</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 引入本页脚本（相对路径）：本页全部 JavaScript 都集中在这一个文件里 -->
+    <script src="js/jinrongchangshi.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<!-- 文件名：daikuan.html -->
+<!-- 功能描述：金融科普网站贷款知识页，包含页面横幅、贷款种类卡片、利率类型说明、
+             等额本息与等额本金对比、贷款申请流程、月供试算器、页脚 -->
+
+
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <title>金融知识科普网 - 贷款</title>
+    <!-- 浏览器标签页上的logo 图标 、`rel="icon"`：代表这个外部的资源是网页图标-->
+    <link rel="icon" href="images/logotubiao.png">
+    <!-- 引入本页对应的CSS（相对路径）：本页全部样式都集中在这一个文件里 -->
+    <link rel="stylesheet" href="css/daikuan.css">
+</head>
+
+<body>
+
+    <!-- ==================== 顶部头部（固定定位） ==================== -->
+    <!-- 头部区域用 <header>、导航用 <nav>
+         <header> 就是"页面的头部区域"、<nav> 就是"导航区域"。用这些
+         看名字就懂的标签，网页结构对浏览器、对对读代码的人都更清楚。
+         整条头部用 CSS 固定定位钉在窗口顶部，页面滚动时始终可见。 -->
+    <header class="dingbu">
+
+        <!-- 第一行：logo、网站名称、宣传语 -->
+        <div class="dingbu-shang">
+            <!-- clearfix 是干吗的：
+                 这一行里 logo、网站名、宣传语都用了 float，这些小东西
+                 一“飘”起来，外面的父盒子就量不出它们有多高、自己缩没了。
+                 给父盒子加上 class="clearfix"，高度就能重新撑起来，
+                 免得下面的导航栏顶上来。 -->
+            <div class="banxin clearfix">
+                <!-- 网站 logo：使用 images 目录下的 logo 图标 -->
+                <img class="logo" src="images/logotubiao.png" alt="金融知识科普网logo" width="58" height="58">
+                <!-- 网站名称：全站唯一的 h1（一个页面只应有一个 h1，表示页面主标题） -->
+                <h1 class="wangzhanming">金融知识科普网</h1>
+                <!-- 网站宣传语：让它靠右站，贴到最右边 -->
+                <p class="xuanchuanyu">普及金融知识 · 提升金融素养 · 防范金融风险</p>
+            </div>
+        </div>
+
+        <!-- 第二行：主导航栏，包含全部 15 个页面的链接。
+             当前页面对应的菜单项由本页 JavaScript 自动加高亮类，HTML 里不用手写 -->
+        <nav class="daohang">
+            <!-- 外层再套一个版心，让 15 个菜单项和下面正文保持左右对齐 -->
+            <div class="banxin clearfix">
+                <!-- 导航就是一串链接，用 <ul><li> 的清单来装最顺手；
+                     每个 <li> 加上 float: left 之后，就从竖着排变成横向一行。 -->
+                <ul class="clearfix">
+                    <li><a href="shouye.html">首页</a></li>
+                    <li><a href="jinrongchangshi.html">金融常识</a></li>
+                    <li><a href="chuxulicai.html">储蓄理财</a></li>
+                    <li><a href="xinyongka.html">信用卡</a></li>
+                    <li><a href="daikuan.html">贷款</a></li>
+                    <li><a href="baoxian.html">保险</a></li>
+                    <li><a href="jijin.html">基金</a></li>
+                    <li><a href="gupiao.html">股票</a></li>
+                    <li><a href="zhaiquan.html">债券</a></li>
+                    <li><a href="waihui.html">外汇</a></li>
+                    <li><a href="fengxianfangfan.html">风险防范</a></li>
+                    <li><a href="zhengxin.html">个人征信</a></li>
+                    <li><a href="shuzihuobi.html">数字货币</a></li>
+                    <li><a href="jinrongfagui.html">金融法规</a></li>
+                    <li><a href="guanyuwomen.html">关于我们</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- ==================== 页面主体 ==================== -->
+    <!-- <main> 就是页面里"主要内容"那一块。 -->
+    <main>
+
+        <!-- ---------- 页面横幅 ---------- -->
+        <!-- <section> 独立区块：顶部深蓝渐变的栏目横幅。 -->
+        <section class="yemiantou">
+            <!-- .banxin 版心：1200px 宽、水平居中。 -->
+            <div class="banxin">
+                <h1>贷款知识</h1>
+                <p>借来的钱迟早要还，先算清楚要还多少</p>
+                <!-- 面包屑导航：&gt; 显示成大于号 >，标明当前栏目位置。 -->
+                <div class="mianbaoxie">
+                    <a href="shouye.html">首页</a> &gt; 贷款知识
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- 内容区：一摞分开的白卡片 ---------- -->
+        <!-- 本页不再左右分栏，改成"一张卡片讲一件事"：
+             每个小节单独一张白卡片，竖着摞下来，卡片之间留缝，
+             页面就像被切成一段一段的，扫读的时候容易停在某一段。
+             试算器单独做成最上面的一张深色宽卡，先让人算，再看正文。 -->
+        <div class="neirong">
+            <div class="banxin">
+
+                <div class="duan duan-suanqi">
+                    <div class="duan-shuo">
+                        <h2>先算月供，再决定借多少</h2>
+                        <p>同样的金额和期限，等额本息每月一样多，等额本金先多后少。改几个数试一下，两种方式的差别会立刻显出来。</p>
+
+                        <!-- 两种还款方式各写一句人话。
+                             右边试算器比较高，左边光两行字会空出一大块，
+                             把这两句放这儿正好填上，也让人先有个大概印象。 -->
+                        <div class="fangshi-duibi clearfix">
+
+                            <div class="fangshi">
+                                <h3>等额本息</h3>
+                                <p>每个月还的钱一样多，方便记账；代价是算下来总利息多付一些。</p>
+                            </div>
+
+                            <div class="fangshi">
+                                <h3>等额本金</h3>
+                                <p>第一个月还得最多，之后每月递减；本金还得快，总利息省一些。</p>
+                            </div>
+
+                        </div>
+
+                        <!-- 月供占收入多少算合适，用一条三段的横条表示。
+                             光写"别超过一半"是句空话，画成三个区间，
+                             读者对着自己的情况一放就知道在哪一段。 -->
+                        <div class="hongxian">
+                            <p>月供占家庭月收入的比例</p>
+                            <div class="hongxian-tiao clearfix">
+                                <span class="hongxian-kuai qing">30% 以内<br>轻松</span>
+                                <span class="hongxian-kuai jin">30%~50%<br>偏紧</span>
+                                <span class="hongxian-kuai xian">50% 以上<br>危险</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 月供试算器：点击选项卡可在两种还款方式之间切换 -->
+                    <!-- .suanqi 试算器卡片外观（见本页 extra.css）。 -->
+                    <div class="suanqi">
+                        <h3>房贷月供试算器</h3>
+
+                        <!-- 选项卡：两个标签切换还款方式，当前选中的加 on 类高亮 -->
+                        <!-- .tab-biaoqian 是选项卡容器；两个 <a> 各占一半宽。
+                             href="javascript:;" 表示"点了不跳转到别的页面"，
+                             点击行为交给 extra.js 用 onclick 处理（切换还款方式）。 -->
+                        <div class="tab-biaoqian clearfix">
+                            <a class="on" id="tabdengxi" href="javascript:;">等额本息</a>
+                            <a id="tabdengjin" href="javascript:;">等额本金</a>
+                        </div>
+
+                        <div class="suanqi-hang">
+                            <label for="daikuanjine">贷款金额（万元）</label>
+                            <!-- 注意这里单位是"万元"，脚本里会先乘 10000 换成元。 -->
+                            <input class="suanqi-shuru" id="daikuanjine" type="text" value="100">
+                        </div>
+
+                        <div class="suanqi-hang">
+                            <label for="daikuanlilv">年利率（%）</label>
+                            <input class="suanqi-shuru" id="daikuanlilv" type="text" value="3.6">
+                        </div>
+
+                        <div class="suanqi-hang">
+                            <label for="daikuannianxian">贷款年限（年）</label>
+                            <input class="suanqi-shuru" id="daikuannianxian" type="text" value="30">
+                        </div>
+
+                        <!-- 计算按钮：type="button" 普通按钮，onclick 由 extra.js 绑定到 jisuanYuegong。 -->
+                        <button class="suanqi-anniu" id="yuegonganniu" type="button">开始试算</button>
+
+                        <!-- 结果区：由脚本通过 innerHTML 动态写入；初始放一句提示。 -->
+                        <div class="suanqi-jieguo" id="yuegongjieguo">当前按“等额本息”计算，点击选项卡可切换方式。</div>
+                    </div>
+                </div>
+
+                <div class="duan">
+                    <h2 class="tongyibiaoti">一、贷款的种类</h2>
+                    <!-- .zhengwen 正文容器：<p> 首行缩进两格；<strong> 加粗加深关键词。 -->
+                    <div class="zhengwen">
+                        <p>贷款是银行或其他金融机构按约定利率把钱借给借款人，到期收回本金和利息的信用活动。按照资金用途划分，与普通人关系最密切的是下面四种。</p>
+                    </div>
+
+                    <!-- 四种贷款用卡片式布局展示，每张卡片一个品种 -->
+                    <!-- 外层 .clearfix：里面四张卡片都靠左排，用它让父盒子重新撑出高度。 -->
+                    <div class="clearfix">
+
+                        <!-- 卡片一：房贷 -->
+                            <!-- .daikuan-kapian 是一张贷款品种卡片（见本页 extra.css，
+                             靠左排、两张并排）。内部再嵌一个 .clearfix 让图标和标题并排。 -->
+                        <div class="daikuan-kapian">
+                            <div class="clearfix">
+                                <!-- .daikuan-tubiao 是左上角的"圆角方块图标"，
+                                     里面就放一个汉字（房/车/消/经）当图标，省去图片素材。 -->
+                                <div class="daikuan-tubiao">房</div>
+                                <h3>个人住房贷款</h3>
+                            </div>
+                            <p>用于购买自住住房的长期贷款，是大多数人一生中金额最大的一笔负债。</p>
+                            <!-- .daikuan-tedian 是卡片里的"特点列表"，金色小圆点是凭空变出来的一个看不见小标签画的。 -->
+                            <ul class="daikuan-tedian">
+                                <li>期限最长可达 30 年</li>
+                                <li>利率在各类贷款中相对较低</li>
+                                <li>通常需要以所购房产作抵押</li>
+                                <li>可选等额本息或等额本金还款</li>
+                            </ul>
+                        </div>
+
+                        <!-- 卡片二：车贷 -->
+                        <div class="daikuan-kapian">
+                            <div class="clearfix">
+                                <div class="daikuan-tubiao">车</div>
+                                <h3>个人汽车贷款</h3>
+                            </div>
+                            <p>用于购买汽车的消费贷款，期限一般在 1 到 5 年之间。</p>
+                            <ul class="daikuan-tedian">
+                                <li>期限短、月供压力相对集中</li>
+                                <li>部分厂家金融有贴息或免息活动</li>
+                                <li>车辆会办理抵押登记</li>
+                                <li>提前还款可能需支付违约金</li>
+                            </ul>
+                        </div>
+
+                        <!-- 卡片三：消费贷 -->
+                        <div class="daikuan-kapian">
+                            <div class="clearfix">
+                                <div class="daikuan-tubiao">消</div>
+                                <h3>个人消费贷款</h3>
+                            </div>
+                            <p>用于装修、旅游、教育、医疗等日常消费用途的无抵押信用贷款。</p>
+                            <ul class="daikuan-tedian">
+                                <li>无需抵押，凭信用申请</li>
+                                <li>额度一般在几千元到几十万元</li>
+                                <li>期限多为 1 到 3 年</li>
+                                <li>利率高于房贷，要看清实际年化</li>
+                            </ul>
+                        </div>
+
+                        <!-- 卡片四：经营贷 -->
+                        <div class="daikuan-kapian">
+                            <div class="clearfix">
+                                <div class="daikuan-tubiao">经</div>
+                                <h3>个人经营贷款</h3>
+                            </div>
+                            <p>面向个体工商户和小微企业主的经营性贷款，用于补充经营资金。</p>
+                            <ul class="daikuan-tedian">
+                                <li>需要提供营业执照和经营流水</li>
+                                <li>额度与经营规模挂钩</li>
+                                <li>主流产品支持随借随还、循环使用</li>
+                                <li>资金不得挪作购房等非经营用途</li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <!-- 小节二 -->
+                </div>
+
+                <div class="duan">
+                    <h2 class="tongyibiaoti">二、利率类型：固定利率与浮动利率</h2>
+                    <div class="zhengwen">
+                        <p>贷款利率决定了你要为这笔钱付出多少成本。按在贷款期限内是否变动，分为固定利率和浮动利率两种。</p>
+                    </div>
+                    <!-- 表格 .biaoge：对比固定/浮动利率。第一列带 class="biaoge-zhong" 加粗成索引列。 -->
+                    <table class="biaoge">
+                        <caption>表 1　固定利率与浮动利率对比</caption>
+                        <thead>
+                            <tr>
+                                <th>对比项</th>
+                                <th>固定利率</th>
+                                <th>浮动利率</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="biaoge-zhong">利率是否变化</td>
+                                <td>整个贷款期限内保持不变</td>
+                                <td>按约定周期随市场利率调整</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">月供是否稳定</td>
+                                <td>每月还款额固定，便于做预算</td>
+                                <td>利率调整后月供会随之变化</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">利率水平</td>
+                                <td>一般略高于初始的浮动利率</td>
+                                <td>初始较低，但未来可能上升</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">适合情形</td>
+                                <td>预期未来利率会上行时更划算</td>
+                                <td>预期未来利率会下行时更划算</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- 小节三 -->
+                </div>
+
+                <div class="duan">
+                    <h2 class="tongyibiaoti">三、两种还款方式的区别</h2>
+                    <div class="zhengwen">
+                        <p>同样的贷款金额、利率和期限，选择不同的还款方式，每月的还款压力和付出去的利息总额会有明显差别。这是贷款里最值得花时间弄明白的一件事。</p>
+                    </div>
+                    <table class="biaoge">
+                        <caption>表 2　等额本息与等额本金对比</caption>
+                        <thead>
+                            <tr>
+                                <th>对比项</th>
+                                <th>等额本息</th>
+                                <th>等额本金</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="biaoge-zhong">每月还款额</td>
+                                <td>每月金额完全相同</td>
+                                <td>首月最多，之后逐月递减</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">本金与利息构成</td>
+                                <td>前期利息占比高、本金占比低</td>
+                                <td>每月还的本金固定，利息逐月减少</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">利息总额</td>
+                                <td>较多</td>
+                                <td>较少（本金还得快）</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">前期压力</td>
+                                <td>较小，适合收入有限的年轻人</td>
+                                <td>较大，首月月供明显更高</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">适合人群</td>
+                                <td>收入稳定、希望月供固定的人群</td>
+                                <td>当前收入较高、想少付利息的人群</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="zhengwen">
+                        <p>用右侧的月供试算器切换两种方式，可以直观看到差别：<strong>等额本息</strong>每月金额一样，前期还的大部分是利息；<strong>等额本金</strong>首月月供高、之后逐月下降，但整个贷款期算下来要付的利息更少。</p>
+                    </div>
+
+                    <!-- 小节四 -->
+                </div>
+
+                <div class="duan">
+                    <h2 class="tongyibiaoti">四、贷款申请流程</h2>
+                    <!-- 有序列表 .youxu：申请是按步骤来的流程，用编号列表强调先后次序。 -->
+                    <ol class="youxu">
+                        <li><strong>明确需求与额度：</strong>先确定需要借多少钱、打算多长时间还完，用试算工具估算每月的还款压力，确保月供不超过家庭月收入的 50%。</li>
+                        <li><strong>准备申请材料：</strong>一般包括身份证、户口本、婚姻证明、收入证明、银行流水；房贷还需要购房合同，经营贷需要营业执照和经营流水。</li>
+                        <li><strong>提交申请与审批：</strong>向银行提交材料，银行会查询征信报告并评估还款能力，必要时进行面谈或实地调查。</li>
+                        <li><strong>签订合同：</strong>审批通过后签订借款合同和抵押担保合同，务必逐条确认贷款金额、利率、期限、还款方式和提前还款条款。</li>
+                        <li><strong>放款与按期还款：</strong>银行将贷款划入约定账户，之后要按时足额还款，避免逾期影响征信。</li>
+                    </ol>
+                </div>
+
+                <div class="duan duan-duo clearfix">
+                    <div class="duo-ka">
+                    <!-- 相关推荐链接 -->
+                    <!-- .cebian-ka 白卡片 + .cebian-liebiao 链接列表（金色小圆点）。 -->
+                    <div class="cebian-ka">
+                        <h3>相关知识点推荐</h3>
+                        <ul class="cebian-liebiao">
+                            <li><a href="zhengxin.html">个人征信：贷款审批的第一关</a></li>
+                            <li><a href="xinyongka.html">信用卡：分期成本有多高</a></li>
+                            <li><a href="chuxulicai.html">储蓄理财：房贷和存款怎么比</a></li>
+                            <li><a href="jinrongfagui.html">金融法规：消费者的八项权利</a></li>
+                        </ul>
+                    </div>
+                    </div>
+
+                    <div class="duo-ka">
+                        <!-- 提示框：深蓝渐变底，放一句"月供别超过收入一半"的提醒 -->
+                        <div class="cebian-tishi">
+                        <h3>月供别超过收入的一半</h3>
+                        <p>业内常用的经验是：<strong>每月还款额不超过家庭月收入的 50%</strong>，最好控制在 30% 左右。过度举债一旦遇到收入波动，很容易陷入逾期。</p>
+                    </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <!-- 页脚用 <footer>
+         <footer> 就是"页面的页脚区域"，放的是版权、联系方式、辅助链接
+         这类每个页面都有的收尾内容，比用 <div> 更清楚。 -->
+    <footer class="yejiao">
+        <div class="banxin">
+
+            <!-- 页脚三栏内容：三个栏目各占 1/3、都靠左站，排成一行三列 -->
+            <div class="clearfix">
+
+                <!-- 第一栏：基础知识（放基础类栏目的快捷入口） -->
+                <div class="yefoot-lie">
+                    <h3>基础知识</h3>
+                    <a href="jinrongchangshi.html">金融常识</a>
+                    <a href="chuxulicai.html">储蓄与理财</a>
+                    <a href="xinyongka.html">信用卡知识</a>
+                    <a href="daikuan.html">贷款知识</a>
+                    <a href="baoxian.html">保险知识</a>
+                </div>
+
+                <!-- 第二栏：投资与防范（放投资类和风险防范栏目的入口） -->
+                <div class="yefoot-lie">
+                    <h3>投资与防范</h3>
+                    <a href="jijin.html">基金知识</a>
+                    <a href="gupiao.html">股票知识</a>
+                    <a href="zhaiquan.html">债券知识</a>
+                    <a href="waihui.html">外汇知识</a>
+                    <a href="fengxianfangfan.html">金融风险防范</a>
+                </div>
+
+                <!-- 第三栏：关于本站（放制作信息） -->
+                <div class="yefoot-lie">
+                    <h3>关于本站</h3>
+                    <p>制作人：赵志浩</p>
+                    <p>指导教师：刘志静</p>
+                    <p>石家庄邮电职业技术学院</p>
+                    <p>计算机应用技术（金融信息技术方向）</p>
+                </div>
+
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="banquan">
+                <p>版权所有 &copy; 2026 金融知识科普网　赵志浩保留所有权利</p>
+                <p>本站内容仅用于金融知识普及与教学演示，部分数据有所偏差。</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 引入本页脚本（相对路径）：本页全部 JavaScript 都集中在这一个文件里 -->
+    <script src="js/daikuan.js"></script>
+
+</body>
+
+</html>

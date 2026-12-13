@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<!-- 文件名：gupiao.html -->
+<!-- 功能描述：金融科普网站股票知识页，三栏排版：左窄栏（相关推荐、开户流程）、
+             中间正文（什么是股票、股票市场术语、买卖规则）、
+             右窄栏（交易试算器、基本分析方法）、页脚 -->
+
+
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <title>金融知识科普网 - 股票</title>
+    <!-- 浏览器标签页上的logo 图标 、`rel="icon"`：代表这个外部的资源是网页图标-->
+    <link rel="icon" href="images/logotubiao.png">
+    <!-- 引入本页对应的CSS（相对路径）：本页全部样式都集中在这一个文件里 -->
+    <link rel="stylesheet" href="css/gupiao.css">
+</head>
+
+<body>
+
+    <!-- ==================== 顶部头部（固定定位） ==================== -->
+    <!-- 头部区域用 <header>、导航用 <nav>
+         <header> 就是"页面的头部区域"、<nav> 就是"导航区域"。用这些
+         看名字就懂的标签，网页结构对浏览器、对对读代码的人都更清楚。
+         整条头部用 CSS 固定定位钉在窗口顶部，页面滚动时始终可见。 -->
+    <header class="dingbu">
+
+        <!-- 第一行：logo、网站名称、宣传语 -->
+        <div class="dingbu-shang">
+            <!-- clearfix 是干吗的：
+                 这一行里 logo、网站名、宣传语都用了 float，这些小东西
+                 一“飘”起来，外面的父盒子就量不出它们有多高、自己缩没了。
+                 给父盒子加上 class="clearfix"，高度就能重新撑起来，
+                 免得下面的导航栏顶上来。 -->
+            <div class="banxin clearfix">
+                <!-- 网站 logo：使用 images 目录下的 logo 图标 -->
+                <img class="logo" src="images/logotubiao.png" alt="金融知识科普网logo" width="58" height="58">
+                <!-- 网站名称：全站唯一的 h1（一个页面只应有一个 h1，表示页面主标题） -->
+                <h1 class="wangzhanming">金融知识科普网</h1>
+                <!-- 网站宣传语：让它靠右站，贴到最右边 -->
+                <p class="xuanchuanyu">普及金融知识 · 提升金融素养 · 防范金融风险</p>
+            </div>
+        </div>
+
+        <!-- 第二行：主导航栏，包含全部 15 个页面的链接。
+             当前页面对应的菜单项由本页 JavaScript 自动加高亮类，HTML 里不用手写 -->
+        <nav class="daohang">
+            <!-- 外层再套一个版心，让 15 个菜单项和下面正文保持左右对齐 -->
+            <div class="banxin clearfix">
+                <!-- 导航就是一串链接，用 <ul><li> 的清单来装最顺手；
+                     每个 <li> 加上 float: left 之后，就从竖着排变成横向一行。 -->
+                <ul class="clearfix">
+                    <li><a href="shouye.html">首页</a></li>
+                    <li><a href="jinrongchangshi.html">金融常识</a></li>
+                    <li><a href="chuxulicai.html">储蓄理财</a></li>
+                    <li><a href="xinyongka.html">信用卡</a></li>
+                    <li><a href="daikuan.html">贷款</a></li>
+                    <li><a href="baoxian.html">保险</a></li>
+                    <li><a href="jijin.html">基金</a></li>
+                    <li><a href="gupiao.html">股票</a></li>
+                    <li><a href="zhaiquan.html">债券</a></li>
+                    <li><a href="waihui.html">外汇</a></li>
+                    <li><a href="fengxianfangfan.html">风险防范</a></li>
+                    <li><a href="zhengxin.html">个人征信</a></li>
+                    <li><a href="shuzihuobi.html">数字货币</a></li>
+                    <li><a href="jinrongfagui.html">金融法规</a></li>
+                    <li><a href="guanyuwomen.html">关于我们</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- ==================== 页面主体 ==================== -->
+    <!-- main 圈出核心内容；结构同其它内容页：横幅 + 左正文 + 右边栏。 -->
+    <main>
+
+        <!-- ---------- 页面横幅 ---------- -->
+        <section class="yemiantou">
+            <div class="banxin">
+                <h1>股票知识</h1>
+                <p>先看懂规则和术语，再谈要不要参与</p>
+                <div class="mianbaoxie">
+                    <a href="shouye.html">首页</a> &gt; 股票知识
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- 内容区：左侧正文 + 右侧边栏 ---------- -->
+        <!-- .neirong 留白 + .banxin 统宽 + clearfix 把左右两栏重新撑开高度。 -->
+        <div class="neirong">
+            <div class="banxin clearfix">
+
+                <!-- ========== 左侧窄栏：相关推荐 + 提示 ========== -->
+                <aside class="cebian-zuo">
+                    <!-- 相关推荐 -->
+                    <div class="cebian-ka">
+                        <h3>相关知识点推荐</h3>
+                        <ul class="cebian-liebiao">
+                            <li><a href="jijin.html">基金知识：不想选股就买基金</a></li>
+                            <li><a href="zhaiquan.html">债券知识：股票和债券的区别</a></li>
+                            <li><a href="fengxianfangfan.html">风险防范：警惕“荐股”骗局</a></li>
+                            <li><a href="jinrongfagui.html">金融法规：投资者的权利</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 提示框 -->
+                    <div class="cebian-tishi">
+                        <h3>不要用借来的钱炒股</h3>
+                        <p>杠杆会同时放大收益和亏损，遇到连续下跌还可能被强制平仓。用<strong>闲钱、分散买、长期持有</strong>，是普通人参与股市相对稳妥的方式。</p>
+                    </div>
+
+
+                    <!-- 开户流程 -->
+                    <!-- 这一节从中间那栏搬过来。中栏太长，左右两栏又太短，
+                         搬过来以后三栏差不多一样高，滑到下面不会只剩中栏有字。
+                         标题不带“三、”：中栏的编号已经重新排过，带了会撞号。 -->
+                    <div class="cebian-ka cebian-zhuan">
+                        <h3>开户流程</h3>
+                        <ol class="zhuyi-youxu">
+                            <li><strong>选择证券公司：</strong>选择一家有正规牌照的证券公司，可以比较佣金费率、交易软件的稳定性和客户服务质量。</li>
+                            <li><strong>准备开户材料：</strong>本人有效居民身份证、一张本人名下的银行卡，以及可正常使用的手机号。</li>
+                            <li><strong>提交开户申请：</strong>现在绝大多数券商支持线上开户，通过官方 App 上传身份证、录制视频完成实名认证，一般几分钟就能提交完成。</li>
+                            <li><strong>完成风险测评：</strong>按监管要求填写风险承受能力评估问卷，评估结果会决定你可以购买哪些风险等级的产品。</li>
+                            <li><strong>绑定银行卡并激活账户：</strong>把银行卡与证券账户关联，用于资金转入转出，审核通过后账户即可正常交易。</li>
+                        </ol>
+                    </div>
+
+                </aside>
+
+                <!-- ========== 左侧主内容 ========== -->
+                <!-- article 放本页讲解正文；.zhuneirong 左侧白色卡片。 -->
+                <article class="zhuneirong">
+
+                    <!-- 小节一 -->
+                    <!-- 纯文字小节，用 .zhengwen（正文段落样式，首行缩进 2 字）。 -->
+                    <h2 class="tongyibiaoti">一、什么是股票</h2>
+                    <div class="zhengwen">
+                        <p>股票是股份公司为筹集资金而发行的、证明股东所持股份的凭证。买了一家公司的股票，你就成了这家公司的<strong>股东</strong>，可以按持股比例分享公司的利润、参与重大事项表决，同时也要承担公司经营不善带来的损失。</p>
+                        <p>股票带来的回报来自两部分：一是公司分红派发的<strong>股息和红利</strong>，二是股票价格波动带来的<strong>买卖差价</strong>。买股票赚的钱，本质上来自企业盈利的增长和市场的估值变化；而亏损则可能来自企业经营恶化，也可能只是市场情绪的短期波动。</p>
+                        <p>需要特别提醒的是：<strong>股票是风险较高的投资品种</strong>，股价可能大幅波动，本金可能发生较大亏损。公募基金、银行理财等产品里如果含有股票资产，风险也会相应提高。</p>
+                    </div>
+
+                    <!-- 小节二 -->
+                    <!-- 用描述列表 dl/dt/dd 解释常见行情术语：dt 术语、dd 解释，
+                         成对排版，适合"名词多、每个都要简单说明"的场景。 -->
+                    <h2 class="tongyibiaoti">二、股票市场常用术语</h2>
+                    <div class="zhengwen">
+                        <p>看行情软件时，屏幕上密密麻麻的数字和名词最容易让人发懵。下面这些是出现频率最高的术语，先记住它们，再去看行情就顺畅多了。</p>
+                    </div>
+                    <dl class="shuyu-dingyi">
+                        <dt>开盘价</dt>
+                        <dd>每个交易日集合竞价结束后产生的第一笔成交价格，是当天行情的起点。</dd>
+                        <dt>收盘价</dt>
+                        <dd>每个交易日最后一笔成交的价格，也是计算当天涨跌幅、绘制日 K 线的基准价。</dd>
+                        <dt>最高价与最低价</dt>
+                        <dd>当天成交中出现过的最高价和最低价，用来判断当天价格波动的幅度。</dd>
+                        <dt>涨跌幅</dt>
+                        <dd>当前价格相对前一交易日收盘价的变动比例，用百分比表示。上涨用红色显示，下跌用绿色显示。</dd>
+                        <dt>涨停与跌停</dt>
+                        <dd>当天价格允许上涨或下跌的最大幅度。主板股票一般为 10%，科创板、创业板为 20%。达到上限且仍有大量买单时就是涨停。</dd>
+                        <dt>成交量与成交额</dt>
+                        <dd>成交量是当天成交的股票数量（单位：手，1 手 = 100 股），成交额是成交的总金额。两者反映市场的活跃程度。</dd>
+                        <dt>市盈率（PE）</dt>
+                        <dd>股价除以每股收益得到的倍数，粗略反映“按当前盈利水平要多少年才能收回成本”，是常用的估值参考指标。</dd>
+                        <dt>换手率</dt>
+                        <dd>当天成交的股数占流通股总数的比例，换手率高说明交易活跃，也往往意味着分歧较大。</dd>
+                    </dl>
+
+                    <!-- 小节三 -->
+                    <!-- 开户流程用有序列表 ol：步骤有先后顺序，用 1.2.3. 编号最自然。 -->
+                    <!-- 小节三 -->
+                    <!-- 交易规则用表格 .biaoge：左列"规则项目"加粗成索引列，右列说明。 -->
+                    <h2 class="tongyibiaoti">三、买卖规则</h2>
+                    <table class="biaoge">
+                        <caption>表 1　A 股主要交易规则</caption>
+                        <thead>
+                            <tr>
+                                <th>规则项目</th>
+                                <th>具体规定</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="biaoge-zhong">交易时间</td>
+                                <td>周一至周五（法定节假日除外）上午 9:30—11:30，下午 13:00—15:00</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">最小交易单位</td>
+                                <td>买入以“手”为单位，1 手 = 100 股；卖出可以不足 100 股，但必须一次性卖出</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">T+1 交易制度</td>
+                                <td>当天买入的股票当天不能卖出，最早要到下一个交易日才能卖出；卖出股票得到的资金当天可以继续买入，但取现要等到下一个交易日</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">涨跌幅限制</td>
+                                <td>主板股票为 ±10%，科创板、创业板为 ±20%，被实施特别处理的股票为 ±5%</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">交易费用</td>
+                                <td>主要由券商佣金、过户费构成，卖出时还要按成交金额缴纳印花税</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </article>
+
+                <!-- ========== 右侧边栏：股票交易试算器 ========== -->
+                <!-- 右边这栏只放股票交易试算器，靠右站，跟着页面一起滚。 -->
+                <aside class="cebian">
+
+                    <!-- 试算器：由昨收价推算涨跌停价，并估算买入环节的交易费用 -->
+                    <!-- 两个输入框（昨收价、拟买入金额），点按钮后由 gupiao.extra.js
+                         算涨停价/跌停价/费用/可买手数，并写回结果区。 -->
+                    <div class="suanqi">
+                        <h3>股票交易试算器</h3>
+
+                        <div class="suanqi-hang">
+                            <label for="zuoshoujia">前一交易日收盘价（元）</label>
+                            <input class="suanqi-shuru" id="zuoshoujia" type="text" value="20.00">
+                        </div>
+
+                        <div class="suanqi-hang">
+                            <label for="chengjiaojine">拟买入金额（元）</label>
+                            <input class="suanqi-shuru" id="chengjiaojine" type="text" value="10000">
+                        </div>
+
+                        <button class="suanqi-anniu" id="gupiaoanniu" type="button">开始试算</button>
+
+                        <div class="suanqi-jieguo" id="gupiaojieguo">填写两项数据后点击“开始试算”。</div>
+                    </div>
+
+                    <!-- 基本分析方法 -->
+                    <!-- 这一节也从中间那栏搬过来，放在试算器下面。
+                         右栏原来只有一台试算器，下面空着一大截，补上就填满了。 -->
+                    <div class="cebian-ka cebian-zhuan">
+                        <h3>基本分析方法</h3>
+                        <p>分析一只股票值不值得买，主要有两条思路，两者并不矛盾，实践中常常结合起来使用。</p>
+                        <ul class="zhuyi-liebiao">
+                            <li><strong>基本面分析：</strong>从公司经营和宏观经济入手，考察营业收入、净利润、毛利率、负债水平、行业地位等指标，判断公司的内在价值，再与当前股价比较。基本面分析关注的是“这家公司值多少钱”。</li>
+                            <li><strong>技术分析：</strong>从价格和成交量的历史数据入手，借助 K 线形态、均线、成交量等工具判断趋势和买卖时机。技术分析关注的是“市场情绪和资金正在往哪走”。</li>
+                            <li><strong>分散投资：</strong>不要把全部资金押在一只股票上，分散到不同行业的多只股票或基金，可以降低单一公司出问题带来的冲击。</li>
+                            <li><strong>闲钱投资：</strong>用于投资股票的资金应当是短期内不需要动用的闲钱。用生活费、买房款甚至借来的钱炒股，很容易在下跌时被迫割肉离场。</li>
+                        </ul>
+                    </div>
+
+</aside>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <!-- 页脚用 <footer>
+         <footer> 就是"页面的页脚区域"，放的是版权、联系方式、辅助链接
+         这类每个页面都有的收尾内容，比用 <div> 更清楚。 -->
+    <footer class="yejiao">
+        <div class="banxin">
+
+            <!-- 页脚三栏内容：三个栏目各占 1/3、都靠左站，排成一行三列 -->
+            <div class="clearfix">
+
+                <!-- 第一栏：基础知识（放基础类栏目的快捷入口） -->
+                <div class="yefoot-lie">
+                    <h3>基础知识</h3>
+                    <a href="jinrongchangshi.html">金融常识</a>
+                    <a href="chuxulicai.html">储蓄与理财</a>
+                    <a href="xinyongka.html">信用卡知识</a>
+                    <a href="daikuan.html">贷款知识</a>
+                    <a href="baoxian.html">保险知识</a>
+                </div>
+
+                <!-- 第二栏：投资与防范（放投资类和风险防范栏目的入口） -->
+                <div class="yefoot-lie">
+                    <h3>投资与防范</h3>
+                    <a href="jijin.html">基金知识</a>
+                    <a href="gupiao.html">股票知识</a>
+                    <a href="zhaiquan.html">债券知识</a>
+                    <a href="waihui.html">外汇知识</a>
+                    <a href="fengxianfangfan.html">金融风险防范</a>
+                </div>
+
+                <!-- 第三栏：关于本站（放制作信息） -->
+                <div class="yefoot-lie">
+                    <h3>关于本站</h3>
+                    <p>制作人：赵志浩</p>
+                    <p>指导教师：刘志静</p>
+                    <p>石家庄邮电职业技术学院</p>
+                    <p>计算机应用技术（金融信息技术方向）</p>
+                </div>
+
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="banquan">
+                <p>版权所有 &copy; 2026 金融知识科普网　赵志浩保留所有权利</p>
+                <p>本站内容仅用于金融知识普及与教学演示，部分数据有所偏差。</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 引入本页脚本（相对路径）：本页全部 JavaScript 都集中在这一个文件里 -->
+    <script src="js/gupiao.js"></script>
+
+</body>
+
+</html>

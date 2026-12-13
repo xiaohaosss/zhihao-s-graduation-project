@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<!-- 文件名：jinrongfagui.html -->
+<!-- 功能描述：金融科普网站金融法规常识页，包含页面横幅、金色提醒条、
+             左侧栏（法规目录、相关推荐、投诉渠道、存款保险制度、反洗钱知识）、
+             右侧正文（金融消费者基本权利、个人金融信息保护、法条速查与检索）、页脚 -->
+
+
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <title>金融知识科普网 - 金融法规</title>
+    <!-- 浏览器标签页上的logo 图标 、`rel="icon"`：代表这个外部的资源是网页图标-->
+    <link rel="icon" href="images/logotubiao.png">
+    <!-- 引入本页对应的CSS（相对路径）：本页全部样式都集中在这一个文件里 -->
+    <link rel="stylesheet" href="css/jinrongfagui.css">
+</head>
+
+<body>
+
+    <!-- ==================== 顶部头部（固定定位） ==================== -->
+    <!-- 头部区域用 <header>、导航用 <nav>
+         <header> 就是"页面的头部区域"、<nav> 就是"导航区域"。用这些
+         看名字就懂的标签，网页结构对浏览器、对对读代码的人都更清楚。
+         整条头部用 CSS 固定定位钉在窗口顶部，页面滚动时始终可见。 -->
+    <header class="dingbu">
+
+        <!-- 第一行：logo、网站名称、宣传语 -->
+        <div class="dingbu-shang">
+            <!-- clearfix 是干吗的：
+                 这一行里 logo、网站名、宣传语都用了 float，这些小东西
+                 一“飘”起来，外面的父盒子就量不出它们有多高、自己缩没了。
+                 给父盒子加上 class="clearfix"，高度就能重新撑起来，
+                 免得下面的导航栏顶上来。 -->
+            <div class="banxin clearfix">
+                <!-- 网站 logo：使用 images 目录下的 logo 图标 -->
+                <img class="logo" src="images/logotubiao.png" alt="金融知识科普网logo" width="58" height="58">
+                <!-- 网站名称：全站唯一的 h1（一个页面只应有一个 h1，表示页面主标题） -->
+                <h1 class="wangzhanming">金融知识科普网</h1>
+                <!-- 网站宣传语：让它靠右站，贴到最右边 -->
+                <p class="xuanchuanyu">普及金融知识 · 提升金融素养 · 防范金融风险</p>
+            </div>
+        </div>
+
+        <!-- 第二行：主导航栏，包含全部 15 个页面的链接。
+             当前页面对应的菜单项由本页 JavaScript 自动加高亮类，HTML 里不用手写 -->
+        <nav class="daohang">
+            <!-- 外层再套一个版心，让 15 个菜单项和下面正文保持左右对齐 -->
+            <div class="banxin clearfix">
+                <!-- 导航就是一串链接，用 <ul><li> 的清单来装最顺手；
+                     每个 <li> 加上 float: left 之后，就从竖着排变成横向一行。 -->
+                <ul class="clearfix">
+                    <li><a href="shouye.html">首页</a></li>
+                    <li><a href="jinrongchangshi.html">金融常识</a></li>
+                    <li><a href="chuxulicai.html">储蓄理财</a></li>
+                    <li><a href="xinyongka.html">信用卡</a></li>
+                    <li><a href="daikuan.html">贷款</a></li>
+                    <li><a href="baoxian.html">保险</a></li>
+                    <li><a href="jijin.html">基金</a></li>
+                    <li><a href="gupiao.html">股票</a></li>
+                    <li><a href="zhaiquan.html">债券</a></li>
+                    <li><a href="waihui.html">外汇</a></li>
+                    <li><a href="fengxianfangfan.html">风险防范</a></li>
+                    <li><a href="zhengxin.html">个人征信</a></li>
+                    <li><a href="shuzihuobi.html">数字货币</a></li>
+                    <li><a href="jinrongfagui.html">金融法规</a></li>
+                    <li><a href="guanyuwomen.html">关于我们</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- ==================== 页面主体 ==================== -->
+    <!-- 这一整块用 <main> 包起来，里面全是本页的正经内容。
+         <main> 跟普通 <div> 一样能装东西，区别就在名字：
+         它一眼就告诉浏览器、搜索和读屏软件“这块才是重点”，
+         比一堆没名字的 <div> 清楚多了。全站每个内容页都这么写，统一好认。 -->
+    <main>
+
+        <!-- ---------- 页面横幅 ---------- -->
+        <!-- 页面最上面那条深蓝色横幅，用一个 <section> 单独圈起来，
+             表示这是页面里独立的一块，专门留给大标题。
+             里头套的 .banxin 就是“版心”，固定 1200px 宽、左右居中，
+             想居中对齐的内容都先塞进 .banxin，这样每页左右才齐。 -->
+        <section class="yemiantou">
+            <div class="banxin">
+                <h1>金融法规常识</h1>
+                <!-- 横幅里的小标题：一句话说清这页讲啥，颜色比大标题淡一点，别抢戏 -->
+                <p>知道自己的权利在哪里，才不会轻易被带走</p>
+                <!-- 面包屑：显示“首页 > 当前页”，让人知道自己现在在哪、也能点回首页。
+                     &gt; 就是那个大于号“>”的写法——因为 > 在 HTML 里算特殊符号，
+                     直接写容易被搞混，所以得写成 &gt;。 -->
+                <div class="mianbaoxie">
+                    <a href="shouye.html">首页</a> &gt; 金融法规常识
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- 内容区 ---------- -->
+        <!-- 内容区外面套一层 <div class="neirong">，负责上下留白，把横幅和页脚隔开。 -->
+        <div class="neirong">
+
+            <!-- ========== 横幅下面那条金色提醒条 ========== -->
+            <!-- 这条提醒本来在边栏里，本页把它提到最上面横着铺一条：
+                 法规这类内容最要紧的就是“先留证据”，所以放在最显眼的位置。
+                 里面左边一个金色小牌子，右边一段话，两样横着排。 -->
+            <div class="banxin">
+                <div class="tiqing">
+                    <span class="tiqing-biao">提醒</span>
+                    <p>遇到纠纷先留证据：合同、协议、回单、录音、聊天记录都要保留好。投诉时能说清<strong>时间、地点、金额、经办人</strong>，处理效率会高很多。</p>
+                </div>
+            </div>
+
+            <!-- ========== 下边：左目录 + 右正文 ========== -->
+            <!-- 这一层既当版心居中，又添了 clearfix。
+                 左边目录、右边正文都横着飘，不特意处理的话外层盒子量不出高度、会缩没，
+                 clearfix 就是用来把外层盒子重新撑开、兜住整块高度的。 -->
+            <div class="banxin clearfix">
+
+                <!-- ========== 左侧：法规目录栏 ========== -->
+                <!-- 本页的边栏放在左边，一列窄卡片，用来当“目录”。
+                     里面的卡片样式借用了全站通用的 .cebian-ka，不用再重写一套。 -->
+                <aside class="mulu">
+
+                    <!-- 目录：五条，点了就跳到右边对应的那一小节 -->
+                    <div class="cebian-ka">
+                        <h3>本页目录</h3>
+                        <!-- 每条前面带一个 01～05 的金色编号，读起来像书本的目录 -->
+                        <ul class="mulu-liebiao">
+                            <li><a href="#quanli"><span>01</span>金融消费者基本权利</a></li>
+                            <li><a href="#cunkuan"><span>02</span>存款保险制度</a></li>
+                            <li><a href="#fanxiqian"><span>03</span>反洗钱基础知识</a></li>
+                            <li><a href="#gerenxinxi"><span>04</span>个人金融信息保护</a></li>
+                            <li><a href="#fayatiao"><span>05</span>金融法条速查</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 相关推荐 -->
+                    <div class="cebian-ka">
+                        <h3>相关知识点推荐</h3>
+                        <!-- 链接列表，class="cebian-liebiao" 把默认圆点去掉、每条之间用虚线隔开（见 _content.css）。 -->
+                        <ul class="cebian-liebiao">
+                            <li><a href="fengxianfangfan.html">风险防范：常用举报渠道汇总</a></li>
+                            <li><a href="zhengxin.html">个人征信：信息错误怎么更正</a></li>
+                            <li><a href="chuxulicai.html">储蓄理财：存款保险保什么</a></li>
+                            <li><a href="shuzihuobi.html">数字货币：支付安全要注意什么</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 咨询与投诉渠道 -->
+                    <div class="cebian-ka">
+                        <h3>咨询与投诉渠道</h3>
+                        <!-- 还是用 <dl> 来排：dt 放渠道名、dd 放一句说明。 -->
+                        <dl class="cebian-dingyi">
+                            <dt>12363</dt>
+                            <dd>金融消费权益保护咨询投诉电话，受理金融消费纠纷。</dd>
+                            <dt>12378</dt>
+                            <dd>银行保险消费者投诉维权热线。</dd>
+                            <dt>12315</dt>
+                            <dd>市场监督管理部门投诉举报电话，涉及消费欺诈可拨打。</dd>
+                            <dt>银行官方客服</dt>
+                            <dd>先向机构本身反映，未能解决再向监管部门投诉。</dd>
+                        </dl>
+                    </div>
+
+                    <!-- 存款保险制度 -->
+                    <!-- 和下面那块“反洗钱”一样，都是正文里搬过来的短知识，
+                         两块按原来的先后顺序摞在左栏最下面。
+                         id="cunkuan" 跟着搬过来，目录里那条 02 才跳得到。 -->
+                    <div class="cebian-ka mulu-zhuan">
+                        <h3 id="cunkuan">存款保险制度</h3>
+                        <p>存款保险制度是保护普通储户最重要的一项制度安排。我国自 2015 年起施行《存款保险条例》，由存款保险基金管理机构对投保机构吸收的存款提供保障。</p>
+                        <p>制度的核心可以概括为一句话：<strong>同一存款人在同一家投保机构所有被保险存款账户的本金和利息合计，在最高偿付限额以内的部分，由存款保险基金全额偿付</strong>。目前的最高偿付限额为人民币 50 万元；超过限额的部分，依法从投保机构清算财产中受偿。</p>
+                        <p>需要注意三个细节：一是限额按"<strong>同一家银行</strong>"计算，如果 100 万元分散存在两家银行，两家都在限额内；二是受保护的只包括<strong>存款</strong>，银行理财、基金、保险等投资类产品不在存款保险的保障范围内；三是存款保险<strong>不需要储户单独投保，也不需要交任何费用</strong>，只要在正规银行办理存款就自动受到保障。</p>
+                    </div>
+
+                    <!-- 反洗钱基础知识 -->
+                    <!-- 这一节原来在正文中间，搬到这里当左栏最后一块。
+                         它本来就是一串“名词 + 解释”，窄栏里排着正合适；
+                         搬过来以后左边一直有内容，右边也短了一截，两栏差不多齐。
+                         标题不带“三、”：右边正文的编号已经重新排过，带了会撞号。
+                         id="fanxiqian" 跟着搬过来，上面目录里那条 03 才跳得到。 -->
+                    <div class="cebian-ka mulu-zhuan">
+                        <h3 id="fanxiqian">反洗钱基础知识</h3>
+                        <p>洗钱是指把通过犯罪活动获得的非法收入，通过各种手段掩饰、隐瞒来源和性质，使它看起来像是合法收入的行为。反洗钱就是从源头上切断这条链条。</p>
+                        <dl class="shuyu-dingyi">
+                            <dt>客户身份识别</dt>
+                            <dd>金融机构在建立业务关系、办理大额或可疑交易时，必须核实客户身份并留存相关材料，这就是办卡、开户时要出示身份证并录脸的原因。</dd>
+                            <dt>大额与可疑交易报告</dt>
+                            <dd>金融机构发现达到规定金额的交易，或者交易特征明显异常（如短期内频繁进出、金额与身份明显不符），有义务向反洗钱监测分析中心报告。</dd>
+                            <dt>客户身份资料保存</dt>
+                            <dd>金融机构需要按规定期限保存客户身份资料和交易记录，以便后续核查。</dd>
+                        </dl>
+                        <p>对普通人的提醒是：<strong>不要出租、出借自己的身份证件和银行账户</strong>。一些人为了几百元报酬把银行卡、支付账户借给他人使用，这些账户往往被用于转移诈骗或赌博资金，出借人可能因此承担法律责任，还会影响自己的征信。此外，帮陌生人“代收代付”、用自己的账户替他人取现，都属于高风险行为。</p>
+                    </div>
+
+                </aside>
+
+                <!-- ========== 右侧主内容 ========== -->
+                <!-- 右栏正文用 <article> 包。
+                     <article> 就是“一篇完整独立的文章、一段科普”，
+                     名字比 <div> 直白，一看就知道这块是文章正文。 -->
+                <article class="zhuneirong">
+
+                    <!-- 小节一 -->
+                    <!-- <h2> 是第二级标题：页面最大的标题用 h1，底下一节节的标题就用 h2。
+                         class="tongyibiaoti" 是全站通用的小节标题样式（见 _content.css：
+                         左边一道金色竖线 + 往左留点空，每个小标题都长一个样）。
+                         id="quanli" 是给左边目录的链接当落脚点，点了就滚到这儿。 -->
+                    <h2 class="tongyibiaoti" id="quanli">一、金融消费者享有的基本权利</h2>
+                    <!-- 正文段落都放进 class="zhengwen" 里，统一每段头一行空两格，字号行高也统一。 -->
+                    <div class="zhengwen">
+                        <p>到银行存款、买理财、办信用卡，你在这类场景中的身份就是<strong>金融消费者</strong>。《消费者权益保护法》以及金融监管部门的配套规定，为金融消费者提供了一套完整的权利保护。下面是最常用的几项。</p>
+                    </div>
+                    <!-- 这里要列一串权利，用 <ul>，每一条权利就是一个 <li>。
+                         <ul> 是没编号的列表，<li> 是里面的一项，浏览器默认会给个小圆点。
+                         加 class="liebiao" 把默认圆点换成全站统一的金色小圆点（见 _content.css）。
+                         <strong> 就是把字加粗，用来点出每条权利的关键词。 -->
+                    <ul class="liebiao">
+                        <li><strong>知情权：</strong>有权要求金融机构如实说明产品和服务的真实情况，包括收益构成、风险等级、收费标准、免责条款等。</li>
+                        <li><strong>自主选择权：</strong>有权自主决定是否购买、购买哪一种产品，金融机构不得强制搭售、不得以默认勾选的方式变相绑定。</li>
+                        <li><strong>公平交易权：</strong>有权获得质量保障、价格合理的服务，格式条款中排除消费者主要权利的内容无效。</li>
+                        <li><strong>信息安全权：</strong>金融机构收集、使用个人信息必须遵循合法、正当、必要原则，并取得消费者同意。</li>
+                        <li><strong>依法求偿权：</strong>合法权益受到损害时，有权要求赔偿，也可以向监管部门投诉或向法院起诉。</li>
+                    </ul>
+
+                    <!-- 法条引用框 -->
+                    <!-- class="fatiao" 是装法律原文的小框（见 jinrongfagui.extra.css：
+                         浅蓝灰底 + 左边一道深蓝粗线 + 圆角，一眼就认出来是法规原文）。 -->
+                    <div class="fatiao">
+                        <p>消费者享有知悉其购买、使用的商品或者接受的服务的真实情况的权利。</p>
+                        <!-- 说明这条出自哪部法律，class="fatiao-chuchu" 是靠右的浅灰小字（见 extra.css）。 -->
+                        <p class="fatiao-chuchu">——《中华人民共和国消费者权益保护法》第八条（要点摘录）</p>
+                    </div>
+
+                    <div class="fatiao">
+                        <p>消费者享有自主选择商品或者服务的权利。消费者有权自主选择提供商品或者服务的经营者，自主选择商品品种或者服务方式，自主决定购买或者不购买任何一种商品、接受或者不接受任何一项服务。</p>
+                        <p class="fatiao-chuchu">——《中华人民共和国消费者权益保护法》第九条（要点摘录）</p>
+                    </div>
+
+                    <div class="fatiao">
+                        <p>经营者收集、使用消费者个人信息，应当遵循合法、正当、必要的原则，明示收集、使用信息的目的、方式和范围，并经消费者同意。经营者及其工作人员不得泄露、出售或者非法向他人提供消费者个人信息。</p>
+                        <p class="fatiao-chuchu">——《中华人民共和国消费者权益保护法》第二十九条（要点摘录）</p>
+                    </div>
+
+                    <!-- 小节四 -->
+                    <h2 class="tongyibiaoti" id="gerenxinxi">二、个人金融信息保护</h2>
+                    <div class="zhengwen">
+                        <p>个人金融信息包括身份信息、财产信息、账户信息、信用信息、交易信息等，一旦泄露，可能被用于精准诈骗、冒名贷款甚至盗刷账户。保护这些信息，既需要机构尽责，也需要自己上心。</p>
+                    </div>
+                    <ul class="liebiao">
+                        <li><strong>证件复印件要注明用途。</strong>提供身份证复印件时，在复印件上写明“仅供办理某某业务使用”，防止被挪作他用。</li>
+                        <li><strong>不在社交平台晒敏感信息。</strong>登机牌、车票、银行卡正面、账单截图都可能包含姓名、身份证号、卡号，不宜公开发布。</li>
+                        <li><strong>谨慎授权 App 权限。</strong>非必要不授权通讯录、位置、短信读取权限，尤其是短信权限，会给验证码被窃取留下风险。</li>
+                        <li><strong>定期检查账户和征信。</strong>发现不明扣款、莫名出现的贷款记录，要立即联系银行并向监管部门反映。</li>
+                        <li><strong>妥善处理旧设备与单据。</strong>淘汰的手机要彻底清除数据，含个人信息的快递单、对账单要销毁后再丢弃。</li>
+                    </ul>
+
+                    <!-- 小节五：法条速查（可检索） -->
+                    <h2 class="tongyibiaoti" id="fayatiao">三、金融法条速查</h2>
+                    <div class="zhengwen">
+                        <p>下面是日常最可能用到的几条法规要点，在下面的输入框里输入关键词可以快速筛选。</p>
+                    </div>
+
+                    <!-- 检索框 -->
+                    <!-- class="jiansuo" 是搜索区的样式（见 extra.css：浅蓝灰底 + 左边一道竖条）。
+                         里面 <input> 是输入框，给它 id="faguishuru"，JavaScript 就能用 getElementById 找到它；
+                         placeholder 是框里那行灰色提示字，空着时显示，一打字就没了。 -->
+                    <div class="jiansuo">
+                        <h3>法条关键词检索</h3>
+                        <input class="jiansuo-shuru" id="faguishuru" type="text" placeholder="输入关键词，例如：个人信息、存款保险、知情权……">
+                        <!-- 显示搜到几条的提示，id="faguitishi"，JS 拿到它改里面的字。 -->
+                        <p class="jiansuo-tishi" id="faguitishi">共 8 条法条要点</p>
+                    </div>
+
+                    <!-- 法条列表：一条条都是 .fatiao 引用框，显示哪条由 JavaScript 决定 -->
+                    <!-- id="faguliebiao" 是装这些法条的容器，JS 先拿到它，再从它里面找所有 .fatiao 条目。
+                         这 8 条在本页排成左右两列，像一面“卡片墙”，比一条条拉到底好读。 -->
+                    <div id="faguliebiao">
+
+                        <div class="fatiao">
+                            <p>消费者享有知悉其购买、使用的商品或者接受的服务的真实情况的权利。</p>
+                            <p class="fatiao-chuchu">——《消费者权益保护法》第八条　关键词：知情权、真实情况</p>
+                        </div>
+
+                        <div class="fatiao">
+                            <p>消费者有权自主选择商品或者服务，自主决定购买或者不购买任何一种商品、接受或者不接受任何一项服务。</p>
+                            <p class="fatiao-chuchu">——《消费者权益保护法》第九条　关键词：自主选择权</p>
+                        </div>
+
+                        <div class="fatiao">
+                            <p>消费者在购买商品或者接受服务时，有权获得质量保障、价格合理、计量正确等公平交易条件，有权拒绝经营者的强制交易行为。</p>
+                            <p class="fatiao-chuchu">——《消费者权益保护法》第十条　关键词：公平交易权、强制交易</p>
+                        </div>
+
+                        <div class="fatiao">
+                            <p>经营者收集、使用消费者个人信息，应当遵循合法、正当、必要的原则，明示目的、方式和范围，并经消费者同意，不得泄露、出售或者非法向他人提供。</p>
+                            <p class="fatiao-chuchu">——《消费者权益保护法》第二十九条　关键词：个人信息、信息泄露</p>
+                        </div>
+
+                        <div class="fatiao">
+                            <p>同一存款人在同一家投保机构所有被保险存款账户的本金和利息合计，在最高偿付限额以内的部分，由存款保险基金全额偿付。最高偿付限额为人民币 50 万元。</p>
+                            <p class="fatiao-chuchu">——《存款保险条例》第五条　关键词：存款保险、50 万、偿付限额</p>
+                        </div>
+
+                        <div class="fatiao">
+                            <p>金融机构应当建立健全客户身份识别制度，在建立业务关系或者为客户提供规定金额以上的一次性金融服务时，应当要求客户出示真实有效的身份证件。</p>
+                            <p class="fatiao-chuchu">——《反洗钱法》相关条款　关键词：反洗钱、身份识别、开户</p>
+                        </div>
+
+                        <div class="fatiao">
+                            <p>金融机构不得利用格式条款、通知、声明等方式，作出排除或者限制消费者权利、减轻或者免除自身责任、加重消费者责任的不公平规定。</p>
+                            <p class="fatiao-chuchu">——《金融消费者权益保护实施办法》相关条款　关键词：格式条款、免责、公平</p>
+                        </div>
+
+                        <div class="fatiao">
+                            <p>银行、支付机构不得以默认勾选、强制搭售等方式，要求消费者同意其提供的产品或服务，不得将存款、贷款与理财、保险等产品强制捆绑销售。</p>
+                            <p class="fatiao-chuchu">——金融消费者权益保护相关规定　关键词：强制搭售、捆绑销售、默认勾选</p>
+                        </div>
+
+                    </div>
+
+                    <!-- 一条都搜不到时冒出来的提示块，平时是藏着的 -->
+                    <!-- class="wujieguo" 默认 display:none 藏起来不占地方（见 extra.css），
+                         只有 JS 发现一条都没搜到时，才给它加个 xianshi 类，让它显示。 -->
+                    <div class="wujieguo" id="faguiwujieguo">
+                        没有找到匹配的法条要点，换个关键词试试吧。
+                    </div>
+
+                </article>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <!-- 页脚用 <footer>
+         <footer> 就是"页面的页脚区域"，放的是版权、联系方式、辅助链接
+         这类每个页面都有的收尾内容，比用 <div> 更清楚。 -->
+    <footer class="yejiao">
+        <div class="banxin">
+
+            <!-- 页脚三栏内容：三个栏目各占 1/3、都靠左站，排成一行三列 -->
+            <div class="clearfix">
+
+                <!-- 第一栏：基础知识（放基础类栏目的快捷入口） -->
+                <div class="yefoot-lie">
+                    <h3>基础知识</h3>
+                    <a href="jinrongchangshi.html">金融常识</a>
+                    <a href="chuxulicai.html">储蓄与理财</a>
+                    <a href="xinyongka.html">信用卡知识</a>
+                    <a href="daikuan.html">贷款知识</a>
+                    <a href="baoxian.html">保险知识</a>
+                </div>
+
+                <!-- 第二栏：投资与防范（放投资类和风险防范栏目的入口） -->
+                <div class="yefoot-lie">
+                    <h3>投资与防范</h3>
+                    <a href="jijin.html">基金知识</a>
+                    <a href="gupiao.html">股票知识</a>
+                    <a href="zhaiquan.html">债券知识</a>
+                    <a href="waihui.html">外汇知识</a>
+                    <a href="fengxianfangfan.html">金融风险防范</a>
+                </div>
+
+                <!-- 第三栏：关于本站（放制作信息） -->
+                <div class="yefoot-lie">
+                    <h3>关于本站</h3>
+                    <p>制作人：赵志浩</p>
+                    <p>指导教师：刘志静</p>
+                    <p>石家庄邮电职业技术学院</p>
+                    <p>计算机应用技术（金融信息技术方向）</p>
+                </div>
+
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="banquan">
+                <p>版权所有 &copy; 2026 金融知识科普网　赵志浩保留所有权利</p>
+                <p>本站内容仅用于金融知识普及与教学演示，部分数据有所偏差。</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 引入本页脚本（相对路径）：本页全部 JavaScript 都集中在这一个文件里 -->
+    <script src="js/jinrongfagui.js"></script>
+
+</body>
+
+</html>

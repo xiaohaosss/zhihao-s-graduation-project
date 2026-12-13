@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<!-- 文件名：baoxian.html -->
+<!-- 功能描述：金融科普网站保险知识页，包含页面横幅、四类险种入口带、
+             左侧栏（保障需求自测、相关推荐、购买保险的注意事项）、
+             右侧正文（保险基本概念、四大险种、理赔流程）、页脚 -->
+
+
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <title>金融知识科普网 - 保险</title>
+    <!-- 浏览器标签页上的logo 图标 、`rel="icon"`：代表这个外部的资源是网页图标-->
+    <link rel="icon" href="images/logotubiao.png">
+    <!-- 引入本页对应的CSS（相对路径）：本页全部样式都集中在这一个文件里 -->
+    <link rel="stylesheet" href="css/baoxian.css">
+</head>
+
+<body>
+
+    <!-- ==================== 顶部头部（固定定位） ==================== -->
+    <!-- 头部区域用 <header>、导航用 <nav>
+         <header> 就是"页面的头部区域"、<nav> 就是"导航区域"。用这些
+         看名字就懂的标签，网页结构对浏览器、对对读代码的人都更清楚。
+         整条头部用 CSS 固定定位钉在窗口顶部，页面滚动时始终可见。 -->
+    <header class="dingbu">
+
+        <!-- 第一行：logo、网站名称、宣传语 -->
+        <div class="dingbu-shang">
+            <!-- clearfix 是干吗的：
+                 这一行里 logo、网站名、宣传语都用了 float，这些小东西
+                 一“飘”起来，外面的父盒子就量不出它们有多高、自己缩没了。
+                 给父盒子加上 class="clearfix"，高度就能重新撑起来，
+                 免得下面的导航栏顶上来。 -->
+            <div class="banxin clearfix">
+                <!-- 网站 logo：使用 images 目录下的 logo 图标 -->
+                <img class="logo" src="images/logotubiao.png" alt="金融知识科普网logo" width="58" height="58">
+                <!-- 网站名称：全站唯一的 h1（一个页面只应有一个 h1，表示页面主标题） -->
+                <h1 class="wangzhanming">金融知识科普网</h1>
+                <!-- 网站宣传语：让它靠右站，贴到最右边 -->
+                <p class="xuanchuanyu">普及金融知识 · 提升金融素养 · 防范金融风险</p>
+            </div>
+        </div>
+
+        <!-- 第二行：主导航栏，包含全部 15 个页面的链接。
+             当前页面对应的菜单项由本页 JavaScript 自动加高亮类，HTML 里不用手写 -->
+        <nav class="daohang">
+            <!-- 外层再套一个版心，让 15 个菜单项和下面正文保持左右对齐 -->
+            <div class="banxin clearfix">
+                <!-- 导航就是一串链接，用 <ul><li> 的清单来装最顺手；
+                     每个 <li> 加上 float: left 之后，就从竖着排变成横向一行。 -->
+                <ul class="clearfix">
+                    <li><a href="shouye.html">首页</a></li>
+                    <li><a href="jinrongchangshi.html">金融常识</a></li>
+                    <li><a href="chuxulicai.html">储蓄理财</a></li>
+                    <li><a href="xinyongka.html">信用卡</a></li>
+                    <li><a href="daikuan.html">贷款</a></li>
+                    <li><a href="baoxian.html">保险</a></li>
+                    <li><a href="jijin.html">基金</a></li>
+                    <li><a href="gupiao.html">股票</a></li>
+                    <li><a href="zhaiquan.html">债券</a></li>
+                    <li><a href="waihui.html">外汇</a></li>
+                    <li><a href="fengxianfangfan.html">风险防范</a></li>
+                    <li><a href="zhengxin.html">个人征信</a></li>
+                    <li><a href="shuzihuobi.html">数字货币</a></li>
+                    <li><a href="jinrongfagui.html">金融法规</a></li>
+                    <li><a href="guanyuwomen.html">关于我们</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- ==================== 页面主体 ==================== -->
+    <!-- main 标签就是页面里"真正主要内容"那一块，专门圈出正文
+         （把头部导航、页脚这些辅助区域排除在外）。一看就知道"正文从这里开始"，
+         读代码的人也清楚这块是核心。这里只放内容，样子都交给 CSS 去管。 -->
+    <main>
+
+        <!-- ---------- 页面横幅 ---------- -->
+        <!-- 顶部那条深蓝渐变横幅：放本页大标题、一句副标题，以及"首页 > 当前栏目"
+             的面包屑。section 就是页面里"一段独立内容区块"。横幅的配色和留白
+             由公共样式 .yemiantou 统一管（见 _content.css），本页不用再写。 -->
+        <section class="yemiantou">
+            <div class="banxin">
+                <h1>保险知识</h1>
+                <p>用小额的确定支出，换一份不确定风险的保障</p>
+                <div class="mianbaoxie">
+                    <a href="shouye.html">首页</a> &gt; 保险知识
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- 内容区：险种入口 + 左窄自测 + 右宽正文 ---------- -->
+        <!-- 本页把工具放左边、正文放右边，上面再加一条四个险种的入口带。
+             左栏窄（300px），只放自测问卷和两张小卡；右栏宽（870px），放全部讲解。 -->
+        <div class="neirong">
+
+            <!-- ---------- 四类保险的快速入口 ---------- -->
+            <!-- 一进页面先看到四个色块，分别对应四大险种，点一下直接跳到下面的讲解。
+                 这样不想从头读的人，也能马上找到自己关心的那一类。 -->
+            <div class="banxin">
+                <div class="xianzhong-dai clearfix">
+
+                    <a class="xianzhong-kuai" href="#renshou">
+                        <span>寿</span>
+                        <h3>人寿保险</h3>
+                        <p>人不在了，钱还在</p>
+                    </a>
+
+                    <a class="xianzhong-kuai" href="#jiankang">
+                        <span>健</span>
+                        <h3>健康保险</h3>
+                        <p>看病花钱有人分担</p>
+                    </a>
+
+                    <a class="xianzhong-kuai" href="#caichan">
+                        <span>财</span>
+                        <h3>财产保险</h3>
+                        <p>房子车子有保障</p>
+                    </a>
+
+                    <a class="xianzhong-kuai" href="#yiwai">
+                        <span>意</span>
+                        <h3>意外伤害保险</h3>
+                        <p>几百块买几十万</p>
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="banxin clearfix">
+
+                <!-- ========== 左侧窄栏：保障需求自测 + 推荐 + 提示 ========== -->
+                <!-- aside 就是页面里的"侧边栏"，本页放在左边。
+                     它不吸顶，就跟着页面一起滚；里面是自测问卷、推荐链接和一句提示。 -->
+                <aside class="cebian">
+
+                    <!-- 问卷工具：选择三项基本情况后生成配置建议 -->
+                    <!-- 这个小问卷是纯前端的交互：三个下拉框 select 让用户选情况，
+                         点按钮后由本页的 JavaScript 读取选择、组合出一段建议文字写进下方结果区。
+                         这里只负责把"框"和"按钮"摆出来，逻辑在 baoxian.extra.js 里。 -->
+                    <div class="suanqi">
+                        <h3>保障需求小自测</h3>
+
+                        <div class="suanqi-hang">
+                            <label for="jieduan">您的年龄段</label>
+                            <select class="suanqi-xuanze" id="jieduan">
+                                <option value="qingnian">18—30 岁</option>
+                                <option value="zhongnian" selected>31—45 岁</option>
+                                <option value="zhonglaonian">46—60 岁</option>
+                            </select>
+                        </div>
+
+                        <div class="suanqi-hang">
+                            <label for="fudan">您的家庭负担</label>
+                            <select class="suanqi-xuanze" id="fudan">
+                                <option value="wu">单身，无房贷</option>
+                                <option value="zhong" selected>有房贷或需赡养父母</option>
+                                <option value="zhongda">房贷 + 子女教育 + 赡养老人</option>
+                            </select>
+                        </div>
+
+                        <div class="suanqi-hang">
+                            <label for="yishen">已配置的保险</label>
+                            <select class="suanqi-xuanze" id="yishen">
+                                <option value="meiyou" selected>暂时没有</option>
+                                <option value="yiliao">只有基本医保</option>
+                                <option value="shangye">已有商业保险</option>
+                            </select>
+                        </div>
+
+                        <button class="suanqi-anniu" id="ziceanniu" type="button">生成建议</button>
+
+                        <div class="suanqi-jieguo" id="zicejieguo">选择三项信息后点击“生成建议”。</div>
+                    </div>
+
+                    <!-- 相关推荐链接 -->
+                    <!-- 一组站内跳转链接，引导读者去看相关的其他科普页（HTML 里的 a 标签，
+                          href 指向对应页面的文件名）。 -->
+                    <div class="cebian-ka">
+                        <h3>相关知识点推荐</h3>
+                        <ul class="cebian-liebiao">
+                            <li><a href="chuxulicai.html">储蓄理财：应急金要准备多少</a></li>
+                            <li><a href="fengxianfangfan.html">风险防范：当心“代理退保”骗局</a></li>
+                            <li><a href="jinrongfagui.html">金融法规：投保人的权利</a></li>
+                            <li><a href="jijin.html">基金知识：保险和基金怎么分工</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 提示框 -->
+                    <!-- 深蓝渐变小卡片，放一句"保险不是存钱"的提醒，和页面主色呼应。 -->
+                    <div class="cebian-tishi">
+                        <h3>保险不是存钱</h3>
+                        <p>保障型保险的作用是<strong>转移风险</strong>，不是获取收益。如果一份保险既想要高保障、又想要高收益，往往两头都不理想，保费还会贵很多。</p>
+                    </div>
+
+                    <!-- 购买保险的注意事项 -->
+                    <!-- 这一节原来夹在正文中间，可它一挪走，左边就滑空了。
+                         放到左栏最下面，左边从头到尾都有内容，右栏也短一截。
+                         标题不带“三、”：右边正文的编号已经重新排过，带了会撞号。 -->
+                    <div class="cebian-ka cebian-zhuan">
+                        <h3>购买保险的注意事项</h3>
+                        <ul class="zhuyi-liebiao">
+                            <li><strong>先保障、后理财：</strong>先把意外险、医疗险、重疾险这些保障型产品配置好，再考虑年金险、分红险等偏理财性质的产品。保障没做足就急着买理财型保险，是常见的本末倒置。</li>
+                            <li><strong>如实告知健康状况：</strong>投保时的健康告知问卷必须如实填写。隐瞒既往病史，一旦出险保险公司有权拒赔甚至解除合同，交的保费也可能拿不回来。</li>
+                            <li><strong>看清免责条款：</strong>合同里“责任免除”部分写明了哪些情况不赔，比如等待期内出险、从事高风险运动、酒后驾驶等。这一部分比“保什么”更需要逐条阅读。</li>
+                            <li><strong>保额要够用、保费要能承受：</strong>家庭总保费支出一般建议控制在年收入的 5% 到 10% 之间。保额定得太低起不到保障作用，保费交得太高又会影响正常生活。</li>
+                            <li><strong>优先给家庭经济支柱投保：</strong>给孩子买保险之前，先确保大人的保障已经做好。大人才是家庭收入来源，支柱倒下对家庭的影响远大于孩子生病。</li>
+                        </ul>
+                    </div>
+
+                </aside>
+
+                <!-- ========== 左侧主内容 ========== -->
+                <!-- article 就是页面里"一篇独立文章"那一块，这里放本页的讲解正文。
+                     .zhuneirong 是左侧那块白色卡片（宽 830px、靠左排），
+                     所有文字、表格、图片都排在它里面。 -->
+                <article class="zhuneirong">
+
+                    <!-- 小节一：图文混排 -->
+                    <!-- 第一个小标题用 .tongyibiaoti（统一标题样式：左边一条金色竖线）。
+                         class 里再加 clearfix，是因为这一节里有图片靠左排，
+                         不撑开高度的话会搅乱后面的排版。 -->
+                    <h2 class="tongyibiaoti">一、保险的基本概念</h2>
+                    <div class="tuwen clearfix">
+                        <img src="images/baoxian-gainian.jpg" alt="保险基本概念示意图" width="240" height="150">
+                        <p>保险的本质是<strong>把一个人难以承受的大额损失，分摊给很多个人共同承担</strong>。每个人交一笔金额不大的保费，汇成一个资金池；当其中某个人发生合同约定的风险时，就从这个资金池里拿钱补偿他。因为风险发生在谁身上事先无法确定，所以这种“我为人人、人人为我”的互助机制才能成立。</p>
+                        <p>一份保险合同里通常涉及四个角色：<strong>保险人</strong>是收保费、承担赔付责任的保险公司；<strong>投保人</strong>是交保费、签合同的人；<strong>被保险人</strong>是受保险合同保障、出险后能获得赔付的人；<strong>受益人</strong>是被保险人出险后实际领取保险金的人。投保人和被保险人可以是同一个人，也可以不是。</p>
+                        <p>另外两个最常被提到的概念是<strong>保费</strong>和<strong>保额</strong>：保费是你每年（或每月）交给保险公司的钱，保额是出险时保险公司最多赔给你的钱。同样一份保险，保额越高、保障范围越广，需要交的保费也就越多。</p>
+                    </div>
+
+                    <!-- 小节二：四类保险，图文混排 -->
+                    <h2 class="tongyibiaoti">二、保险的主要种类</h2>
+                    <div class="zhengwen">
+                        <p>按保障对象的不同，与普通人关系最密切的保险可以分为四大类。它们解决的问题各不相同，一般需要搭配使用，而不是只买其中一种。</p>
+                    </div>
+
+                    <!-- 险种一：人寿保险 -->
+                    <!-- 每个险种是一张小卡片 .xianzhong：浅蓝灰底 + 左侧深蓝竖条。
+                         图片用 float 靠左排、文字自动绕到右边，形成图文混排；
+                         卡片加 clearfix 是因为里面有靠左排的图片，要重新撑开高度。 -->
+                    <div class="xianzhong clearfix" id="renshou">
+                        <img src="images/baoxian-shou.jpg" alt="人寿保险示意图" width="200" height="125">
+                        <h3>人寿保险</h3>
+                        <p>以人的生死为保障对象。被保险人在保险期间内身故或全残，保险公司按约定给付保险金。定期寿险保费低、保额高，适合家庭经济支柱配置，用来保证“万一自己不在了，家人的房贷和孩子教育还有着落”。</p>
+                    </div>
+
+                    <!-- 险种二：健康保险 -->
+                    <div class="xianzhong fany clearfix" id="jiankang">
+                        <img src="images/baoxian-jiankang.jpg" alt="健康保险示意图" width="200" height="126">
+                        <h3>健康保险</h3>
+                        <p>主要包括医疗险和重大疾病保险。医疗险报销住院和门诊产生的实际医疗费用，是医保之外的有力补充；重疾险则在确诊合同约定的重大疾病时一次性给付一笔钱，用来弥补患病期间的收入损失和康复支出。</p>
+                    </div>
+
+                    <!-- 险种三：财产保险 -->
+                    <div class="xianzhong clearfix" id="caichan">
+                        <img src="images/baoxian-caichan.jpg" alt="财产保险示意图" width="200" height="124">
+                        <h3>财产保险</h3>
+                        <p>以物质财产及其相关利益为保障对象，常见的有机动车保险、家庭财产保险、企业财产保险。财产险遵循“损失补偿”原则，赔付金额以实际损失为限，不会因为投保而获利，所以同一份财产没必要在多家公司重复投保。</p>
+                    </div>
+
+                    <!-- 险种四：意外伤害保险 -->
+                    <div class="xianzhong fany clearfix" id="yiwai">
+                        <img src="images/baoxian-yiwai.jpg" alt="意外伤害保险示意图" width="200" height="125">
+                        <h3>意外伤害保险</h3>
+                        <p>保障因“外来的、突发的、非本意的、非疾病的”事故造成的身体伤害。意外险保费低、杠杆高，几百元就能买到几十万元保额，是性价比最高的一类保险，几乎所有年龄段都建议配置。</p>
+                    </div>
+
+                    <!-- 小节三 -->
+                    <!-- 用无序列表 .liebiao 列"购买注意事项"：圆点是凭空变出来一个看不见小标签
+                         画成的金色小点（去掉了浏览器默认圆点，颜色才能换成网站的金），
+                         每条要点加粗做重点。 -->
+                    <!-- 小节四：理赔流程 -->
+                    <!-- 理赔流程用带圆形序号的竖向流程图 .liucheng：每个 li 左边一个金色
+                         圆形数字，步骤之间用一条浅蓝竖线连起来（竖线是凭空变出来的小标签画的）。 -->
+                    <h2 class="tongyibiaoti">三、理赔流程</h2>
+                    <div class="zhengwen">
+                        <p>很多人担心“买保险容易、理赔难”。其实保险公司的理赔是有明确流程和时限规定的，只要材料齐全、事实清楚，理赔并不复杂。整个流程一般分为四步。</p>
+                    </div>
+                    <ul class="liucheng">
+                        <li>
+                            <span class="liucheng-num">1</span>
+                            <h3>出险报案</h3>
+                            <p>发生保险事故后，尽快通过保险公司客服电话、官方 App 或线下网点报案。多数合同要求在事故发生后 10 日内通知保险公司，及时报案能避免因延迟通知产生的争议。</p>
+                        </li>
+                        <li>
+                            <span class="liucheng-num">2</span>
+                            <h3>准备并提交材料</h3>
+                            <p>按客服指引准备理赔材料，通常包括保险合同、身份证明、医院诊断证明、病历、费用发票等。材料不齐是最常见的延迟原因，提交前可以先要一份材料清单逐项核对。</p>
+                        </li>
+                        <li>
+                            <span class="liucheng-num">3</span>
+                            <h3>保险公司审核</h3>
+                            <p>保险公司对事故是否属于保险责任、材料是否真实进行调查核实。情形复杂的案件，法律规定应当在 30 日内作出核定，核定通过后一般 10 日内支付保险金。</p>
+                        </li>
+                        <li>
+                            <span class="liucheng-num">4</span>
+                            <h3>领取保险金</h3>
+                            <p>审核通过后，保险金会打入投保人或受益人指定的银行账户。如果对理赔结论有异议，可以向保险公司申诉，也可以向监管部门投诉或通过法律途径解决。</p>
+                        </li>
+                    </ul>
+
+                </article>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <!-- 页脚用 <footer>
+         <footer> 就是"页面的页脚区域"，放的是版权、联系方式、辅助链接
+         这类每个页面都有的收尾内容，比用 <div> 更清楚。 -->
+    <footer class="yejiao">
+        <div class="banxin">
+
+            <!-- 页脚三栏内容：三个栏目各占 1/3、都靠左站，排成一行三列 -->
+            <div class="clearfix">
+
+                <!-- 第一栏：基础知识（放基础类栏目的快捷入口） -->
+                <div class="yefoot-lie">
+                    <h3>基础知识</h3>
+                    <a href="jinrongchangshi.html">金融常识</a>
+                    <a href="chuxulicai.html">储蓄与理财</a>
+                    <a href="xinyongka.html">信用卡知识</a>
+                    <a href="daikuan.html">贷款知识</a>
+                    <a href="baoxian.html">保险知识</a>
+                </div>
+
+                <!-- 第二栏：投资与防范（放投资类和风险防范栏目的入口） -->
+                <div class="yefoot-lie">
+                    <h3>投资与防范</h3>
+                    <a href="jijin.html">基金知识</a>
+                    <a href="gupiao.html">股票知识</a>
+                    <a href="zhaiquan.html">债券知识</a>
+                    <a href="waihui.html">外汇知识</a>
+                    <a href="fengxianfangfan.html">金融风险防范</a>
+                </div>
+
+                <!-- 第三栏：关于本站（放制作信息） -->
+                <div class="yefoot-lie">
+                    <h3>关于本站</h3>
+                    <p>制作人：赵志浩</p>
+                    <p>指导教师：刘志静</p>
+                    <p>石家庄邮电职业技术学院</p>
+                    <p>计算机应用技术（金融信息技术方向）</p>
+                </div>
+
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="banquan">
+                <p>版权所有 &copy; 2026 金融知识科普网　赵志浩保留所有权利</p>
+                <p>本站内容仅用于金融知识普及与教学演示，部分数据有所偏差。</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 引入本页脚本（相对路径）：本页全部 JavaScript 都集中在这一个文件里 -->
+    <script src="js/baoxian.js"></script>
+
+</body>
+
+</html>

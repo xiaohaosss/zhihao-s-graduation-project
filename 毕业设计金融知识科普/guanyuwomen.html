@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<!-- 文件名：guanyuwomen.html -->
+<!-- 功能描述：金融科普网站关于我们页，包含页面横幅、
+             小节左标题右内容的错位排版（网站缘起、内容与制作说明、制作团队、
+             带 JavaScript 表单验证的留言板）、页尾深蓝联系带与免责说明、页脚 -->
+
+
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <title>金融知识科普网 - 关于我们</title>
+    <!-- 浏览器标签页上的logo 图标 、`rel="icon"`：代表这个外部的资源是网页图标-->
+    <link rel="icon" href="images/logotubiao.png">
+    <!-- 引入本页对应的CSS（相对路径）：本页全部样式都集中在这一个文件里 -->
+    <link rel="stylesheet" href="css/guanyuwomen.css">
+</head>
+
+<body>
+
+    <!-- ==================== 顶部头部（固定定位） ==================== -->
+    <!-- 头部区域用 <header>、导航用 <nav>
+         <header> 就是"页面的头部区域"、<nav> 就是"导航区域"。用这些
+         看名字就懂的标签，网页结构对浏览器、对对读代码的人都更清楚。
+         整条头部用 CSS 固定定位钉在窗口顶部，页面滚动时始终可见。 -->
+    <header class="dingbu">
+
+        <!-- 第一行：logo、网站名称、宣传语 -->
+        <div class="dingbu-shang">
+            <!-- clearfix 是干吗的：
+                 这一行里 logo、网站名、宣传语都用了 float，这些小东西
+                 一“飘”起来，外面的父盒子就量不出它们有多高、自己缩没了。
+                 给父盒子加上 class="clearfix"，高度就能重新撑起来，
+                 免得下面的导航栏顶上来。 -->
+            <div class="banxin clearfix">
+                <!-- 网站 logo：使用 images 目录下的 logo 图标 -->
+                <img class="logo" src="images/logotubiao.png" alt="金融知识科普网logo" width="58" height="58">
+                <!-- 网站名称：全站唯一的 h1（一个页面只应有一个 h1，表示页面主标题） -->
+                <h1 class="wangzhanming">金融知识科普网</h1>
+                <!-- 网站宣传语：让它靠右站，贴到最右边 -->
+                <p class="xuanchuanyu">普及金融知识 · 提升金融素养 · 防范金融风险</p>
+            </div>
+        </div>
+
+        <!-- 第二行：主导航栏，包含全部 15 个页面的链接。
+             当前页面对应的菜单项由本页 JavaScript 自动加高亮类，HTML 里不用手写 -->
+        <nav class="daohang">
+            <!-- 外层再套一个版心，让 15 个菜单项和下面正文保持左右对齐 -->
+            <div class="banxin clearfix">
+                <!-- 导航就是一串链接，用 <ul><li> 的清单来装最顺手；
+                     每个 <li> 加上 float: left 之后，就从竖着排变成横向一行。 -->
+                <ul class="clearfix">
+                    <li><a href="shouye.html">首页</a></li>
+                    <li><a href="jinrongchangshi.html">金融常识</a></li>
+                    <li><a href="chuxulicai.html">储蓄理财</a></li>
+                    <li><a href="xinyongka.html">信用卡</a></li>
+                    <li><a href="daikuan.html">贷款</a></li>
+                    <li><a href="baoxian.html">保险</a></li>
+                    <li><a href="jijin.html">基金</a></li>
+                    <li><a href="gupiao.html">股票</a></li>
+                    <li><a href="zhaiquan.html">债券</a></li>
+                    <li><a href="waihui.html">外汇</a></li>
+                    <li><a href="fengxianfangfan.html">风险防范</a></li>
+                    <li><a href="zhengxin.html">个人征信</a></li>
+                    <li><a href="shuzihuobi.html">数字货币</a></li>
+                    <li><a href="jinrongfagui.html">金融法规</a></li>
+                    <li><a href="guanyuwomen.html">关于我们</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- ==================== 页面主体 ==================== -->
+    <!-- 整页正文主体用 <main> 包起来（这是 HTML 自带的一个标签，专门表示“页面核心内容”，
+         浏览器和读屏软件一看就知道这块是正文，不是导航也不是页脚）。 -->
+    <main>
+
+        <!-- ---------- 页面横幅 ---------- -->
+        <!-- 顶部这块深蓝大横幅，用 <section class="yemiantou">（全站通用的“页面横幅”样式）。
+             里面的 .banxin 负责把内容左右居中、对齐。 -->
+        <section class="yemiantou">
+            <div class="banxin">
+                <h1>关于我们</h1>
+                <p>毕业设计——金融知识科普网站</p>
+                <!-- 面包屑：显示“首页 > 关于我们”，&gt; 是大于号的转义写法。 -->
+                <div class="mianbaoxie">
+                    <a href="shouye.html">首页</a> &gt; 关于我们
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- 内容区 ---------- -->
+        <!-- 外层 .neirong 负责上下留白，把横幅和页脚隔开。 -->
+        <div class="neirong">
+
+            <!-- ========== 正文：一条条“左标题 + 右内容”的横段 ========== -->
+            <!-- 这页的写法跟别页都不一样：每一小节不是标题在上面、内容在下面，
+                 而是标题单独占左边一条窄位置，内容排在右边，
+                 中间用一条浅灰细线把上下两节分开，看着像文档或杂志的栏目。 -->
+            <div class="banxin">
+
+                <!-- 小节一 -->
+                <section class="hang clearfix">
+                    <!-- 左边窄条：只放小节标题。
+                         <h2> 二级标题，class="tongyibiaoti" 是通用小节标题样式（金色竖线）。 -->
+                    <div class="hang-biaoti">
+                        <h2 class="tongyibiaoti">一、为什么做这个网站</h2>
+                    </div>
+                    <!-- 右边宽的那块：正文段落统一放 class="zhengwen"（首行缩进两格、统一字号行高）。 -->
+                    <div class="hang-nei">
+                        <div class="zhengwen">
+                            <p>做这个网站的想法，是因为在中国邮政储蓄银行实习的经历，让我有机会直接面对不同年龄、不同职业的客户，也深刻感受到金融服务 “最后一公里” 中的信息不对称问题。许多客户能够办理基础业务，但对征信、银行卡安全、理财产品风险等知识理解不够深入，容易在面对复杂金融产品或陌生操作时产生犹豫、误解甚至财产损失。因此，我希望通过毕业设计搭建一个金融知识科普网站，把银行日常服务中常见的风险点和业务知识转化为清晰、易懂、可查询的内容，帮助用户提升金融素养，也让金融服务更有温度、更具普惠性。</p>
+                            <p>当前电信网络诈骗和金融诈骗手段不断翻新，部分诈骗分子利用虚假投资、冒充客服、转账诱导、虚假借贷等方式侵害群众利益，而金融知识不足往往是导致受骗的重要原因。做金融知识科普网站，不仅是为了传播概念，更是要建立一个面向大众的防诈预警入口，让用户能够及时了解最新诈骗类型、识别危险信号、掌握正确处理方式。通过结构化的知识内容、案例解析和风险提示，可以帮助用户增强防范意识，减少盲目转账和非理性投资行为。</p>
+                            <p>所以做这个网站，就是希望<strong>为防范金融诈骗贡献一份自己的力量</strong>：把风险防范和个人征信作为全站的重点内容，用日常语言讲清楚骗子常用的话术、容易踩的坑和正规的核实渠道，让身边人多一分警惕、少一分损失。</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 小节二 -->
+                <section class="hang clearfix">
+                    <div class="hang-biaoti">
+                        <h2 class="tongyibiaoti">二、网站内容与制作说明</h2>
+                    </div>
+                    <div class="hang-nei">
+                        <div class="zhengwen">
+                            <p>网站一共 15 个页面，覆盖从金融常识到风险防范的主要知识点，具体包括：金融常识、储蓄与理财、信用卡、贷款、保险、基金、股票、债券、外汇、金融风险防范、个人征信、数字货币、金融法规常识，以及本站的介绍与留言页面。每个页面的正文都尽量给出表格、列表或流程图，方便对照理解。</p>
+                            <p>在技术实现上，本站使用<strong>纯手工编写的 HTML5、CSS3 和原生 JavaScript</strong> 完成，没有使用任何前端框架或第三方库。页面采用语义化标签搭建结构，样式全部写在外部 CSS 文件中，交互行为写在外部 JavaScript 文件中，做到了结构、表现、行为三者分离。布局以浮动和定位为基础，配合 CSS3 的圆角、阴影、渐变、过渡和关键帧动画，在保证兼容性的同时也兼顾了视觉效果。</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 小节三：制作团队 -->
+                <section class="hang clearfix">
+                    <div class="hang-biaoti">
+                        <h2 class="tongyibiaoti">三、制作团队</h2>
+                    </div>
+                    <div class="hang-nei">
+                        <!-- 这一层加了 clearfix，因为里面两张团队卡片都靠左横着排（float:left），
+                             如果不把父盒子高度撑开，下面的留言板就会往上顶、排到卡片旁边去。 -->
+                        <div class="clearfix">
+
+                            <!-- 团队卡片：class="tuandui-kapian"（白色圆角卡片，见 extra.css）。 -->
+                            <div class="tuandui-kapian">
+                                <!-- 头像用文字代替图片：一个圆形深蓝方块里写姓氏首字，
+                                     不用任何图片素材也能做出头像效果。 -->
+                                <div class="tuandui-touxiang">赵</div>
+                                <h3>赵志浩</h3>
+                                <p>石家庄邮电职业技术学院<br>计算机应用技术（金融信息技术方向）<br>金融信息 2401 班</p>
+                                <!-- 分工说明，class="tuandui-fengong" 上面一条虚线和基本信息分开。 -->
+                                <p class="tuandui-fengong">负责：选题策划、内容编写、页面设计与前端开发</p>
+                            </div>
+
+                            <div class="tuandui-kapian">
+                                <div class="tuandui-touxiang">刘</div>
+                                <h3>刘志静</h3>
+                                <p>大数据与人工智能学院<br>讲师</p>
+                                <p class="tuandui-fengong">负责：选题指导、内容审核、技术方案把关</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 小节四：留言板 -->
+                <section class="hang clearfix">
+                    <div class="hang-biaoti">
+                        <h2 class="tongyibiaoti">四、在线留言</h2>
+                        <!-- 这块顺手把“留言只是演示”这件事写在标题底下，
+                             原来它在边栏里，边栏拆掉之后就挪到这儿，位置更贴近表单。 -->
+                        <p class="hang-fu">本站是<strong>静态教学演示页面</strong>，留言不会上传到后台，表单主要用于演示 JavaScript 的表单验证功能。</p>
+                    </div>
+                    <div class="hang-nei">
+                        <div class="zhengwen">
+                            <p>如果你对网站内容有任何建议，或者发现了错误和不准确的地方，欢迎在下面留言告诉我们。带 <span class="bixian">*</span> 的项目为必填项，留言内容请不少于 10 个字。</p>
+                        </div>
+
+                        <!-- 留言表单：novalidate 关掉了浏览器自带的英文报错气泡，
+                             改由本页 JavaScript 给出统一的中文提示。
+                             action="#" method="post" 是表单提交要去的地方和方式
+                             （本站是静态页、没有后台，提交会被 JS 拦住）。 -->
+                        <form class="liuyan" id="liuyanbiao" action="#" method="post" novalidate>
+
+                            <!-- 姓名 -->
+                            <!-- 每一组“字段”用 .liuyan-hang 包住：上面 <label> 标签、中间 <input> 输入框、
+                                 下面 <p> 错误提示。label 的 for 和 input 的 id 对应，点文字就能聚焦输入框。 -->
+                            <div class="liuyan-hang">
+                                <label for="xingming">您的姓名 <span class="bixian">*</span></label>
+                                <input class="liuyan-shuru" id="xingming" type="text" placeholder="请输入您的姓名">
+                                <!-- 错误提示：默认隐藏（CSS 里 display:none），JS 校验不通过时加 xianshi 类显示。 -->
+                                <p class="liuyan-tishi" id="xingmingtishi">姓名不能为空</p>
+                            </div>
+
+                            <!-- 邮箱 -->
+                            <div class="liuyan-hang">
+                                <label for="youxiang">电子邮箱 <span class="bixian">*</span></label>
+                                <input class="liuyan-shuru" id="youxiang" type="email" placeholder="例如：example@qq.com">
+                                <p class="liuyan-tishi" id="youxiangtishi">请输入正确的邮箱地址</p>
+                            </div>
+
+                            <!-- 留言内容 -->
+                            <!-- 多行输入用 <textarea>（文本框），单行用 <input>。 -->
+                            <div class="liuyan-hang">
+                                <label for="liuyanneirong">留言内容 <span class="bixian">*</span></label>
+                                <textarea class="liuyan-wenben" id="liuyanneirong" placeholder="请输入您的留言，不少于 10 个字"></textarea>
+                                <p class="liuyan-tishi" id="liuyanneirongtishi">留言内容不能少于 10 个字</p>
+                                <!-- 实时字数统计，由 JavaScript 在打字时更新这段文字。 -->
+                                <p class="liuyan-jishu" id="liuyanjishu">已输入 0 个字（不少于 10 个字）</p>
+                            </div>
+
+                            <!-- 提交按钮：<button type="submit"> 一点就会触发表单的 onsubmit 事件，
+                                 交给 JS 做统一校验（并拦截真正提交）。 -->
+                            <button class="liuyan-anniu" id="liuyananniu" type="submit">提交留言</button>
+
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- ========== 页尾深蓝联系带 ========== -->
+        <!-- 原来“联系方式”挂在右侧边栏里，现在边栏取消了，
+             这几行基本信息就挪到页面最下面，做成一条横着铺满的深蓝带子，五项并排。 -->
+        <div class="lianxi-dai">
+            <div class="banxin">
+                <ul class="lianxi-liebiao clearfix">
+                    <li><span>学校</span><strong>石家庄邮电职业技术学院</strong></li>
+                    <li><span>学院</span><strong>大数据与人工智能学院</strong></li>
+                    <li><span>班级</span><strong>金融信息 2401</strong></li>
+                    <li><span>制作人</span><strong>赵志浩</strong></li>
+                    <li><span>指导教师</span><strong>刘志静</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========== 页尾两条说明 ========== -->
+        <!-- 免责声明和留言说明也都从边栏搬了下来，两条并排垫在最底下，字号比正文小一点。 -->
+        <div class="jieshu">
+            <div class="banxin clearfix">
+                <div class="fuzhu-tiao">
+                    <h3>关于留言的说明</h3>
+                    <p>本站是<strong>静态教学演示页面</strong>，留言不会上传到后台。表单主要用于演示 JavaScript 的表单验证功能。</p>
+                </div>
+                <div class="fuzhu-tiao fuzhu-mianze">
+                    <h3>免责声明</h3>
+                    <p>本站全部内容仅用于金融知识普及与教学演示，不构成任何投资建议。文中涉及的利率、汇率、费率均为示意数据，实际办理业务时请以金融机构官方公布的信息为准。</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <!-- 页脚用 <footer>
+         <footer> 就是"页面的页脚区域"，放的是版权、联系方式、辅助链接
+         这类每个页面都有的收尾内容，比用 <div> 更清楚。 -->
+    <footer class="yejiao">
+        <div class="banxin">
+
+            <!-- 页脚三栏内容：三个栏目各占 1/3、都靠左站，排成一行三列 -->
+            <div class="clearfix">
+
+                <!-- 第一栏：基础知识（放基础类栏目的快捷入口） -->
+                <div class="yefoot-lie">
+                    <h3>基础知识</h3>
+                    <a href="jinrongchangshi.html">金融常识</a>
+                    <a href="chuxulicai.html">储蓄与理财</a>
+                    <a href="xinyongka.html">信用卡知识</a>
+                    <a href="daikuan.html">贷款知识</a>
+                    <a href="baoxian.html">保险知识</a>
+                </div>
+
+                <!-- 第二栏：投资与防范（放投资类和风险防范栏目的入口） -->
+                <div class="yefoot-lie">
+                    <h3>投资与防范</h3>
+                    <a href="jijin.html">基金知识</a>
+                    <a href="gupiao.html">股票知识</a>
+                    <a href="zhaiquan.html">债券知识</a>
+                    <a href="waihui.html">外汇知识</a>
+                    <a href="fengxianfangfan.html">金融风险防范</a>
+                </div>
+
+                <!-- 第三栏：关于本站（放制作信息） -->
+                <div class="yefoot-lie">
+                    <h3>关于本站</h3>
+                    <p>制作人：赵志浩</p>
+                    <p>指导教师：刘志静</p>
+                    <p>石家庄邮电职业技术学院</p>
+                    <p>计算机应用技术（金融信息技术方向）</p>
+                </div>
+
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="banquan">
+                <p>版权所有 &copy; 2026 金融知识科普网　赵志浩保留所有权利</p>
+                <p>本站内容仅用于金融知识普及与教学演示，部分数据有所偏差。</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 引入本页脚本（相对路径）：本页全部 JavaScript 都集中在这一个文件里 -->
+    <script src="js/guanyuwomen.js"></script>
+
+</body>
+
+</html>

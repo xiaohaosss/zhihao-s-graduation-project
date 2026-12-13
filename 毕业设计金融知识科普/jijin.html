@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<!-- 文件名：jijin.html -->
+<!-- 功能描述：金融科普网站基金知识页，包含页面横幅、左侧正文（什么是基金、四大类基金、
+             申购与赎回、风险等级）、定投收益试算、页脚 -->
+
+
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <title>金融知识科普网 - 基金</title>
+    <!-- 浏览器标签页上的logo 图标 、`rel="icon"`：代表这个外部的资源是网页图标-->
+    <link rel="icon" href="images/logotubiao.png">
+    <!-- 引入本页对应的CSS（相对路径）：本页全部样式都集中在这一个文件里 -->
+    <link rel="stylesheet" href="css/jijin.css">
+</head>
+
+<body>
+
+    <!-- ==================== 顶部头部（固定定位） ==================== -->
+    <!-- 头部区域用 <header>、导航用 <nav>
+         <header> 就是"页面的头部区域"、<nav> 就是"导航区域"。用这些
+         看名字就懂的标签，网页结构对浏览器、对对读代码的人都更清楚。
+         整条头部用 CSS 固定定位钉在窗口顶部，页面滚动时始终可见。 -->
+    <header class="dingbu">
+
+        <!-- 第一行：logo、网站名称、宣传语 -->
+        <div class="dingbu-shang">
+            <!-- clearfix 是干吗的：
+                 这一行里 logo、网站名、宣传语都用了 float，这些小东西
+                 一“飘”起来，外面的父盒子就量不出它们有多高、自己缩没了。
+                 给父盒子加上 class="clearfix"，高度就能重新撑起来，
+                 免得下面的导航栏顶上来。 -->
+            <div class="banxin clearfix">
+                <!-- 网站 logo：使用 images 目录下的 logo 图标 -->
+                <img class="logo" src="images/logotubiao.png" alt="金融知识科普网logo" width="58" height="58">
+                <!-- 网站名称：全站唯一的 h1（一个页面只应有一个 h1，表示页面主标题） -->
+                <h1 class="wangzhanming">金融知识科普网</h1>
+                <!-- 网站宣传语：让它靠右站，贴到最右边 -->
+                <p class="xuanchuanyu">普及金融知识 · 提升金融素养 · 防范金融风险</p>
+            </div>
+        </div>
+
+        <!-- 第二行：主导航栏，包含全部 15 个页面的链接。
+             当前页面对应的菜单项由本页 JavaScript 自动加高亮类，HTML 里不用手写 -->
+        <nav class="daohang">
+            <!-- 外层再套一个版心，让 15 个菜单项和下面正文保持左右对齐 -->
+            <div class="banxin clearfix">
+                <!-- 导航就是一串链接，用 <ul><li> 的清单来装最顺手；
+                     每个 <li> 加上 float: left 之后，就从竖着排变成横向一行。 -->
+                <ul class="clearfix">
+                    <li><a href="shouye.html">首页</a></li>
+                    <li><a href="jinrongchangshi.html">金融常识</a></li>
+                    <li><a href="chuxulicai.html">储蓄理财</a></li>
+                    <li><a href="xinyongka.html">信用卡</a></li>
+                    <li><a href="daikuan.html">贷款</a></li>
+                    <li><a href="baoxian.html">保险</a></li>
+                    <li><a href="jijin.html">基金</a></li>
+                    <li><a href="gupiao.html">股票</a></li>
+                    <li><a href="zhaiquan.html">债券</a></li>
+                    <li><a href="waihui.html">外汇</a></li>
+                    <li><a href="fengxianfangfan.html">风险防范</a></li>
+                    <li><a href="zhengxin.html">个人征信</a></li>
+                    <li><a href="shuzihuobi.html">数字货币</a></li>
+                    <li><a href="jinrongfagui.html">金融法规</a></li>
+                    <li><a href="guanyuwomen.html">关于我们</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- ==================== 页面主体 ==================== -->
+    <!-- main 圈出本页核心内容。结构同其它内容页：顶部横幅 + 左正文 + 右边栏。 -->
+    <main>
+
+        <!-- ---------- 页面横幅 ---------- -->
+        <section class="yemiantou">
+            <div class="banxin">
+                <h1>基金知识</h1>
+                <p>把钱交给专业的人打理，先弄清他拿你的钱去做什么</p>
+                <div class="mianbaoxie">
+                    <a href="shouye.html">首页</a> &gt; 基金知识
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- 内容区：居中窄版心，一栏到底 ---------- -->
+        <!-- 本页不再左右分栏，整块内容收窄到 900px 放在正中间。
+             这样一行字不会太长，眼睛从左扫到右不用来回甩头，
+             读长段落反而比宽屏舒服。 -->
+        <div class="neirong">
+            <div class="banxin zhai">
+
+                <!-- ---------- 定投演示卡 ---------- -->
+                <!-- 一进页面先看点图：每月投 1000 元，按年化 6% 估算，
+                     1 年、2 年、3 年、5 年、10 年分别能攒到多少。
+                     柱子高矮一目了然，比一句"复利很厉害"有说服力。 -->
+                <div class="dingtou-ka">
+
+                    <h2>每月投 1000 元，十年后大概有多少</h2>
+                    <p class="dingtou-fu">按年化 6% 估算，每月投一次，收益继续留在里面滚。</p>
+
+                    <!-- 五根柱子。每根柱子分两截：下面深色是这些年投进去的本金，
+                         上面浅色是靠收益长出来的部分。柱子越高、浅色占比越大，
+                         说明时间越长，赚的钱占比越大。 -->
+                    <div class="zhutu clearfix">
+
+                        <div class="zhuzi zhu-1">
+                            <span class="zhu-zhi">1.23 万</span>
+                            <div class="zhu-tiao"><i></i></div>
+                            <p>1 年</p>
+                        </div>
+
+                        <div class="zhuzi zhu-2">
+                            <span class="zhu-zhi">2.54 万</span>
+                            <div class="zhu-tiao"><i></i></div>
+                            <p>2 年</p>
+                        </div>
+
+                        <div class="zhuzi zhu-3">
+                            <span class="zhu-zhi">3.93 万</span>
+                            <div class="zhu-tiao"><i></i></div>
+                            <p>3 年</p>
+                        </div>
+
+                        <div class="zhuzi zhu-4">
+                            <span class="zhu-zhi">6.98 万</span>
+                            <div class="zhu-tiao"><i></i></div>
+                            <p>5 年</p>
+                        </div>
+
+                        <div class="zhuzi zhu-5">
+                            <span class="zhu-zhi">16.39 万</span>
+                            <div class="zhu-tiao"><i></i></div>
+                            <p>10 年</p>
+                        </div>
+
+                    </div>
+
+                    <p class="zhutu-shuo">深色是投进去的本金，浅色是赚到的收益。这只是按固定收益率算出来的示意，实际收益会上下波动。</p>
+
+                    <!-- 定投试算器：按月定投的终值估算 -->
+                    <!-- 三个输入框（text）让用户填金额/收益率/年限，点按钮后由
+                         jijin.extra.js 计算并写回结果区。value 里是默认值，
+                         打开页面时会先算一次显示出来。 -->
+                    <div class="suanqi">
+                        <h3>基金定投试算器</h3>
+
+                        <div class="suanqi-hang">
+                            <label for="dingtoujine">每月定投金额（元）</label>
+                            <input class="suanqi-shuru" id="dingtoujine" type="text" value="1000">
+                        </div>
+
+                        <div class="suanqi-hang">
+                            <label for="shouyilv">预期年化收益率（%）</label>
+                            <input class="suanqi-shuru" id="shouyilv" type="text" value="6">
+                        </div>
+
+                        <div class="suanqi-hang">
+                            <label for="dingtounian">定投年限（年）</label>
+                            <input class="suanqi-shuru" id="dingtounian" type="text" value="10">
+                        </div>
+
+                        <button class="suanqi-anniu" id="dingtouanniu" type="button">开始试算</button>
+
+                        <div class="suanqi-jieguo" id="dingtoujieguo">填写三项数据后点击“开始试算”。</div>
+                    </div>
+
+                </div>
+
+                <!-- ---------- 正文 ---------- -->
+                <div class="zhengwen-ka">
+                    <article>    <!-- 小节一：图文混排 -->
+    <!-- .tuwen 是图文混排容器：图片靠左横着排、文字排在它右边。clearfix 把容器高度撑开。 -->
+                    <h2 class="tongyibiaoti">一、什么是基金</h2>
+                    <div class="tuwen clearfix">
+                        <img src="images/jijin-yunzuo.jpg" alt="基金运作流程示意图" width="240" height="151">
+                        <p>基金是一种<strong>集合投资</strong>方式：把很多投资者手里零散的钱汇集起来，交给专业的基金管理人统一运作，投资赚到的钱再按各自投入的份额分配给大家。它的本质是“凑钱一起投、专业的人来管”。</p>
+                        <p>一只基金通常涉及三方：<strong>基金份额持有人</strong>就是买了基金的你，是钱的所有者；<strong>基金管理人</strong>是基金公司，负责决定买什么、什么时候买卖；<strong>基金托管人</strong>一般是银行，负责保管资金、监督基金公司的操作。管理和托管分开，是为了防止基金公司直接碰钱，保护投资者利益。</p>
+                        <p>基金赚钱的方式有两种：一是基金持有的股票、债券价格上涨带来的<strong>净值增长</strong>；二是持有的债券利息、股票分红等<strong>投资收益</strong>。基金的价值用“单位净值”表示，买入时按净值折算成份额，赎回时再按当时的净值换回现金。</p>
+                    </div>
+
+                    <!-- 小节二 -->
+                    <!-- 用表格 .biaoge 对比四类基金（表头 thead + 表身 tbody）。
+                         表格适合"多项并列对比"，一眼看清风险/收益/适合人群的差异。 -->
+                    <h2 class="tongyibiaoti">二、基金的四大分类</h2>
+                    <div class="zhengwen">
+                        <p>按投资对象划分，最常见的基金有四类。它们的风险与收益，本质上取决于基金拿钱去买的是什么资产。</p>
+                    </div>
+                    <table class="biaoge">
+                        <caption>表 1　四类基金对比（风险由低到高排列）</caption>
+                        <thead>
+                            <tr>
+                                <th>基金类型</th>
+                                <th>主要投向</th>
+                                <th>风险等级</th>
+                                <th>收益特点</th>
+                                <th>适合人群</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="biaoge-zhong">货币基金</td>
+                                <td>短期国债、央行票据、同业存单</td>
+                                <td>很低</td>
+                                <td>收益接近活期以上的稳定水平</td>
+                                <td>放短期闲钱、追求灵活取用</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">债券基金</td>
+                                <td>国债、金融债、企业债等债券</td>
+                                <td>较低</td>
+                                <td>收益相对稳定，波动小于股票</td>
+                                <td>稳健型投资者、中长期配置</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">混合基金</td>
+                                <td>债券与股票按比例搭配</td>
+                                <td>中等</td>
+                                <td>股债比例决定收益与波动</td>
+                                <td>愿意承担一定波动换取更高收益</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">股票基金</td>
+                                <td>以股票为主（仓位通常不低于 80%）</td>
+                                <td>较高</td>
+                                <td>长期收益空间大，短期波动明显</td>
+                                <td>投资期限较长、能承受波动</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="zhengwen">
+                        <p>除了按投资对象划分，还可以按运作方式分为<strong>开放式基金</strong>和<strong>封闭式基金</strong>；按申赎是否随时进行分为普通开放式基金和定期开放式基金；按管理方式分为主动管理型和被动跟踪指数的<strong>指数基金</strong>。日常在手机银行、第三方平台上买到的，绝大多数是开放式基金。</p>
+                    </div>
+
+                    <!-- 小节三 -->
+                    <!-- 用描述列表 dl/dt/dd 解释"申购/赎回"相关术语：dt 放术语、dd 放解释，
+                         天然就是"名词 + 解释"的成对排版，比表格轻、比段落清楚。 -->
+                    <h2 class="tongyibiaoti">三、申购与赎回</h2>
+                    <div class="zhengwen">
+                        <p>买入基金叫<strong>申购</strong>，卖出基金叫<strong>赎回</strong>。这两个动作看起来只是点几下手机，但涉及的几个概念直接关系到你的实际收益。</p>
+                    </div>
+                    <dl class="shuyu-dingyi">
+                        <dt>单位净值</dt>
+                        <dd>每一份基金对应的实际资产价值。申购时按当天收盘后计算出的净值折算份额，赎回时也按当天净值换算成金额。</dd>
+                        <dt>申购费</dt>
+                        <dd>买入时收取的费用，一般在 0.1% 到 1.5% 之间，很多平台会打折。这笔钱是买入就已经发生的成本，一进一出直接减少实际收益。</dd>
+                        <dt>赎回费</dt>
+                        <dd>卖出时收取的费用，持有时间越短费率越高。持有满规定期限（常见是 2 年或 3 年）后往往降为 0，这是为了鼓励长期持有。</dd>
+                        <dt>确认时间</dt>
+                        <dd>交易日 15:00 之前提交的申购或赎回，按当天净值计算；15:00 之后提交的则顺延到下一个交易日，收益起算时间也随之延后一天。</dd>
+                    </dl>
+                    <div class="zhengwen">
+                        <p>还有一点容易被忽略：<strong>基金的净值涨跌不等于你的实际收益</strong>。赎回时要用“赎回份额 × 当日净值 − 赎回费”来算，再减去当初的申购成本和申购费，剩下的才是真正赚到的钱。</p>
+                    </div>
+
+                    <!-- 小节四 -->
+                    <!-- 第二张表格：基金风险等级 R1~R5 与常见品种对照。 -->
+                    <h2 class="tongyibiaoti">四、基金的风险等级</h2>
+                    <div class="zhengwen">
+                        <p>根据监管要求，所有公募基金都必须标明风险等级，从 R1 到 R5 共五级。购买前系统会要求你完成风险测评，只能购买与自身风险承受能力相匹配的产品。</p>
+                    </div>
+                    <table class="biaoge">
+                        <caption>表 2　基金风险等级与常见品种对照</caption>
+                        <thead>
+                            <tr>
+                                <th>风险等级</th>
+                                <th>风险程度</th>
+                                <th>常见基金品种</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="biaoge-zhong">R1</td>
+                                <td>低风险</td>
+                                <td>货币基金、同业存单指数基金</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">R2</td>
+                                <td>中低风险</td>
+                                <td>纯债基金、短债基金</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">R3</td>
+                                <td>中风险</td>
+                                <td>二级债基、偏债混合基金</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">R4</td>
+                                <td>中高风险</td>
+                                <td>偏股混合基金、普通股票基金</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">R5</td>
+                                <td>高风险</td>
+                                <td>行业主题基金、杠杆基金、商品基金</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="zhengwen">
+                        <p>需要强调的是，<strong>基金没有“保本”一说</strong>。基金合同里不会承诺收益，历史业绩也不代表未来表现。如果销售人员告诉你某只基金“稳赚不赔”“保本高息”，那一定不是正规的公募基金产品，一定要提高警惕。</p>
+                    </div>                    </article>
+                </div>
+
+                <!-- ---------- 底部：推荐与提示并排 ---------- -->
+                <div class="clearfix dibu-hang">
+
+                    <div class="dibu-ka">
+                    <!-- 相关推荐 -->
+                    <div class="cebian-ka">
+                        <h3>相关知识点推荐</h3>
+                        <ul class="cebian-liebiao">
+                            <li><a href="gupiao.html">股票知识：基金买的股票是什么</a></li>
+                            <li><a href="zhaiquan.html">债券知识：债券基金投的是什么</a></li>
+                            <li><a href="chuxulicai.html">储蓄理财：定投和存定期怎么选</a></li>
+                            <li><a href="fengxianfangfan.html">风险防范：警惕假基金平台</a></li>
+                        </ul>
+                    </div>
+                    </div>
+
+                    <div class="dibu-ka">
+<!-- 提示框 -->
+                    <div class="cebian-tishi">
+                        <h3>定投为什么适合上班族</h3>
+                        <p>定投是<strong>每月固定时间、投入固定金额</strong>。价格高时买到的份额少，价格低时买到的份额多，长期下来买入成本被摊平，就不必纠结“现在是不是最低点”。</p>
+                    </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <!-- 页脚用 <footer>
+         <footer> 就是"页面的页脚区域"，放的是版权、联系方式、辅助链接
+         这类每个页面都有的收尾内容，比用 <div> 更清楚。 -->
+    <footer class="yejiao">
+        <div class="banxin">
+
+            <!-- 页脚三栏内容：三个栏目各占 1/3、都靠左站，排成一行三列 -->
+            <div class="clearfix">
+
+                <!-- 第一栏：基础知识（放基础类栏目的快捷入口） -->
+                <div class="yefoot-lie">
+                    <h3>基础知识</h3>
+                    <a href="jinrongchangshi.html">金融常识</a>
+                    <a href="chuxulicai.html">储蓄与理财</a>
+                    <a href="xinyongka.html">信用卡知识</a>
+                    <a href="daikuan.html">贷款知识</a>
+                    <a href="baoxian.html">保险知识</a>
+                </div>
+
+                <!-- 第二栏：投资与防范（放投资类和风险防范栏目的入口） -->
+                <div class="yefoot-lie">
+                    <h3>投资与防范</h3>
+                    <a href="jijin.html">基金知识</a>
+                    <a href="gupiao.html">股票知识</a>
+                    <a href="zhaiquan.html">债券知识</a>
+                    <a href="waihui.html">外汇知识</a>
+                    <a href="fengxianfangfan.html">金融风险防范</a>
+                </div>
+
+                <!-- 第三栏：关于本站（放制作信息） -->
+                <div class="yefoot-lie">
+                    <h3>关于本站</h3>
+                    <p>制作人：赵志浩</p>
+                    <p>指导教师：刘志静</p>
+                    <p>石家庄邮电职业技术学院</p>
+                    <p>计算机应用技术（金融信息技术方向）</p>
+                </div>
+
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="banquan">
+                <p>版权所有 &copy; 2026 金融知识科普网　赵志浩保留所有权利</p>
+                <p>本站内容仅用于金融知识普及与教学演示，部分数据有所偏差。</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 引入本页脚本（相对路径）：本页全部 JavaScript 都集中在这一个文件里 -->
+    <script src="js/jijin.js"></script>
+
+</body>
+
+</html>

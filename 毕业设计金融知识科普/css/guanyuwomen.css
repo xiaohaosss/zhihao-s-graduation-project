@@ -1,0 +1,1510 @@
+@charset "utf-8";
+/* ==========================================================
+   文件名：guanyuwomen.css
+   功能：金融科普网站关于我们页（guanyuwomen.html）的全部样式，本页专用
+   
+   作者：赵志浩　　日期：2026年
+   ========================================================== */
+
+
+/* ==================== 第一部分：页面基础 ==================== */
+/* 这一部分是整站每一页都要用的底子：先把浏览器自带的间距清掉，再把版心宽度、字体、
+   背景色定下来。后面的各种模块都在这层底子上接着写，所以这里只放最通用的几条。 */
+
+
+/* 星号代表"所有标签"。浏览器会给标题、段落、列表自带一圈外边距和内边距，
+   不清掉的话，同样的间距在不同标签上会忽大忽小，排起来很难对齐。
+   box-sizing 设成 border-box 的意思是：写宽度 300px 时，这 300px 已经把边框和
+   内边距都算进去了，不用再自己加加减减，算尺寸省事很多。 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* 网页主体。字体统一用微软雅黑，万一电脑没装，后面的 sans-serif 会让浏览器
+   挑一个黑体类字体顶上，不至于变成宋体那样带装饰的字体。
+   body 上写的字号、行高、颜色会被里面的文字自动继承，所以这些只写一遍就够。
+   padding-top 留 133px，是因为导航栏用固定定位钉在窗口顶上、不占页面位置，
+   不留出这块空白，页面一打开，横幅的上半截就被导航压住了。 */
+body {
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #333333;
+    background-color: #f5f7fa;
+    padding-top: 133px;
+}
+
+
+/* 链接。浏览器默认会给链接加下划线、染成蓝色，跟本网站的配色不搭，所以先都去掉，
+   改成深灰色，再由各自的模块去定颜色。
+   transition 是"慢慢变"：鼠标移上去换颜色时用 0.3 秒过渡过去，不会啪一下硬跳。 */
+a {
+    text-decoration: none;
+    color: #4a5568;
+    transition: color 0.3s;
+}
+
+
+/* 图片。图片默认按"文字"来排，底下会多出 3 像素的缝，改成 display: block 独占一行，
+   这条缝就没了。
+   再垫一层浅灰底色：万一图片路径写错、图没加载出来，位置上也还是一块规整的灰块，
+   不会塌成一条线，把下面的排版带乱。 */
+img {
+    display: block;
+    background-color: #e0e0e0;
+    border: 0;
+}
+
+
+/* 大标题、小标题。浏览器默认会给 h1 到 h6 加粗、放大，本网站的标题粗细由各模块
+   自己定，所以这里统一把加粗取消掉，需要粗的地方再单独写。 */
+h1, h2, h3, h4 {
+    font-weight: normal;
+}
+
+
+/* 列表。不同的浏览器给列表留的左边缩进不一样，有的 40px、有的 30px，
+   排出来会左右对不齐。这里统一成 22px，各页看着就一致了。 */
+ul, ol {
+    padding-left: 22px;
+}
+
+
+/* 版心，也就是"内容最宽到这里、再宽就留白"的那个框。
+   固定 1200px 宽，margin 上下写 0、左右写 auto，左右留白就会自动平分，框自然居中。
+   整个网站所有内容都装在这个框里，页面对齐才不会东一块西一块。 */
+.banxin {
+    width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* 撑开高度。里面几个盒子一旦用 float 靠左横排，它们就"飘"出了正常的竖排顺序，
+   父盒子量不到它们的高度，会缩成 0，下面的内容就顶上来压住了。
+   ::after 是用样式凭空造一个看不见的空块，clear: both 的意思是"我不许旁边有飘着的东西"，
+   它就被挤到所有飘着的块的下面，顺带把父盒子的高度重新撑开。 */
+.clearfix::after {
+    content: "";
+    display: block;
+    height: 0;
+    clear: both;
+    visibility: hidden;
+}
+
+
+/* ==================== 第二部分：顶部头部与主导航栏 ==================== */
+
+
+/* 页头。用固定定位钉在窗口顶上，页面滚得再远，网站名字和导航栏也一直在，
+   想换一页随时点得到。
+   背景用深蓝渐变，从上面的 #16324f 慢慢过渡到下面的 #1a3a5c，和页面横幅的深蓝是
+   同一个色系，两者挨在一起时看不出断开的痕迹。
+   z-index 是"谁盖住谁"：给 999，页头就压在正文和图片上面，滚过去时不会从内容底下穿过。
+   最后那层阴影是让页头和下面的内容之间有一点浮起来的感觉。 */
+.dingbu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    background: linear-gradient(180deg, #16324f 0%, #1a3a5c 100%);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+}
+
+
+/* 页头第一行，左边放 logo 和网站名称，右边放宣传语。
+   上下各留 14px，把这一行从上下挤开一点，不然字会贴着边。 */
+.dingbu-shang {
+    padding: 14px 0;
+}
+
+
+/* logo。图标本身是深蓝色的，直接放在深蓝底上会糊成一片，所以外面套一个白色的小方块。
+   方块 58×58，里面再留 5px 白边，图标就浮在中间。
+   圆角 12px 让方块不那么生硬，投影让它像是从页头上微微浮起来。
+   transition 是把"鼠标移上去的变化"交给浏览器慢慢做，0.3 秒过渡完。 */
+.logo {
+    float: left;
+    width: 58px;
+    height: 58px;
+    padding: 5px;
+    margin-right: 16px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+
+/* logo 鼠标移上去时的样子：往上抬 2px、放大到 1.05 倍，阴影换成金色。
+   这么一点小动作，能让人知道"这儿是可以点的"，比干站着好看。 */
+.logo:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 18px rgba(232, 168, 56, 0.6);
+}
+
+
+/* 网站名称。靠左紧跟 logo。行高写成 58px，跟 logo 的高度一样，
+   文字就会在这 58px 里上下居中，看起来和 logo 的中线对齐。
+   letter-spacing 是字间距，拉开 3px 显得大方；再配一层淡淡投影，在渐变底上更清楚。 */
+.wangzhanming {
+    float: left;
+    font-size: 28px;
+    line-height: 58px;
+    color: #ffffff;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+
+/* 宣传语。靠右贴边站，字号比网站名称小一档，颜色用浅蓝，
+   放在旁边是做陪衬的，不能抢了网站名称的风头。 */
+.xuanchuanyu {
+    float: right;
+    font-size: 13px;
+    line-height: 58px;
+    color: #a8c4e0;
+    letter-spacing: 1px;
+}
+
+
+/* 导航条。它和上面的网站名称在同一片深蓝渐变里，所以背景写成透明的，
+   让渐变直接透上来，两行看着就是完整的一块，不会像贴了两张不同色的纸。
+   顶上那条很淡的白线，只是把两行轻轻分一下，不刺眼。 */
+.daohang {
+    background-color: transparent;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+/* 导航里的列表。前面公共样式给 ul 留了 22px 左缩进，菜单会整排往右偏，
+   这里把它去掉，菜单正好从版心的最左边开始排。 */
+.daohang ul {
+    padding-left: 0;
+}
+
+
+/* 每个菜单项。靠左横排，一个个往右接，15 个栏目就并成了一行。
+   要是写成默认的竖排，导航栏会变成 15 行高，把页面挤没了。 */
+.daohang li {
+    float: left;
+}
+
+
+/* 菜单里的链接。改成 display: block 以后，整块区域都能点，不用非点在那几个字上。
+   position: relative 是为了给下面会展开的那条金色下划线当"参照物"，
+   有了它，下划线才知道该以哪个盒子为准去定位。 */
+.daohang a {
+    display: block;
+    position: relative;
+    padding: 0 17px;
+    line-height: 46px;
+    font-size: 14px;
+    color: #cfdcea;
+    letter-spacing: 1px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+/* 菜单下面那条会展开的金线。用 ::after 凭空造出来，HTML 里不用多写标签。
+   平时宽度是 0，所以看不见；left 写 50% 是先把左端放到菜单的正中间，
+   再用 transform 往左挪自身一半的宽度，这样线就是以中间为基准向两边长。
+   bottom: 9px 是让它离底边留一点空，不至于贴着字。 */
+.daohang a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 9px;
+    width: 0;
+    height: 2px;
+    background-color: #e8a838;
+    border-radius: 1px;
+    transform: translateX(-50%);
+    transition: width 0.3s;
+}
+
+
+/* 鼠标停在菜单上：文字变白，底上再铺一层很淡的白色，
+   让人清楚知道鼠标现在指着哪一项。 */
+.daohang a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+
+/* 鼠标停上去和"当前所在页"这两种情况，下划线都展开到 60%。
+   两条规则写在一起，共用一份样式，省得写两遍以后改漏。 */
+.daohang a:hover::after,
+.daohang a.dangqian::after {
+    width: 60%;
+}
+
+
+/* 当前页那一项：文字换成金色、加粗，底上再垫一层很淡的金色，
+   一眼就能看出自己站在哪个栏目里。
+   这个 dangqian 类不用在 HTML 里手写，每页的脚本会按当前文件名自动加上。 */
+.daohang a.dangqian {
+    color: #e8a838;
+    font-weight: bold;
+    background-color: rgba(232, 168, 56, 0.14);
+}
+
+
+/* ==================== 第三部分：返回顶部按钮 ==================== */
+
+
+/* 返回顶部按钮。和页头一样钉在窗口上，位置固定在右下角，页面滚到哪儿它都在。
+   平时 opacity 是 0（完全透明），但光透明还不行——透明的按钮仍然能被点到，
+   所以还要配一个 visibility: hidden，才算真正藏起来。
+   cursor: pointer 是让鼠标移上去变成小手，告诉人这儿能点。 */
+.huidaodingbu {
+    position: fixed;
+    right: 30px;
+    bottom: 60px;
+    width: 48px;
+    height: 52px;
+    padding-top: 6px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #ffffff;
+    background-color: #1a3a5c;
+    border-radius: 6px;
+    cursor: pointer;
+    z-index: 900;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s, visibility 0.4s, background-color 0.3s;
+}
+
+
+/* 页面往下滚过一屏以后，脚本会给按钮加上 xianshi 这个类，
+   按钮就从透明慢慢显出来。没滚到位置之前，它一直是藏着的。 */
+.huidaodingbu.xianshi {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* 鼠标停在按钮上，底色换成金橙，跟网站的强调色对上。 */
+.huidaodingbu:hover {
+    background-color: #e8a838;
+}
+
+
+/* ==================== 第四部分：页脚 ==================== */
+
+
+/* 页脚。深灰配浅灰字，和上面大片浅色的正文拉开对比，
+   让人一眼看出"内容到这儿结束了"。 */
+.yejiao {
+    padding: 34px 0 18px;
+    background-color: #2b2f36;
+    color: #c3c9d2;
+    font-size: 13px;
+}
+
+
+/* 页脚里并排的三栏。各占 33.33%，三份加起来正好一行。
+   宽度是三份就满，所以右边再留 24px 内边距做间隔，不能写外边距，
+   否则三栏宽度加上间距会超出一行，第三栏被挤到下一行去。 */
+.yefoot-lie {
+    float: left;
+    width: 33.33%;
+    padding-right: 24px;
+}
+
+
+/* 页脚每一栏的小标题。用白色跟正文的浅灰区分开，底下留 12px 空，和内容分开。 */
+.yefoot-lie h3 {
+    font-size: 15px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* 页脚里的链接。display: block 让每条链接单独占一行，
+   再靠行高 2 把行距撑开，看着不挤。鼠标移上去换成金色。 */
+.yefoot-lie a {
+    display: block;
+    line-height: 2;
+    color: #9aa3af;
+    transition: color 0.3s;
+}
+
+.yefoot-lie a:hover {
+    color: #e8a838;
+}
+
+
+/* 页脚里的普通文字段落，行距和颜色跟上面的链接保持一致。 */
+.yefoot-lie p {
+    line-height: 2;
+    color: #9aa3af;
+}
+
+
+/* 版权条。上面拉一条细线，和上面的三栏分开；文字居中放，显得规整。 */
+.banquan {
+    margin-top: 24px;
+    padding-top: 14px;
+    text-align: center;
+    color: #7f8894;
+    border-top: 1px solid #3a4048;
+}
+
+.banquan p {
+    line-height: 1.9;
+}
+
+
+/* ==================== 末尾：屏幕变窄时的公共适配 ==================== */
+
+
+/* 屏幕宽度缩到 1240px 以内（平板、小笔记本）时，这套写法才开始生效。
+   版心原本钉死 1200px，窗口比 1200 窄就会出现左右横条，所以要放开宽度。
+   菜单项也一起收一收，免得 15 个栏目挤得换行。 */
+
+
+/* ==================== 第五部分：内容页通用布局 ==================== */
+/* 除首页以外的 14 个内容页，都从这一部分开始写：横幅怎么长、标题长什么样、
+   段落和列表怎么排、边栏卡片什么样式，都在这儿定好。
+   各页真正不一样的地方（比如这一页是左右分栏、那一页是通栏），
+   写在每页自己的 CSS 里，拿这里的样式当底子改。
+   首页不用这一套，首页的样式单独写在 shouye.css 里。 */
+
+
+/* 页面横幅。它是每页最上面那条深蓝的横带，写着栏目名称和一句说明。
+   背景叠了三层：最上面那层是右上角一团柔和的白光，中间那层是左下角一团很淡的金光，
+   最底下才是深蓝的渐变（左上 #1a3a5c 慢慢变到右下 #2c5f8a）。
+   三层叠在一起，横幅就不是一块死板的纯色，看着有光从角上打过来。
+   color: #ffffff 是先把里面的字定成白色，具体某个标题的颜色再单独调。 */
+.yemiantou {
+    padding: 38px 0;
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 88% 10%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 44%),
+        radial-gradient(circle at 8% 92%, rgba(232, 168, 56, 0.20) 0%, rgba(232, 168, 56, 0) 46%),
+        linear-gradient(135deg, #1a3a5c 0%, #2c5f8a 100%);
+}
+
+
+/* 横幅上的主标题，也就是栏目名。整页除了网站名称就数它字号最大。
+   行高单独写 1.4，是因为 body 上的 1.9 是给大段正文用的，套到这种大字号上
+   会撑出很多空，标题上下显得松垮。
+   text-shadow 加一层淡黑影，压在渐变底上更立得住。 */
+.yemiantou h1 {
+    font-size: 30px;
+    line-height: 1.4;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+
+/* 横幅上那行说明文字。字号小、颜色浅蓝，作用是把主标题补一句，
+   所以要比标题淡一些，不能跟标题抢注意力。 */
+.yemiantou p {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #bcd2e8;
+    letter-spacing: 1px;
+}
+
+
+/* 面包屑，就是"首页 > 当前栏目"那一行小字。
+   它的用处是让人知道自己现在站在哪儿，点前面的"首页"还能直接跳回去。
+   字号比说明文字再小一档，颜色也更淡，属于有就行、不显眼的那种信息。 */
+.mianbaoxie {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #9fb8d2;
+}
+
+.mianbaoxie a {
+    color: #9fb8d2;
+}
+
+.mianbaoxie a:hover {
+    color: #e8a838;
+}
+
+
+/* ---------- 左右分栏 ---------- */
+
+
+/* 横幅下面那块内容区的外层盒子。上下留出空白，把横幅和页脚隔开，
+   内容不至于紧贴着横幅或页脚。 */
+.neirong {
+    padding: 30px 0 50px;
+}
+
+
+/* 左边的主正文，做成一张白卡片。
+   宽度 830px，加上右边的边栏 340px 是 1170px，而版心是 1200px，
+   中间正好空出 30px 当两栏之间的缝——这个数不是随便定的，是减出来的。
+   白底、圆角、淡投影放在浅灰的页面底色上，卡片就有了一点厚度。 */
+.zhuneirong {
+    float: left;
+    width: 830px;
+    padding: 30px 34px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(26, 58, 92, 0.08);
+}
+
+
+/* 右边的边栏。宽度 340px 靠右站，里面是一张张白色小卡片。
+   这里故意不加"跟着页面滚动吸住"的效果：全站只在金融常识那一页保留吸顶，
+   其他页面的边栏就是普通的一列卡片，跟着页面一起滚上去。
+   这样每页看起来才不一样，也不会一滑就看见侧边栏自己在那儿滚。 */
+.cebian {
+    float: right;
+    width: 340px;
+}
+
+
+/* ---------- 栏目小标题 ---------- */
+
+
+/* 每一小节的大标题，比如"什么是金融"这一级。
+   左边那条金色竖线是用 border-left 画的，比另外插一个空标签省事，
+   也不用管那个标签该多高。padding-left 留 14px，是让字和竖线之间有点距离，
+   不然字会贴着线。 */
+.tongyibiaoti {
+    margin: 34px 0 16px;
+    padding-left: 14px;
+    font-size: 22px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    color: #1a3a5c;
+    border-left: 5px solid #e8a838;
+}
+
+
+/* 白卡片里的第一个小标题不用留上面那 34px。
+   留着的话，卡片顶上会空出一大块，看着像没写完。 */
+.tongyibiaoti:first-child {
+    margin-top: 0;
+}
+
+
+/* 比上面低一级的小标题。字号小一点、颜色浅一档，
+   这样读者扫一眼就知道它是从属于前一个大标题的。 */
+.xiaobiaoti {
+    margin: 20px 0 10px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #2c5f8a;
+}
+
+
+/* ---------- 正文与列表 ---------- */
+
+
+/* 术语解释用的列表。一个 dt 写名词、紧跟一个 dd 写解释，天生就是成对排的。
+   用它比做成表格轻便，比普通段落又更清楚——名词和解释不会混成一团。 */
+.shuyu-dingyi {
+    margin: 16px 0;
+    padding-left: 0;
+}
+
+
+/* 术语本身。加粗、用深蓝，比解释显眼。
+   左边那条小金竖线是下面的 ::before 画的，这里先留出 14px 让位。 */
+.shuyu-dingyi dt {
+    position: relative;
+    padding-left: 14px;
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.9;
+    color: #1a3a5c;
+}
+
+
+/* 术语前面那道金色小竖线。用 ::before 凭空造一个 4×16 的小方块，
+   绝对定位钉在文字左边，HTML 里不用多写任何标签。
+   top 写 7px，是为了让它大致落在第一行文字的中间位置。 */
+.shuyu-dingyi dt::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 4px;
+    height: 16px;
+    background-color: #e8a838;
+    border-radius: 2px;
+}
+
+
+/* 术语的解释。字号小一点、颜色浅一点，跟上面的名词分出层次，
+   一眼能看出哪行是名词、哪行是解释。 */
+.shuyu-dingyi dd {
+    padding-left: 14px;
+    font-size: 14px;
+    line-height: 2;
+    color: #6b7686;
+}
+
+
+/* 正文段落。text-indent: 2em 就是每段开头空两个字的位置，跟写作文一样。
+   用这个属性而不用敲空格，是因为网页会把连续的空格压成一个，敲了也白敲。 */
+.zhengwen p {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 2;
+    color: #4a5568;
+    text-indent: 2em;
+}
+
+
+/* 段落里需要强调的词。颜色加深、字加粗，扫读的时候一眼就能抓住重点。 */
+.zhengwen strong {
+    color: #1a3a5c;
+    font-weight: bold;
+}
+
+
+/* 带小圆点的列表。浏览器默认的小圆点颜色没法改，跟本网站的金色不搭，
+   所以先用 list-style: none 把它去掉，再用下面那条规则自己画一个金圆点。 */
+.liebiao {
+    margin: 12px 0 18px;
+    padding-left: 0;
+    list-style: none;
+}
+
+.liebiao li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 2;
+    color: #4a5568;
+}
+
+
+/* 自己画的金圆点。绝对定位钉在文字左边，top 写 15px，
+   差不多正好压在第一行文字的中间高度；留 22px 内边距，文字就不会压在圆点上。 */
+.liebiao li::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 15px;
+    width: 7px;
+    height: 7px;
+    background-color: #e8a838;
+    border-radius: 50%;
+}
+
+
+/* 带数字编号的列表，比如操作步骤。这种要保留编号，不然看不出先后顺序，
+   所以不用去掉小圆点那一套，只调缩进、行距和颜色。 */
+.youxu {
+    margin: 12px 0 18px;
+    padding-left: 26px;
+}
+
+.youxu li {
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 2;
+    color: #4a5568;
+}
+
+
+/* 每一步开头的关键词，颜色加深，方便一眼找到这一步在讲什么。 */
+.youxu li strong {
+    color: #1a3a5c;
+}
+
+
+/* ---------- 表格 ---------- */
+
+
+/* 表格默认每个格子都带一圈边框，挨在一起就成了双线，中间还留缝。
+   border-collapse: collapse 是把相邻的两条边合成一条，表格看上去才是完整的一张。 */
+.biaoge {
+    width: 100%;
+    margin: 18px 0;
+    font-size: 14px;
+    background-color: #ffffff;
+    border-collapse: collapse;
+}
+
+
+/* 表格上方的说明文字，相当于给表格起个名字，左对齐的小灰字。 */
+.biaoge caption {
+    padding-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #8a94a6;
+    text-align: left;
+}
+
+
+/* 表头那一行。深蓝底配白字，跟下面的数据行明显分开，
+   读者一眼就知道哪一行是"标题"、哪几行是"内容"。 */
+.biaoge th {
+    padding: 12px;
+    font-weight: normal;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background-color: #1a3a5c;
+    text-align: left;
+}
+
+
+/* 数据格子。只留一条下边框，做成一行一条横线的样式，
+   比每格都围一圈框看着清爽。 */
+.biaoge td {
+    padding: 12px;
+    line-height: 1.8;
+    color: #4a5568;
+    border-bottom: 1px solid #e6edf5;
+}
+
+
+/* 隔行变色。只挑偶数行垫一层很淡的蓝灰，
+   表格一长，一深一浅交替着，眼睛不容易看串行。 */
+.biaoge tbody tr:nth-child(even) {
+    background-color: #f7f9fc;
+}
+
+
+/* 鼠标所在的那一行。底色加深一档，并且用 transition 让它慢慢变过去，
+   看着像是底色跟着鼠标走，比直接跳色舒服。 */
+.biaoge tbody tr {
+    transition: background-color 0.3s;
+}
+
+.biaoge tbody tr:hover {
+    background-color: #eef3f9;
+}
+
+
+/* 表格第一列。加粗、加深，当索引列用，方便横着找。
+   这里故意写两个类名（.biaoge .biaoge-zhong），是因为两个类的写法分量比单个类重，
+   不然颜色会被上面的 .biaoge td 盖掉。 */
+.biaoge .biaoge-zhong {
+    font-weight: bold;
+    color: #1a3a5c;
+}
+
+
+/* ---------- 图文混排 ---------- */
+
+
+/* 图文混排的一段。里面那张图靠左站，文字自己绕到右边去，
+   这是网页里最常见的一种"图片配一段话"的排法。 */
+.tuwen {
+    margin: 16px 0;
+}
+
+
+/* 配图。float: left 让图片靠左，后面的文字就会自动填到它右边。
+   高度写 auto 不写死数字，图片会按原图的比例缩放，不会被拉扁或压扁。
+   右边和下面留一点外边距，文字才不会贴着图片。 */
+.tuwen img {
+    float: left;
+    width: 240px;
+    height: auto;
+    margin: 6px 20px 10px 0;
+    border-radius: 6px;
+}
+
+
+/* 图文混排里的段落。这种段落不空两格，因为左边紧挨着图片，
+   再缩进就会显得凌乱，直接左对齐贴着图排最好看。 */
+.tuwen p {
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 2;
+    color: #4a5568;
+}
+
+
+/* ---------- 边栏卡片 ---------- */
+
+
+/* 边栏里的白卡片，比如"相关推荐""术语速查"。
+   和正文用一样的白底、圆角、淡投影，一整页看上去是一套东西。
+   margin-bottom 留 20px，卡片之间才不会粘在一起。 */
+.cebian-ka {
+    margin-bottom: 20px;
+    padding: 20px 22px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(26, 58, 92, 0.08);
+}
+
+
+/* 卡片标题。底下画一条浅蓝细线，把标题和内容分开，
+   同时也让每张卡片看起来更有条理。 */
+.cebian-ka h3 {
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    color: #1a3a5c;
+    border-bottom: 2px solid #eef3f9;
+}
+
+
+/* 卡片里的链接清单。去掉浏览器默认的小圆点和左边缩进，
+   小圆点由下面自己画的那个来当。 */
+.cebian-liebiao {
+    padding-left: 0;
+    list-style: none;
+}
+
+
+/* 每一条链接之间用一条浅色虚线隔开，比实线轻，不会把清单割得太碎。 */
+.cebian-liebiao li {
+    border-bottom: 1px dashed #e6edf5;
+}
+
+
+/* 最后一条底下不用再画线，不然清单末尾会多出一道尾巴。 */
+.cebian-liebiao li:last-child {
+    border-bottom: 0;
+}
+
+
+/* 清单里的链接。display: block 让整行都能点，点在哪都行，不用非点中文字。
+   左边留 16px，是给那个小圆点让位置。 */
+.cebian-liebiao a {
+    display: block;
+    position: relative;
+    padding: 9px 0 9px 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #4a5568;
+    transition: color 0.3s, padding-left 0.3s;
+}
+
+
+/* 链接前面那个小圆点。平时是浅蓝色，鼠标移上去会跟着变金。
+   top: 50% 再往回调自身一半高度，是让圆点在整行里垂直居中。 */
+.cebian-liebiao a::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 50%;
+    margin-top: -3px;
+    width: 6px;
+    height: 6px;
+    background-color: #c3d2e2;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+
+/* 鼠标停在链接上：文字变金，同时往右挪 7px（内边距从 16px 加到 23px），
+   看着像是被鼠标"推"了一下，有个轻轻的回应。 */
+.cebian-liebiao a:hover {
+    color: #e8a838;
+    padding-left: 23px;
+}
+
+.cebian-liebiao a:hover::before {
+    background-color: #e8a838;
+}
+
+
+/* 深蓝色的小提示卡，一般放在边栏最下面，写一句"千万注意"的话。
+   底色用渐变，白字配浅蓝字，跟旁边的白卡片形成对比，
+   一眼就能看出这张不是普通内容，是要特别留意的。
+   渐变底色没法做颜色渐变过渡，所以这里不写 transition。 */
+.cebian-tishi {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 2;
+    color: #d6e3f0;
+    background: linear-gradient(135deg, #1a3a5c 0%, #2c5f8a 100%);
+    border-radius: 8px;
+}
+
+/* 深蓝提示卡右下角那两个淡淡的圆环。
+   这张卡常常和左边的推荐卡并排、被拉到一样高，可里面的字没那么多，
+   下半截就空着，看着像没写满。用 ::after 凭空画两个圆环压在右下角，
+   空出来的地方就被填住了，又不会抢上面那些字。
+   width 和 height 写成一样、border-radius 写 50%，画出来才是正圆；
+   overflow: hidden 那一条会把伸出卡片外面的部分裁掉，只留下半个环。 */
+.cebian-tishi::after {
+    content: "";
+    position: absolute;
+    right: -110px;
+    bottom: -120px;
+    width: 380px;
+    height: 380px;
+    border: 30px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+}
+
+.cebian-tishi h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+
+/* 提示卡里要强调的字。用金色，在深蓝底上特别跳，
+   但不像加粗那样把行距挤乱，所以只换颜色、不加粗。 */
+.cebian-tishi strong {
+    color: #ffd88a;
+    font-weight: normal;
+}
+
+
+/* 边栏卡片里的普通段落文字。字号比正文小一档，因为边栏本来就窄，字大了会挤。 */
+.cebian-ka p {
+    font-size: 14px;
+    line-height: 2;
+    color: #6b7686;
+}
+
+
+/* 边栏里的术语表。还是"名词 + 解释"那一套排法，只是尺寸比正文里的小一号，
+   塞进 340px 宽的边栏才放得下。 */
+.cebian-dingyi {
+    padding-left: 0;
+}
+
+.cebian-dingyi dt {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.8;
+    color: #1a3a5c;
+}
+
+.cebian-dingyi dd {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #6b7686;
+}
+
+
+/* ==================== 内容页：屏幕变窄时的适配 ==================== */
+
+
+/* 窗口窄到 1240px 以内（平板、小笔记本）时，左右两栏就挤不下了。
+   把两栏的 float 都取消掉，它们就变回普通的方块，从上往下依次摞起来：
+   先正文、后边栏。手机上看到的其实是同一个页面，只是顺着往下排。 */
+
+
+/* ==================== 本页主色：页头、导航条、横幅同一种颜色 ==================== */
+/* 这一页最上面的页头、页头里的导航条、下面写着栏目名的大横幅，用的是同一套颜色：
+   页头从上往下由深变到主色，横幅再从主色接着往下变浅。
+   接缝处的颜色正好对得上，三段连成一整块，不会断成两截。
+   颜色按多巴胺的感觉挑：鲜、亮、饱和，一眼能记住；亮度又压住了，白字压上去照样清楚。
+   换一页就换一套，翻起来能明显看出换了个栏目。 */
+.dingbu {
+    background: linear-gradient(180deg, #5e2061 0%, #702176 100%);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* 导航条本来是透明的，页头是什么颜色它就是什么颜色；
+   字、下划线、当前页那一块统一改成白色系，压在任何一种颜色上都干净。 */
+.daohang a {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* 每个菜单前面那个小圆点在深色底上看不出来，底色一亮就冒出来了，这里去掉 */
+.daohang li {
+    list-style: none;
+}
+
+.daohang a:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.daohang a::after {
+    background-color: #e8a838;
+}
+
+.daohang a.dangqian {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* 页头右边那行宣传语，原来是浅蓝，放到彩色底上会发灰，换成半透明白 */
+.xuanchuanyu {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* 大横幅：从页头的主色接着往下变浅。
+   原来那层金光斑换成白的——底下已经是彩色，再压金色会显脏。 */
+.yemiantou {
+    background:
+        radial-gradient(circle at 88% 10%, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0) 44%),
+        radial-gradient(circle at 8% 92%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 46%),
+        linear-gradient(180deg, #702176 0%, #872690 100%);
+}
+
+/* 横幅上的说明文字和面包屑，原来是浅蓝，同样换成半透明白，跟彩色底才不打架 */
+.yemiantou p {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.mianbaoxie,
+.mianbaoxie a {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.mianbaoxie a:hover {
+    color: #ffffff;
+}
+
+
+/* ==================== 第五部分：本页布局（小节左标题右内容 + 页尾深蓝联系带） ==================== */
+/* 本页的排法在整站里是独一份：
+   一进来先是横幅，横幅下面直接进正文；
+   往下每一个小节，标题单独站左边一条窄位置，说明文字排在右边，中间用浅灰细线隔开；
+   最后页面底部铺一条深蓝带子放基本信息，再垫两条小字说明。
+   跟别页“标题在上、正文在下、边栏在侧”的样子完全不同。 */
+
+
+/* ===== 一条条横段 .hang：左边放标题，右边放内容 ===== */
+/* 每小节占一整段，上下用一条浅灰细线跟邻段分开，像文档里的栏目分隔线 */
+.hang {
+    padding: 34px 0;
+    border-top: 1px solid #e6edf5;
+}
+
+/* 第一段顶上不用画线，画了会在横幅和正文之间多出一道横杠 */
+.hang:first-child {
+    border-top: none;
+}
+
+/* 左边的标题条：宽 280px 站左边。右边的正文 880px，加起来 1160px，
+   版心 1200px 里正好空出 40px 当两边的缝。
+   280px 这个宽度是量出来的：最长的小标题“二、网站内容与制作说明”一行正好放得下，
+   再窄就要折成两行，读起来断得别扭。 */
+.hang-biaoti {
+    float: left;
+    width: 280px;
+    padding-right: 24px;
+}
+
+/* 标题条里的小节标题：公共样式里给它留了 34px 的上边距、14px 的左缩进，
+   放进这页的横段里，上边距得清掉，不然标题会比右边的正文低一大截 */
+.hang-biaoti .tongyibiaoti {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* 标题底下那行补充说明（只有留言那节用到）：浅灰小字，别抢标题 */
+.hang-fu {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #8a94a6;
+}
+
+/* 标题里的加粗词，颜色压深一点 */
+.hang-fu strong {
+    color: #6b7686;
+}
+
+/* 右边的内容块：靠右站，占 880px */
+.hang-nei {
+    float: right;
+    width: 880px;
+}
+
+/* 内容里的第一段顶上不留空，跟左边标题齐平开始 */
+.hang-nei .zhengwen p:first-child {
+    margin-top: 0;
+}
+
+
+/* ===== 页尾深蓝联系带 .lianxi-dai ===== */
+/* 一条横着铺满整屏的深蓝带子，里面五项基本信息并排，像名片背面 */
+.lianxi-dai {
+    padding: 34px 0;
+    background: linear-gradient(135deg, #1a3a5c 0%, #2c5f8a 100%);
+}
+
+/* 五项并排：一人占五分之一，去掉默认的小圆点 */
+.lianxi-liebiao {
+    list-style: none;
+}
+
+.lianxi-liebiao li {
+    float: left;
+    width: 20%;
+    padding-right: 16px;
+}
+
+/* 每项上面的小标签（学校、学院……）：半透明白字，比下面的内容淡 */
+.lianxi-liebiao li span {
+    display: block;
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+/* 每项下面的内容：白色字。font-weight 写 normal 是不让 strong 自己加粗，
+   这里用 strong 只是为了语义上标出“这是重点内容”，不需要真的变粗 */
+.lianxi-liebiao li strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: normal;
+    line-height: 1.8;
+    color: #ffffff;
+}
+
+
+/* ===== 页尾两条小字说明 .jieshu ===== */
+/* 外面这层只负责上下留白，把两条说明跟上面的深蓝带子隔开、跟页脚隔开 */
+.jieshu {
+    padding: 26px 0 46px;
+}
+
+/* 每条说明是一块浅灰小卡，左边一道竖线；两条各占一半，中间留 2% 的缝 */
+.fuzhu-tiao {
+    float: left;
+    width: 49%;
+    margin-right: 2%;
+    padding: 16px 20px;
+    background-color: #f7f9fc;
+    border-left: 4px solid #cfdcea;
+    border-radius: 6px;
+}
+
+/* 右边那条（免责声明）用金色竖线跟左边区分开，也是这页最后收尾的一点点缀 */
+.fuzhu-mianze {
+    margin-right: 0;
+    border-left-color: #e8a838;
+}
+
+.fuzhu-tiao h3 {
+    margin-bottom: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1a3a5c;
+}
+
+.fuzhu-tiao p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #6b7686;
+}
+
+.fuzhu-tiao strong {
+    color: #1a3a5c;
+}
+
+
+/* ==================== 第六部分：团队介绍卡片 ==================== */
+/* 管"制作团队"那两张卡片：头像圆块、姓名、分工，鼠标移上去轻轻浮起 */
+
+
+/* ===== 团队卡片 .tuandui-kapian：靠左两张一行，402+30+402 刚好塞进右边那 880px ===== */
+.tuandui-kapian {
+    float: left;
+    position: relative;
+    width: 402px;
+    min-height: 300px;
+    margin: 0 30px 20px 0;
+    padding: 22px 22px 76px;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #e6edf5;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(26, 58, 92, 0.06);
+    transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+}
+
+/* 行尾那张卡片去掉右边 30px 间距，否则多出一块空白、还可能被挤到下一行 */
+.tuandui-kapian:nth-child(even) {
+    margin-right: 0;
+}
+
+/* 悬停：整张卡往上浮 6px、阴影加深、边线转金，给点被注意到的感觉 */
+.tuandui-kapian:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(26, 58, 92, 0.16);
+    border-color: #f0dcb0;
+}
+
+/* ===== 头像占位 .tuandui-touxiang：画个圆块写姓氏大字，行高 72px 让字竖着居中 ===== */
+.tuandui-touxiang {
+    width: 72px;
+    height: 72px;
+    line-height: 72px;
+    margin: 0 auto 12px;
+    font-size: 26px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1a3a5c 0%, #2c5f8a 100%);
+    border-radius: 50%;
+    transition: transform 0.5s, box-shadow 0.4s;
+}
+
+/* 卡片悬停时头像放大一点，外圈再添一圈金光，看着更活 */
+.tuandui-kapian:hover .tuandui-touxiang {
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(232, 168, 56, 0.42);
+}
+
+/* 姓名标题 */
+.tuandui-kapian h3 {
+    margin-bottom: 8px;
+    font-size: 17px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+    color: #1a3a5c;
+}
+
+/* 卡片里的普通信息文字（学校、学院等） */
+.tuandui-kapian p {
+    font-size: 13px;
+    line-height: 2;
+    color: #6b7686;
+}
+
+/* 分工说明：用 position: absolute 钉在卡片底边，上面一条虚线跟基本信息分开
+   左右下各留 22px，横着拉满一行又贴着底；写两个类才压得住 .tuandui-kapian p 的颜色 */
+.tuandui-kapian .tuandui-fengong {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    right: 22px;
+    padding-top: 10px;
+    font-size: 13px;
+    color: #8a94a6;
+    border-top: 1px dashed #e6edf5;
+}
+
+
+/* ==================== 第七部分：留言板表单与校验提示 ==================== */
+/* 管"在线留言"表单：输入框、文本域、星号、红绿边框、提示、字数、按钮；校验写在 .js 里 */
+
+
+/* 表单整块：浅灰底卡片，把留言区框起来 */
+.liuyan {
+    margin-top: 6px;
+    padding: 24px 26px;
+    background-color: #f7f9fc;
+    border-radius: 8px;
+}
+
+/* 每一组“标签 + 控件 + 提示”之间的间距 */
+.liuyan-hang {
+    margin-bottom: 18px;
+}
+
+/* 字段名标签：让它独占一行，单独站在输入框上方 */
+.liuyan-hang label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1a3a5c;
+}
+
+/* 必填星号 *：红色，提醒这项必须填 */
+.bixian {
+    color: #d0342c;
+}
+
+/* ===== 单行输入框 .liuyan-shuru：字体得单写，点中时那圈硬边用 outline 去掉 ===== */
+.liuyan-shuru {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    color: #333333;
+    background-color: #ffffff;
+    border: 1px solid #cfdcea;
+    border-radius: 6px;
+    outline: none;
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+/* 点中时边框变深蓝，外面再箍一圈淡蓝光；光晕用阴影画，不占地方，布局不会跟着抖 */
+.liuyan-shuru:focus {
+    border-color: #2c5f8a;
+    box-shadow: 0 0 0 3px rgba(44, 95, 138, 0.14);
+}
+
+/* ===== 多行文本域 .liuyan-wenben：resize: vertical 只放开上下拖，免得撑破卡片 ===== */
+.liuyan-wenben {
+    display: block;
+    width: 100%;
+    height: 120px;
+    padding: 12px 14px;
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #333333;
+    background-color: #ffffff;
+    border: 1px solid #cfdcea;
+    border-radius: 6px;
+    outline: none;
+    resize: vertical;
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.liuyan-wenben:focus {
+    border-color: #2c5f8a;
+    box-shadow: 0 0 0 3px rgba(44, 95, 138, 0.14);
+}
+
+/* ---------- 校验状态 ---------- */
+
+/* 校验没通过（加了 cuowu 类）：边框变红、外面一圈淡红
+   写在 :focus 后面，分量一样时后面的说了算，所以正聚焦着也照样红 */
+.liuyan-shuru.cuowu,
+.liuyan-wenben.cuowu {
+    border-color: #d0342c;
+    box-shadow: 0 0 0 3px rgba(208, 52, 44, 0.12);
+}
+
+/* 校验通过（加了 zhengque 类）：边框变绿、加一圈淡绿，给个正向反馈 */
+.liuyan-shuru.zhengque,
+.liuyan-wenben.zhengque {
+    border-color: #1a8c4a;
+    box-shadow: 0 0 0 3px rgba(26, 140, 74, 0.12);
+}
+
+/* 错误提示：先藏起来也不占地方，加 xianshi 类才显示；用藏不用删，周围东西不会跳 */
+.liuyan-tishi {
+    display: none;
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #d0342c;
+}
+
+/* 加上 xianshi 类就显示：display 从 none 变 block */
+.liuyan-tishi.xianshi {
+    display: block;
+}
+
+/* 字数统计：浅灰色，属于辅助信息，不抢眼 */
+.liuyan-jishu {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #8a94a6;
+}
+
+/* ===== 提交按钮 .liuyan-anniu：金色渐变圆头，只让 transform 和 box-shadow 慢慢变 ===== */
+.liuyan-anniu {
+    display: block;
+    width: 190px;
+    height: 46px;
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: #1a3a5c;
+    background: linear-gradient(135deg, #f2c56b 0%, #e8a838 100%);
+    border: 0;
+    border-radius: 23px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* 悬停：按钮轻轻上浮，加一层金色阴影，反馈更明显 */
+.liuyan-anniu:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(232, 168, 56, 0.42);
+}
+
+
+/* ==================== 第八部分：本页屏幕变窄时的适配 ==================== */
+
+
+/* ===== 中等屏幕（≤1240px）：版心已经改成占满窗口，左右两栏跟着缩 ===== */
+
+
+/* ==================== 末尾：屏幕变窄时才生效的写法 ==================== */
+/* 放最后的原因：两条分量一样的样式撞上时，后面写的说了算，这样才能盖住前面的 */
+
+@media screen and (max-width: 1240px) {
+
+    /* 版心改成占满窗口，左右各留 14px 当呼吸的地方 */
+    .banxin {
+        width: 100%;
+        padding: 0 14px;
+    }
+
+    /* 菜单项的内边距、字号、字间距一起压小，尽量排在一行里 */
+    .daohang a {
+        padding: 0 9px;
+        font-size: 13px;
+        letter-spacing: 0;
+    }
+
+    /* 地方不够了，先把宣传语藏起来，把位置让给网站名称 */
+    .xuanchuanyu {
+        display: none;
+    }
+}
+
+
+/* 屏幕窄到 900px 以内（手机）时。15 个菜单项肯定排不下一行，会折成两三行，
+   页头一变高，固定定位就会挡住下面的内容，所以干脆让它跟着页面一起滚，
+   不再是钉在顶上的。 */
+@media screen and (max-width: 900px) {
+
+    /* 取消固定定位，页头回到正常的竖排顺序里 */
+    .dingbu {
+        position: static;
+    }
+
+    /* 页头不再钉住了，body 也不用留那 133px 去躲它 */
+    body {
+        padding-top: 0;
+    }
+
+    /* 手机屏幕更窄，菜单项再压一档 */
+    .daohang a {
+        padding: 0 7px;
+        font-size: 12px;
+    }
+}
+
+
+@media screen and (max-width: 1240px) {
+
+    /* 正文不再靠左站，宽度放开占满整行 */
+    .zhuneirong {
+        float: none;
+        width: 100%;
+    }
+
+    /* 边栏也不再靠右站，改成占满整行，并在上面留 24px 和正文分开 */
+    .cebian {
+        float: none;
+        width: 100%;
+        margin-top: 24px;
+    }
+}
+
+
+/* 屏幕窄到 900px 以内（手机）时 */
+@media screen and (max-width: 900px) {
+
+    /* 白卡片里的留白收一收，把横向的地方让给文字，一行能多放几个字 */
+    .zhuneirong {
+        padding: 22px 18px;
+    }
+
+    /* 横幅上下留白同比例缩小，手机上不占太多屏幕 */
+    .yemiantou {
+        padding: 26px 0;
+    }
+
+    .yemiantou h1 {
+        font-size: 24px;
+        letter-spacing: 2px;
+    }
+
+    /* 配图改成独占一行、宽度占满并居中。
+       手机上屏幕本来就窄，图还靠左浮着的话，右边只剩一条细缝放字，很难读。 */
+    .tuwen img {
+        float: none;
+        width: 100%;
+        height: auto;
+        margin: 0 0 14px 0;
+    }
+
+    /* 表格字号和内边距一起收小，免得宽表格把卡片撑破、出现横向滚动条 */
+    .biaoge {
+        font-size: 13px;
+    }
+
+    .biaoge th,
+    .biaoge td {
+        padding: 9px 7px;
+    }
+}
+
+
+@media screen and (max-width: 1240px) {
+
+    /* 左边标题条压到 200px，右边内容改成按比例算，加起来正好铺满 */
+    .hang-biaoti {
+        width: 200px;
+        padding-right: 16px;
+    }
+
+    .hang-nei {
+        width: 74%;
+    }
+
+    /* 团队卡片改成一屏两张，各占 48%，中间留 4% */
+    .tuandui-kapian {
+        width: 48%;
+        margin-right: 4%;
+    }
+
+    .tuandui-kapian:nth-child(even) {
+        margin-right: 0;
+    }
+}
+
+
+/* ===== 窄屏（手机，窗口宽度 ≤900px） ===== */
+@media screen and (max-width: 900px) {
+
+    /* 标题不再单独站左边，改成压在内容上面，从上往下一段段读 */
+    .hang-biaoti {
+        float: none;
+        width: 100%;
+        padding-right: 0;
+        margin-bottom: 14px;
+    }
+
+    .hang-nei {
+        float: none;
+        width: 100%;
+    }
+
+    /* 团队卡片整行一张 */
+    .tuandui-kapian {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    /* 基本信息改成一行两项，五项的排不下就顺着往下排 */
+    .lianxi-liebiao li {
+        width: 50%;
+        padding-bottom: 14px;
+    }
+
+    /* 两条说明改成一上一下 */
+    .fuzhu-tiao {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 14px;
+    }
+
+    .liuyan {
+        padding: 18px 16px;
+    }
+
+    .liuyan-anniu {
+        width: 100%;
+    }
+}

@@ -1,0 +1,940 @@
+@charset "utf-8";
+/* ==========================================================
+   文件名：shouye.css　首页（shouye.html）的样式都在这份文件里
+   内容：基础、头部导航、返回顶部、页脚、轮播图、标题、卡片、小知识，末尾管窄屏
+   作者：赵志浩　日期：2026年
+   ========================================================== */
+
+
+/* ==================== 第一部分：页面基础 ==================== */
+
+/* 所有标签先清零：去掉自带的内外边距，宽高一律算上边框，后面算尺寸省事 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 网页主体：定好全站统一的字体、字号、行高和底色 */
+body {
+    font-family: "Microsoft YaHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #333333;
+    background-color: #f5f7fa;
+    /* 头部钉在窗口顶上不跟着滚，正文整体往下让 133px，免得被盖住 */
+    padding-top: 133px;
+}
+
+/* 链接：去掉下划线，统一成灰字，各模块再自己改 */
+a {
+    text-decoration: none;
+    color: #4a5568;
+    /* 颜色慢慢变过去，鼠标指上去不会一下跳色 */
+    transition: color 0.3s;
+}
+
+/* 图片：单独占一行，底下就不会多出 3px 空隙；再垫个灰底当占位 */
+img {
+    display: block;
+    background-color: #e0e0e0;
+    border: 0;
+}
+
+/* 各级标题：先去掉浏览器默认的加粗，粗细交给各模块自己定 */
+h1, h2, h3, h4 {
+    font-weight: normal;
+}
+
+/* 列表：统一左边缩进，免得各家浏览器缩得不一样 */
+ul, ol {
+    padding-left: 22px;
+}
+
+/* 容器：正文都塞进这个 1200px 宽的盒子里，左右自动居中，各页对得齐 */
+.banxin {
+    width: 1200px;
+    margin: 0 auto;
+}
+
+/* 撑高度：里面横排的东西飘出去后父盒子量不到高度，用 ::after 补个看不见的空块撑回来 */
+.clearfix::after {
+    content: "";
+    display: block;
+    height: 0;
+    clear: both;
+    visibility: hidden;
+}
+
+
+/* ==================== 第二部分：顶部头部与主导航栏 ==================== */
+
+/* 页头：钉在窗口顶上不跟着滚，999 让它压住所有内容；深蓝渐变打底，底边一道影子 */
+.dingbu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    background: linear-gradient(180deg, #20497a 0%, #16324f 100%);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+}
+
+/* 头部第一行：装 logo、站名和宣传语，靠内边距撑出高度 */
+.dingbu-shang {
+    padding: 14px 0;
+}
+
+/* logo：靠左站，白底圆角块衬在深色头部上更醒目；外面 58×58，里面留 5px，图标实际 48×48 */
+.logo {
+    float: left;
+    width: 58px;
+    height: 58px;
+    padding: 5px;
+    margin-right: 16px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    /* 指上去：轻轻上浮放大，影子换成金色光晕 */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* logo 指上去的效果 */
+.logo:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 18px rgba(232, 168, 56, 0.6);
+}
+
+/* 站名：全页唯一的 h1，靠左跟在 logo 后面；行高跟 logo 一样就对齐，再加点字影子浮出来 */
+.wangzhanming {
+    float: left;
+    font-size: 28px;
+    line-height: 58px;
+    color: #ffffff;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+/* 宣传语：靠右贴边，浅蓝小字，不抢站名的风头 */
+.xuanchuanyu {
+    float: right;
+    font-size: 13px;
+    line-height: 58px;
+    color: #a8c4e0;
+    letter-spacing: 1px;
+}
+
+/* 导航条：在第一行的渐变上再垫一层半透明黑，比上面暗；顶上一道透明白线分开两行 */
+.daohang {
+    background-color: rgba(0, 0, 0, 0.22);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 导航里的列表：去掉全局那点左缩进，从最左边排起 */
+.daohang ul {
+    padding-left: 0;
+}
+
+/* 每个菜单项：靠左横排，15 个就并成了一行 */
+.daohang li {
+    float: left;
+}
+
+/* 菜单链接：铺满整块，点哪儿都算点到；relative 是给下面那条小金线当定位参照 */
+.daohang a {
+    display: block;
+    position: relative;
+    padding: 0 17px;
+    line-height: 46px;
+    font-size: 14px;
+    color: #cfdcea;
+    letter-spacing: 1px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* 菜单下的小金线：平时宽度 0 看不见，先摆到正中，以后只改宽度就从中间往两边长 */
+.daohang a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 9px;
+    width: 0;
+    height: 2px;
+    background-color: #e8a838;
+    border-radius: 1px;
+    transform: translateX(-50%);
+    transition: width 0.3s;
+}
+
+/* 指上去：字变白，再垫一层很淡的白底 */
+.daohang a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+/* 指上去或当前页：小金线展开到菜单宽度的 60% */
+.daohang a:hover::after,
+.daohang a.dangqian::after {
+    width: 60%;
+}
+
+/* 当前页那一项：金字、加粗、淡金底、金下划线四样一起上，一眼就知道自己在哪一页 */
+.daohang a.dangqian {
+    color: #e8a838;
+    font-weight: bold;
+    background-color: rgba(232, 168, 56, 0.14);
+}
+
+
+/* ==================== 第三部分：返回顶部按钮 ==================== */
+
+/* 返回顶部按钮：钉在窗口右下角，平时全透明也点不着，滚过一屏 JS 加上 xianshi 才淡出来 */
+.huidaodingbu {
+    position: fixed;
+    right: 30px;
+    bottom: 60px;
+    width: 48px;
+    height: 52px;
+    padding-top: 6px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #ffffff;
+    background-color: #1a3a5c;
+    border-radius: 6px;
+    cursor: pointer;
+    z-index: 900;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s, visibility 0.4s, background-color 0.3s;
+}
+
+/* 加上这个类名按钮就露出来，由 shouye.js 在滚过一屏时添加 */
+.huidaodingbu.xianshi {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 指上去：底色换成金橙 */
+.huidaodingbu:hover {
+    background-color: #e8a838;
+}
+
+
+/* ==================== 第四部分：页脚 ==================== */
+
+/* 页脚：深灰底配浅灰字 */
+.yejiao {
+    padding: 34px 0 18px;
+    background-color: #2b2f36;
+    color: #c3c9d2;
+    font-size: 13px;
+}
+
+/* 页脚三栏：各占三分之一，靠左横排 */
+.yefoot-lie {
+    float: left;
+    width: 33.33%;
+    padding-right: 24px;
+}
+
+/* 栏目标题：白色小字 */
+.yefoot-lie h3 {
+    font-size: 15px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+/* 页脚链接：一行一个，浅灰字，指上去变金 */
+.yefoot-lie a {
+    display: block;
+    line-height: 2;
+    color: #9aa3af;
+    transition: color 0.3s;
+}
+
+.yefoot-lie a:hover {
+    color: #e8a838;
+}
+
+/* 页脚正文段落 */
+.yefoot-lie p {
+    line-height: 2;
+    color: #9aa3af;
+}
+
+/* 版权条：上面一条分隔线，文字居中 */
+.banquan {
+    margin-top: 24px;
+    padding-top: 14px;
+    text-align: center;
+    color: #7f8894;
+    border-top: 1px solid #3a4048;
+}
+
+.banquan p {
+    line-height: 1.9;
+}
+
+
+/* ==================== 第五部分：首页轮播图 ==================== */
+
+/* 轮播图外框：relative 给里面的箭头和小圆点当参照，超出的图裁掉，圆角配金边像幅画 */
+.lunbo {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    margin-top: 26px;
+    overflow: hidden;
+    border: 1px solid #e8a838;
+    border-radius: 10px;
+    /* 一圈浅影，让它在灰底上轻轻浮起来 */
+    box-shadow: 0 8px 24px rgba(26, 58, 92, 0.16);
+}
+
+/* 图片列表：去掉缩进、撑满外框，四张幻灯片都相对它叠放 */
+.lunbo-list {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding-left: 0;
+}
+
+/* 每张幻灯片：四张叠在同一处，平时透明，慢慢变过去就是淡入淡出；文字靠左，右边留一半给插画 */
+.lunbo-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 57px 50% 0 5.8%;
+    text-align: left;
+    color: #ffffff;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.8s, transform 1.2s;
+
+    /* 底图铺法：不重复，钉在右侧，屏幕变窄时先裁左边那片空白；cover 按比例铺满不留白边 */
+    background-repeat: no-repeat;
+    background-position: center, right center, center;
+    background-size: cover;
+}
+
+/* 轮到它显示：变不透明、缩回原大小，层级抬到最上面盖住别的 */
+.lunbo-item.on {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+}
+
+/* 四张的底图：前面一层深蓝渐变把左边压暗好放白字，往右渐透明，中间插画，最后垫渐变兜底 */
+.lunbo-item:nth-child(1) {
+    background-image:
+        linear-gradient(90deg, rgba(26, 58, 92, 0.70) 0%, rgba(26, 58, 92, 0.62) 32%, rgba(26, 58, 92, 0.40) 46%, rgba(26, 58, 92, 0.12) 58%, rgba(26, 58, 92, 0) 68%),
+        url("../images/lunbo-jinrong.jpg"),
+        linear-gradient(135deg, #1a3a5c 0%, #2c5f8a 100%);
+}
+
+.lunbo-item:nth-child(2) {
+    background-image:
+        linear-gradient(90deg, rgba(26, 58, 92, 0.70) 0%, rgba(26, 58, 92, 0.62) 32%, rgba(26, 58, 92, 0.40) 46%, rgba(26, 58, 92, 0.12) 58%, rgba(26, 58, 92, 0) 68%),
+        url("../images/lunbo-licai.jpg"),
+        linear-gradient(135deg, #2c5f8a 0%, #4a86bd 100%);
+}
+
+.lunbo-item:nth-child(3) {
+    background-image:
+        linear-gradient(90deg, rgba(26, 58, 92, 0.70) 0%, rgba(26, 58, 92, 0.62) 32%, rgba(26, 58, 92, 0.40) 46%, rgba(26, 58, 92, 0.12) 58%, rgba(26, 58, 92, 0) 68%),
+        url("../images/lunbo-fangzha.jpg"),
+        linear-gradient(135deg, #3a2f5c 0%, #5b4a8a 100%);
+}
+
+.lunbo-item:nth-child(4) {
+    background-image:
+        linear-gradient(90deg, rgba(26, 58, 92, 0.70) 0%, rgba(26, 58, 92, 0.62) 32%, rgba(26, 58, 92, 0.40) 46%, rgba(26, 58, 92, 0.12) 58%, rgba(26, 58, 92, 0) 68%),
+        url("../images/lunbo-xinyong.jpg"),
+        linear-gradient(135deg, #1f4a45 0%, #2f7a6e 100%);
+}
+
+/* 分类小牌：金色胶囊形，跟下面大标题拉开层次；inline-block 能跟文字排一行又能设宽高 */
+.lunbo-biaoqian {
+    display: inline-block;
+    padding: 4px 18px;
+    line-height: 22px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #ffd88a;
+    background-color: rgba(232, 168, 56, 0.16);
+    border: 1px solid rgba(232, 168, 56, 0.55);
+    border-radius: 16px;
+}
+
+/* 大标题：34px 白字配字影子；行高单独写 1.3 免得上下空太多，最长那句 12 字一行放得下 */
+.lunbo-item h2 {
+    margin-top: 18px;
+    font-size: 34px;
+    font-weight: bold;
+    line-height: 1.3;
+    letter-spacing: 2px;
+    /* 字影子压一层，白字边儿更实，不会糊进背景里 */
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+}
+
+/* 两个半句之间空一个字：用 margin 不用空格，窄了断行时空格才不会把整行往左带偏 */
+.lunbo-item h2 span + span {
+    margin-left: 1em;
+}
+
+/* 标题下的小金线：凭空画一条 60px 宽的，跟着标题从左边起头，窄屏那段会改回居中 */
+.lunbo-item h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin: 18px 0 0;
+    background-color: #e8a838;
+    border-radius: 2px;
+}
+
+/* 副标题：字号小一点，颜色比大标题浅 */
+.lunbo-item p {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.7;
+    letter-spacing: 1px;
+    color: #dce8f5;
+}
+
+/* 行动按钮：金色渐变胶囊配深蓝字；慢慢变只挑 transform 和 box-shadow，渐变底色变不光滑 */
+.lunbo-btn {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 0 32px;
+    line-height: 44px;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #1a3a5c;
+    background: linear-gradient(135deg, #f2c56b 0%, #e8a838 100%);
+    border-radius: 22px;
+    box-shadow: 0 6px 18px rgba(232, 168, 56, 0.35);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* 按钮右边的小箭头：凭空生成 → 这个符号，HTML 里就不用多写标签 */
+.lunbo-btn::after {
+    content: "\2192";
+    margin-left: 8px;
+    transition: margin-left 0.3s;
+}
+
+/* 指上去：整体抬起 2px，影子加重 */
+.lunbo-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(232, 168, 56, 0.5);
+}
+
+/* 指上去时小箭头往右滑 6px，暗示点了会跳走 */
+.lunbo-btn:hover::after {
+    margin-left: 14px;
+}
+
+/* 文字上浮入场：从下面 26px、全透明，升到原位、完全不透明 */
+@keyframes xiangshangdanru {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 只挂在当前那张里的元素上，每换一张重播一遍；四个依次晚一点出场就有先后 */
+.lunbo-item.on .lunbo-biaoqian {
+    animation: xiangshangdanru 0.6s 0.05s backwards;
+}
+
+.lunbo-item.on h2 {
+    animation: xiangshangdanru 0.6s 0.15s backwards;
+}
+
+.lunbo-item.on p {
+    animation: xiangshangdanru 0.6s 0.28s backwards;
+}
+
+.lunbo-item.on .lunbo-btn {
+    animation: xiangshangdanru 0.6s 0.4s backwards;
+}
+
+/* 左右箭头：钉在两边，平时透明，鼠标移进轮播图才露出来；深蓝半透明底配白边看得清 */
+.lunbo-anniu {
+    position: absolute;
+    top: 50%;
+    margin-top: -19px;
+    width: 38px;
+    height: 38px;
+    text-align: center;
+    background-color: rgba(16, 42, 71, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    /* 一层向下的小影子，让按钮从底图上微微浮起 */
+    box-shadow: 0 4px 12px rgba(6, 22, 40, 0.35);
+    z-index: 6;
+    opacity: 0;
+    transition: opacity 0.3s, background-color 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+/* 箭头的尖：不写字，用一个 8×8 的方块只留上边和右边两条白线，转 45° 拼成箭头 */
+.lunbo-anniu::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid #ffffff;
+    border-right: 2px solid #ffffff;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* 左箭头靠左，尖角再多转 180° 朝左；往左补 1px，不补两个箭头看着不对称 */
+.lunbo-anniu.shangyi {
+    left: 8px;
+}
+
+.lunbo-anniu.shangyi::before {
+    margin-left: -1px;
+    transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+/* 右箭头靠右 */
+.lunbo-anniu.xiayi {
+    right: 8px;
+}
+
+/* 鼠标移进轮播图，箭头才淡出来 */
+.lunbo:hover .lunbo-anniu {
+    opacity: 1;
+}
+
+/* 指上去：底色变金、微微放大；金底上白箭头看不清，边框换回深蓝 */
+.lunbo-anniu:hover {
+    background-color: #e8a838;
+    border-color: #f2c56b;
+    box-shadow: 0 6px 16px rgba(232, 168, 56, 0.5);
+    transform: scale(1.08);
+}
+
+.lunbo-anniu:hover::before {
+    border-top-color: #1a3a5c;
+    border-right-color: #1a3a5c;
+}
+
+/* 底部那排小圆点：钉在底边，整行居中 */
+.lunbo-dian {
+    position: absolute;
+    left: 0;
+    bottom: 20px;
+    width: 100%;
+    padding-left: 0;
+    text-align: center;
+    z-index: 6;
+}
+
+/* 每个点：inline-block 能排成一行又能设宽高；数字用 text-indent 顶出画面，只留个小圆点 */
+.lunbo-dian li {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    background-color: rgba(26, 58, 92, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 5px;
+    cursor: pointer;
+    text-indent: -9999px;
+    overflow: hidden;
+    transition: background-color 0.3s, width 0.35s;
+}
+
+/* 指上去：颜色加深一点 */
+.lunbo-dian li:hover {
+    background-color: rgba(26, 58, 92, 0.65);
+}
+
+/* 当前那个点：变金色，宽度从 10px 拉到 28px，小圆点就伸成一小段胶囊 */
+.lunbo-dian li.on {
+    width: 28px;
+    background-color: #e8a838;
+    border-color: #e8a838;
+}
+
+
+/* ==================== 第六部分：首页板块标题（居中版） ==================== */
+
+/* 板块标题：整块居中 */
+.qukubiaoti {
+    margin-bottom: 36px;
+    text-align: center;
+}
+
+/* 板块主标题 */
+.qukubiaoti h2 {
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: #1a3a5c;
+}
+
+/* 标题下面那条橙色短线：凭空画一条 44px 宽的 */
+.qukubiaoti h2::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 3px;
+    margin: 12px auto 0;
+    background-color: #e8a838;
+    border-radius: 2px;
+}
+
+/* 板块副标题：一行浅灰小字 */
+.qukubiaoti p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #8a94a6;
+}
+
+
+/* ==================== 第七部分：网站内容板块（卡片区） ==================== */
+
+/* 内容板块外层：上下一大片留白，白底 */
+.jianjie {
+    padding: 54px 0;
+    background-color: #ffffff;
+}
+
+/* 卡片：靠左横排，每张 282px；282×4 + 24×3 = 1200，正好铺满一行 */
+.kapian {
+    float: left;
+    width: 282px;
+    margin-right: 24px;
+    padding: 32px 22px;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #e6edf5;
+    border-radius: 8px;
+    /* 平时那圈很淡的影子 */
+    box-shadow: 0 4px 14px rgba(26, 58, 92, 0.06);
+    /* 变形和影子都慢一点走，鼠标指上去才顺 */
+    transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+}
+
+/* 最后一张卡片不用留右边距 */
+.kapian:last-child {
+    margin-right: 0;
+}
+
+/* 圆形图标：圆底配渐变加白字，不用任何图片素材 */
+.kapian-tubiao {
+    width: 66px;
+    height: 66px;
+    line-height: 66px;
+    margin: 0 auto 16px;
+    font-size: 26px;
+    color: #ffffff;
+    text-align: center;
+    background: linear-gradient(135deg, #1a3a5c 0%, #2c5f8a 100%);
+    border-radius: 50%;
+    transition: transform 0.6s, background 0.4s;
+}
+
+/* 卡片标题 */
+.kapian h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+    color: #1a3a5c;
+    letter-spacing: 1px;
+}
+
+/* 卡片说明：靠左排，读着舒服 */
+.kapian p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #6b7686;
+    text-align: left;
+}
+
+/* 指上去：整张抬起 8px，影子加重，边框转淡金 */
+.kapian:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 32px rgba(26, 58, 92, 0.18);
+    border-color: #f0dcb0;
+}
+
+/* 指上去时图标转一圈、略微放大，底色换成金色渐变 */
+.kapian:hover .kapian-tubiao {
+    transform: rotate(360deg) scale(1.08);
+    background: linear-gradient(135deg, #e8a838 0%, #f2c56b 100%);
+}
+
+
+/* ==================== 第八部分：金融小知识区域 ==================== */
+
+/* 小知识区外层：浅蓝灰底，跟上下的白块分开 */
+.xiaozhishi {
+    padding: 54px 0;
+    background-color: #eef3f9;
+}
+
+/* 小知识列表：去掉小圆点和左边缩进 */
+.zsdian {
+    padding-left: 0;
+    list-style: none;
+}
+
+/* 每条：白卡片占满一行，条与条之间留点空 */
+.zsdian-item {
+    float: left;
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 18px 22px;
+    background-color: #ffffff;
+    border-left: 4px solid #dbe6f2;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(26, 58, 92, 0.06);
+    transition: transform 0.3s, box-shadow 0.3s, border-left-color 0.3s;
+}
+
+/* 最后一条不要下面的空 */
+.zsdian-item:last-child {
+    margin-bottom: 0;
+}
+
+/* 指上去：往右移一点，左边那条竖线变金，影子加重 */
+.zsdian-item:hover {
+    transform: translateX(6px);
+    border-left-color: #e8a838;
+    box-shadow: 0 8px 20px rgba(26, 58, 92, 0.14);
+}
+
+/* 序号方块：靠左站，显示 01、02 这样的号 */
+.zsdian-num {
+    float: left;
+    width: 46px;
+    height: 46px;
+    line-height: 46px;
+    text-align: center;
+    font-size: 17px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #2c5f8a 0%, #4a86bd 100%);
+    border-radius: 8px;
+    letter-spacing: 1px;
+    transition: background 0.3s;
+}
+
+/* 指上去时序号方块变金色 */
+.zsdian-item:hover .zsdian-num {
+    background: linear-gradient(135deg, #e8a838 0%, #f2c56b 100%);
+}
+
+/* 文字部分：左边让开 64px，躲过靠左站的序号方块 */
+.zsdian-wenzi {
+    margin-left: 64px;
+}
+
+/* 小知识标题 */
+.zsdian-wenzi h3 {
+    font-size: 16px;
+    color: #1a3a5c;
+    margin-bottom: 4px;
+}
+
+/* 小知识正文 */
+.zsdian-wenzi p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #6b7686;
+}
+
+
+/* ==================== 第九部分：窗口变窄时的调整 ==================== */
+/* 窗口窄到 1240px 以下：容器跟着窗口走，卡片一行 4 张变 2 张，轮播图也矮一点 */
+@media screen and (max-width: 1240px) {
+
+    /* 容器不再固定 1200px，改成占满窗口，两边各留 14px */
+    .banxin {
+        width: 100%;
+        padding: 0 14px;
+    }
+
+    /* 菜单项压瘦一点，15 个才不至于换太多行 */
+    .daohang a {
+        padding: 0 9px;
+        font-size: 13px;
+        letter-spacing: 0;
+    }
+
+    /* 屏幕窄了先藏起宣传语，给站名腾地方 */
+    .xuanchuanyu {
+        display: none;
+    }
+
+    /* 轮播图矮一档 340→300，上内边距按新高度重算成 45px，文字块仍旧落在正中 */
+    .lunbo {
+        height: 300px;
+    }
+
+    /* 右边给插画留的空从 50% 收到 44%，把文字宽度找回来一点 */
+    .lunbo-item {
+        padding: 45px 44% 0 5.8%;
+    }
+
+    /* 标题降到 28px，最长那句加间距共 388px，最窄到 901px 也排得下，不会折行 */
+    .lunbo-item h2 {
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+
+    .lunbo-item p {
+        font-size: 15px;
+    }
+
+    /* 小牌和按钮一起瘦一点，中小屏上不占地方 */
+    .lunbo-biaoqian {
+        padding: 3px 15px;
+        font-size: 12px;
+    }
+
+    .lunbo-btn {
+        margin-top: 22px;
+        padding: 0 26px;
+        line-height: 40px;
+    }
+
+    /* 卡片改成一行 2 张，宽度和间距重新算一遍 */
+    .kapian {
+        width: 48%;
+        margin-right: 4%;
+        margin-bottom: 20px;
+    }
+
+    /* 第 2、4 张在行尾，不用留右边距 */
+    .kapian:nth-child(even) {
+        margin-right: 0;
+    }
+}
+
+
+/* ==================== 第十部分：手机上时的调整 ==================== */
+/* 手机宽度下 15 个菜单项要换两三行，头部再钉着就挡正文，改成跟着页面一起滚 */
+@media screen and (max-width: 900px) {
+
+    /* 头部不再钉住，跟着页面走，就不挡正文了 */
+    .dingbu {
+        position: static;
+    }
+
+    /* 头部不悬浮了，body 就不用再留 133px 避让 */
+    body {
+        padding-top: 0;
+    }
+
+    /* 菜单项再压一压，少换几行 */
+    .daohang a {
+        padding: 0 7px;
+        font-size: 12px;
+    }
+
+    /* 手机上轮播图再矮一档 300→280；标题会断成两行，算高度按两行算，上内边距定 33px */
+    .lunbo {
+        height: 280px;
+    }
+
+    /* 手机上只剩三百多像素宽，露出来的基本是插画那段，文字改回居中，底图落点也回正中 */
+    .lunbo-item {
+        padding: 33px 8% 0 8%;
+        text-align: center;
+        background-position: center, center, center;
+    }
+
+    /* 四张的遮罩换成整幅压暗：小屏铺满画面没法只盖左半边，兜底渐变得跟着一起重写 */
+    .lunbo-item:nth-child(1) {
+        background-image:
+            linear-gradient(90deg, rgba(26, 58, 92, 0.72) 0%, rgba(26, 58, 92, 0.62) 45%, rgba(26, 58, 92, 0.72) 100%),
+            url("../images/lunbo-jinrong.jpg"),
+            linear-gradient(135deg, #1a3a5c 0%, #2c5f8a 100%);
+    }
+
+    .lunbo-item:nth-child(2) {
+        background-image:
+            linear-gradient(90deg, rgba(26, 58, 92, 0.72) 0%, rgba(26, 58, 92, 0.62) 45%, rgba(26, 58, 92, 0.72) 100%),
+            url("../images/lunbo-licai.jpg"),
+            linear-gradient(135deg, #2c5f8a 0%, #4a86bd 100%);
+    }
+
+    .lunbo-item:nth-child(3) {
+        background-image:
+            linear-gradient(90deg, rgba(26, 58, 92, 0.72) 0%, rgba(26, 58, 92, 0.62) 45%, rgba(26, 58, 92, 0.72) 100%),
+            url("../images/lunbo-fangzha.jpg"),
+            linear-gradient(135deg, #3a2f5c 0%, #5b4a8a 100%);
+    }
+
+    .lunbo-item:nth-child(4) {
+        background-image:
+            linear-gradient(90deg, rgba(26, 58, 92, 0.72) 0%, rgba(26, 58, 92, 0.62) 45%, rgba(26, 58, 92, 0.72) 100%),
+            url("../images/lunbo-xinyong.jpg"),
+            linear-gradient(135deg, #1f4a45 0%, #2f7a6e 100%);
+    }
+
+    /* 金色小线跟着文字一起改回居中 */
+    .lunbo-item h2::after {
+        margin: 18px auto 0;
+    }
+
+    .lunbo-item h2 {
+        font-size: 22px;
+        letter-spacing: 1px;
+    }
+
+    /* 一行放不下，让两个半句各占一行，断在中间，永远是"认识金融 / 从点滴开始" */
+    .lunbo-item h2 span {
+        display: block;
+    }
+
+    .lunbo-item h2 span + span {
+        margin-left: 0;
+    }
+
+    .lunbo-item p {
+        font-size: 12px;
+    }
+
+    .lunbo-btn {
+        margin-top: 18px;
+        padding: 0 20px;
+        line-height: 34px;
+        font-size: 13px;
+    }
+
+    /* 左右箭头一起缩小，再往里收一点，别挡住正文 */
+    .lunbo-anniu {
+        width: 32px;
+        height: 32px;
+        margin-top: -16px;
+    }
+
+    /* 按钮小了，里面的箭尖也收一号 */
+    .lunbo-anniu::before {
+        width: 7px;
+        height: 7px;
+    }
+
+    .lunbo-anniu.shangyi {
+        left: 6px;
+    }
+
+    .lunbo-anniu.xiayi {
+        right: 6px;
+    }
+}

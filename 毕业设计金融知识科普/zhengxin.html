@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<!-- 文件名：zhengxin.html -->
+<!-- 功能描述：金融科普网站个人征信页，包含页面横幅、左侧正文（什么是征信、报告内容、
+             维护信用记录、查询方式流程、不良征信影响）、常见问题折叠面板、页脚 -->
+
+
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <title>金融知识科普网 - 个人征信</title>
+    <!-- 浏览器标签页上的logo 图标 、`rel="icon"`：代表这个外部的资源是网页图标-->
+    <link rel="icon" href="images/logotubiao.png">
+    <!-- 引入本页对应的CSS（相对路径）：本页全部样式都集中在这一个文件里 -->
+    <link rel="stylesheet" href="css/zhengxin.css">
+</head>
+
+<body>
+
+    <!-- ==================== 顶部头部（固定定位） ==================== -->
+    <!-- 头部区域用 <header>、导航用 <nav>
+         <header> 就是"页面的头部区域"、<nav> 就是"导航区域"。用这些
+         看名字就懂的标签，网页结构对浏览器、对对读代码的人都更清楚。
+         整条头部用 CSS 固定定位钉在窗口顶部，页面滚动时始终可见。 -->
+    <header class="dingbu">
+
+        <!-- 第一行：logo、网站名称、宣传语 -->
+        <div class="dingbu-shang">
+            <!-- clearfix 是干吗的：
+                 这一行里 logo、网站名、宣传语都用了 float，这些小东西
+                 一“飘”起来，外面的父盒子就量不出它们有多高、自己缩没了。
+                 给父盒子加上 class="clearfix"，高度就能重新撑起来，
+                 免得下面的导航栏顶上来。 -->
+            <div class="banxin clearfix">
+                <!-- 网站 logo：使用 images 目录下的 logo 图标 -->
+                <img class="logo" src="images/logotubiao.png" alt="金融知识科普网logo" width="58" height="58">
+                <!-- 网站名称：全站唯一的 h1（一个页面只应有一个 h1，表示页面主标题） -->
+                <h1 class="wangzhanming">金融知识科普网</h1>
+                <!-- 网站宣传语：让它靠右站，贴到最右边 -->
+                <p class="xuanchuanyu">普及金融知识 · 提升金融素养 · 防范金融风险</p>
+            </div>
+        </div>
+
+        <!-- 第二行：主导航栏，包含全部 15 个页面的链接。
+             当前页面对应的菜单项由本页 JavaScript 自动加高亮类，HTML 里不用手写 -->
+        <nav class="daohang">
+            <!-- 外层再套一个版心，让 15 个菜单项和下面正文保持左右对齐 -->
+            <div class="banxin clearfix">
+                <!-- 导航就是一串链接，用 <ul><li> 的清单来装最顺手；
+                     每个 <li> 加上 float: left 之后，就从竖着排变成横向一行。 -->
+                <ul class="clearfix">
+                    <li><a href="shouye.html">首页</a></li>
+                    <li><a href="jinrongchangshi.html">金融常识</a></li>
+                    <li><a href="chuxulicai.html">储蓄理财</a></li>
+                    <li><a href="xinyongka.html">信用卡</a></li>
+                    <li><a href="daikuan.html">贷款</a></li>
+                    <li><a href="baoxian.html">保险</a></li>
+                    <li><a href="jijin.html">基金</a></li>
+                    <li><a href="gupiao.html">股票</a></li>
+                    <li><a href="zhaiquan.html">债券</a></li>
+                    <li><a href="waihui.html">外汇</a></li>
+                    <li><a href="fengxianfangfan.html">风险防范</a></li>
+                    <li><a href="zhengxin.html">个人征信</a></li>
+                    <li><a href="shuzihuobi.html">数字货币</a></li>
+                    <li><a href="jinrongfagui.html">金融法规</a></li>
+                    <li><a href="guanyuwomen.html">关于我们</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- ==================== 页面主体 ==================== -->
+    <!-- main 专门用来装这一页最要紧的内容，一个页面只放一个，一眼就能看出核心是哪块。 -->
+    <main>
+
+        <!-- ---------- 页面横幅 ---------- -->
+        <!-- 顶部这条横幅用了 class="yemiantou"（深蓝渐变打底、白字），里面再套一层 .banxin 把内容限制在固定宽度、左右居中。 -->
+        <section class="yemiantou">
+            <div class="banxin">
+                <h1>个人征信</h1>
+                <p>征信报告是你的“经济身份证”，平时不在意，用时才知道重要</p>
+                <!-- 面包屑导航（就是“你现在在哪”：首页 > 个人征信）。这里的 &gt; 是大于号 > 的转义写法。 -->
+                <div class="mianbaoxie">
+                    <a href="shouye.html">首页</a> &gt; 个人征信
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- 内容区：一条竖向时间轴 ---------- -->
+        <!-- 本页把六个小节排成一条竖轴：左边一条浅蓝线，线上一个编号，
+             右边是这一节的内容。整页看起来像一条往下走的流程，
+             和别的页那种"一张白卡片装到底"的样子完全不同。 -->
+        <div class="neirong">
+            <div class="banxin">
+
+                <div class="shijianzhou">
+
+                <div class="jieduan">
+                    <span class="jieduan-hao">1</span>
+                    <div class="jieduan-nei">
+                        <h2 class="tongyibiaoti">一、什么是个人征信</h2>
+                    <div class="zhengwen">
+                        <!-- 第一段用 <strong> 加粗，把“客观记录、第三方机构、经济身份证”这三个关键说法顶出来 -->
+                        <p>个人征信是<strong>专业化的第三方机构依法采集、整理、保存的个人信用信息</strong>，它记录了你过去借钱、还钱的完整历史。在我国，这项工作的主体是中国人民银行征信中心，它出具的<strong>个人信用报告</strong>是全国金融机构普遍认可的信用凭证。</p>
+                        <p>征信报告的作用，是让放贷机构在几分钟内判断“这个人借钱后会不会按时还”。银行审批贷款、信用卡，甚至部分租房、求职场景，都可能要求查看征信记录。所以它被称为个人的“<strong>经济身份证</strong>"。</p>
+                        <p>需要明确的一点是：征信报告只是<strong>客观记录</strong>，它不评价谁是“好人”或“坏人”，也不会因为你查询过征信就否定你。真正影响评价的，是报告里有没有逾期等不良记录。</p>
+                    </div>
+
+                    <!-- 第二小节 -->
+                    </div>
+                </div>
+
+                <div class="jieduan">
+                    <span class="jieduan-hao">2</span>
+                    <div class="jieduan-nei">
+                        <h2 class="tongyibiaoti">二、征信报告包含哪些内容</h2>
+                    <div class="zhengwen">
+                        <p>一份标准的个人信用报告，主要包含五个部分的信息。了解这些内容，才能有针对性地维护自己的信用。</p>
+                    </div>
+                    <!-- 用 <ul> 一条一条列出报告由哪五个部分组成，每条前面那个金色小圆点不是手写的，是 CSS 加上的。 -->
+                    <ul class="liebiao">
+                        <li><strong>个人基本信息：</strong>姓名、身份证号、婚姻状况、学历、住址、工作单位等身份与职业信息。</li>
+                        <li><strong>信贷信息：</strong>报告的核心部分，记录你在各金融机构的贷款和信用卡账户，包括授信额度、已用额度、还款记录、当前是否逾期等。</li>
+                        <li><strong>非信贷信息：</strong>包括欠税记录、民事判决、行政处罚、住房公积金缴存等公共信息。</li>
+                        <li><strong>查询记录：</strong>过去两年内有哪些机构、因为什么原因查询过你的征信，分为本人查询、贷款审批、信用卡审批、担保资格审查等类型。</li>
+                        <li><strong>本人声明与异议标注：</strong>如果你对报告内容有异议，可以提交声明，征信中心核实后会在报告中标注。</li>
+                    </ul>
+
+                    <!-- 第三小节 -->
+                    </div>
+                </div>
+
+                <div class="jieduan">
+                    <span class="jieduan-hao">3</span>
+                    <div class="jieduan-nei">
+                        <h2 class="tongyibiaoti">三、如何维护良好的信用记录</h2>
+                    <!-- 用 <ol> 排出六条维护信用的建议，前面带着 1、2、3 的编号，看起来就像“一条一条照做”。 -->
+                    <ol class="youxu">
+                        <li><strong>按时足额还款。</strong>这是维护征信最重要的一条。信用卡要记住到期还款日，贷款要保证还款账户余额充足，可以设置自动扣款和还款提醒。</li>
+                        <li><strong>量入为出，不过度负债。</strong>信用卡和贷款总额过高，会被视为负债压力大，影响后续贷款审批。一般建议每月还款额不超过月收入的 50%。</li>
+                        <li><strong>不随意为他人担保。</strong>为他人的贷款提供担保，对方逾期不还，你的征信报告上也会出现相应记录，而且要先替对方偿还。</li>
+                        <li><strong>控制征信查询次数。</strong>短期内频繁申请贷款或信用卡，会留下大量“贷款审批”类查询记录，容易被判定为资金紧张，从而影响审批结果。</li>
+                        <li><strong>不用的卡及时注销。</strong>长期闲置的信用卡可能因未达免息条件被扣年费，忘了缴纳就会形成逾期，白白留下不良记录。</li>
+                        <li><strong>定期查询，及早发现问题。</strong>建议每年至少查询一次征信报告，确认没有异常账户或错误信息，发现问题及时提出异议。</li>
+                    </ol>
+
+                    <!-- 第四小节：怎么查征信的流程图 -->
+                    <!-- 这一节讲“怎么查”，用一条竖着排的流程图把网上查询的四个步骤列出来。 -->
+                    </div>
+                </div>
+
+                <div class="jieduan">
+                    <span class="jieduan-hao">4</span>
+                    <div class="jieduan-nei">
+                        <h2 class="tongyibiaoti">四、征信查询方式</h2>
+                    <div class="zhengwen">
+                        <p>正规的征信查询渠道有三种，其中最方便的是线上查询。下面以线上查询为例，说明整个流程。</p>
+                    </div>
+                    <!-- <ul class="liucheng"> 就是这条流程图：每个 <li> 里放一个圆形序号（.liucheng-num）、
+                         一个标题、一段说明，序号之间那条竖线是 CSS 画出来的。 -->
+                    <ul class="liucheng">
+                        <li>
+                            <span class="liucheng-num">1</span>
+                            <h3>进入官方渠道</h3>
+                            <p>访问中国人民银行征信中心官方网站，或通过商业银行的手机银行 App 中的“信用报告查询”入口进入，也可以在部分网点使用自助查询机。</p>
+                        </li>
+                        <li>
+                            <span class="liucheng-num">2</span>
+                            <h3>完成身份验证</h3>
+                            <p>按提示输入姓名、身份证号，并通过银行卡信息、数字证书或人脸识别等方式完成身份核验，确保是本人操作。</p>
+                        </li>
+                        <li>
+                            <span class="liucheng-num">3</span>
+                            <h3>提交查询申请</h3>
+                            <p>选择查询原因（一般为“本人查询”）后提交申请。线上查询属于简版报告，通常当天或次日即可获取；需要详细版报告可以到人民银行分支机构或自助查询机打印。</p>
+                        </li>
+                        <li>
+                            <span class="liucheng-num">4</span>
+                            <h3>查看并核对报告</h3>
+                            <p>拿到报告后，重点核对三处：信贷信息有没有不属于自己的账户、还款记录有没有错误逾期、查询记录有没有异常机构的查询。发现错误可以向征信中心或数据报送机构提出异议，要求更正。</p>
+                        </li>
+                    </ul>
+                    <div class="zhengwen">
+                        <!-- 把“查多了会不会有影响”这个误会说清楚：自己查是免费的、每年两次，也不影响评价；真正要小心的是贷款、信用卡审批那类机构查的记录。 -->
+                        <p>关于查询次数要区分清楚：<strong>本人查询不会影响信用评价</strong>，每年还可以通过官方渠道免费查询两次；而放贷机构因审批需要产生的查询记录会被展示，短期内这类查询过多才是不利信号。</p>
+                    </div>
+
+                    <!-- 第五小节 -->
+                    </div>
+                </div>
+
+                <div class="jieduan">
+                    <span class="jieduan-hao">5</span>
+                    <div class="jieduan-nei">
+                        <h2 class="tongyibiaoti">五、不良征信记录的影响</h2>
+                    <!-- 用表格把不良记录各方面的影响和保留期限列出来。
+                         class="biaoge-zhong" 是给第一列（影响方面）加粗加深，让它像个小目录。 -->
+                    <table class="biaoge">
+                        <caption>表 1　不良征信记录的主要影响与保留期限</caption>
+                        <thead>
+                            <tr>
+                                <th>影响方面</th>
+                                <th>具体表现</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="biaoge-zhong">贷款审批</td>
+                                <td>可能被直接拒绝，或者只能获得更低额度、更高利率的贷款</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">信用卡申请</td>
+                                <td>申请被拒的概率大幅上升，已有卡片可能被降低额度</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">利率与额度</td>
+                                <td>即使审批通过，也可能被要求上浮利率、追加担保或提高首付比例</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">记录保留期限</td>
+                                <td>不良信息自不良行为或事件终止之日起保留 5 年，超过 5 年后由征信系统自动删除</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">严重失信行为</td>
+                                <td>被列入失信被执行人名单的，还可能面临限制高消费、限制乘坐飞机高铁等措施</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="zhengwen">
+                        <!-- 防骗提醒：所谓“征信修复”全是骗子，唯一靠谱的办法就是把欠款结清、等 5 年自动删掉。 -->
+                        <p>这里要特别提醒：<strong>没有任何机构或个人能够“修复”“洗白”征信记录</strong>。所谓“征信修复”中介无一例外都是骗局，交钱之后既改不了记录，还可能被套取身份证、银行卡等敏感信息，造成更大损失。唯一的正确做法是尽快结清欠款，让不良记录自然到期删除。</p>
+                    </div>
+
+                    <!-- 第六小节：常见问题（点一下能展开的那种） -->
+                    </div>
+                </div>
+
+                <div class="jieduan">
+                    <span class="jieduan-hao">6</span>
+                    <div class="jieduan-nei">
+                        <h2 class="tongyibiaoti">六、常见问题</h2>
+                    <div class="zhengwen">
+                        <p>下面几个问题问得最多，点击标题即可展开查看答案。</p>
+                    </div>
+                    <!-- .zhedie 是这块“问题折叠”的容器，里面每个 .zhedie-item 是一问一答。
+                         答案平时是收起来的，点一序号题，JS 就给这一块加上 .dakai 这个类，CSS 这才把答案亮出来。 -->
+                    <div class="zhedie">
+
+                        <div class="zhedie-item">
+                            <h3>逾期一天会上征信吗？</h3>
+                            <div class="zhedie-neirong">多数银行提供 1 到 3 天的还款宽限期，宽限期内还清通常不会上报。但宽限期并非监管强制要求，不同银行规定不同，不能心存侥幸。一旦超过宽限期未还，就很可能被记为逾期并上报征信。</div>
+                        </div>
+
+                        <div class="zhedie-item">
+                            <h3>经常查自己的征信会有影响吗？</h3>
+                            <div class="zhedie-neirong">不会有负面影响。本人查询征信时，查询原因会记录为“本人查询”，这类记录不被视为风险信号。真正需要注意的是短期内大量出现的“贷款审批”“信用卡审批”类查询记录。</div>
+                        </div>
+
+                        <div class="zhedie-item">
+                            <h3>信用卡注销后，逾期记录会消失吗？</h3>
+                            <div class="zhedie-neirong">不会。注销卡片只能停止产生新的记录，已经形成的不良记录仍会保留 5 年。而且注销后无法再用新的良好还款记录去覆盖旧记录，所以更稳妥的做法是继续正常使用并按时还款。</div>
+                        </div>
+
+                        <div class="zhedie-item">
+                            <h3>发现征信报告有错误怎么办？</h3>
+                            <div class="zhedie-neirong">可以向征信中心或产生该记录的金融机构提出异议申请。征信中心会在收到异议之日起 20 日内进行核查和处理，确认信息有误的会予以更正。异议处理不收取任何费用。</div>
+                        </div>
+
+                        <div class="zhedie-item">
+                            <h3>花钱能消除不良记录吗？</h3>
+                            <div class="zhedie-neirong">绝对不能。征信系统由人民银行统一管理，数据修改有严格的流程和权限控制，不存在任何“内部渠道”。凡是声称能花钱消除不良记录的，都是诈骗，请立即向公安机关举报。</div>
+                        </div>
+
+                    </div>
+                    </div>
+                </div>
+
+                </div>
+
+                <aside class="cebian">
+
+                    <!-- 顺手推几个相关的页面 -->
+                    <div class="cebian-ka">
+                        <h3>相关知识点推荐</h3>
+                        <ul class="cebian-liebiao">
+                            <li><a href="xinyongka.html">信用卡知识：还款方式怎么选</a></li>
+                            <li><a href="daikuan.html">贷款知识：贷款审批看什么</a></li>
+                            <li><a href="fengxianfangfan.html">风险防范：识破“征信修复”骗局</a></li>
+                            <li><a href="jinrongfagui.html">金融法规：个人信息如何保护</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 提示框：提醒每年有免费查询的机会 -->
+                    <!-- 深蓝渐变的提示框：重点就说一句“每年能免费查两次”，鼓励大家养成定期查看的习惯。 -->
+                    <div class="cebian-tishi">
+                        <h3>每年查一次，心里有底</h3>
+                        <p>通过人民银行征信中心官方渠道，<strong>每人每年可以免费查询两次</strong>本人信用报告。定期查看能及时发现冒名贷款、错误逾期等问题。</p>
+                    </div>
+
+                    <!-- 术语速查：几个名词集中放这儿 -->
+                    <!-- 用 <dl> 这种“词 + 解释”配对的列表，把这一页出现的四个名词凑一块儿解释。 -->
+                    <div class="cebian-ka">
+                        <h3>术语速查</h3>
+                        <dl class="cebian-dingyi">
+                            <dt>不良信息</dt>
+                            <dd>指违约、欠税、行政处罚等对个人信用状况产生负面影响的信息。</dd>
+                            <dt>宽限期</dt>
+                            <dd>银行给予的还款缓冲期，宽限期内还清一般不计为逾期。</dd>
+                            <dt>呆账</dt>
+                            <dd>经过多次催收仍未收回的欠款，属于较严重的不良记录。</dd>
+                            <dt>异议申请</dt>
+                            <dd>认为征信报告记录有误时，向征信机构提出的核查更正要求。</dd>
+                        </dl>
+                    </div>
+
+                </aside>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <!-- 页脚用 <footer>
+         <footer> 就是"页面的页脚区域"，放的是版权、联系方式、辅助链接
+         这类每个页面都有的收尾内容，比用 <div> 更清楚。 -->
+    <footer class="yejiao">
+        <div class="banxin">
+
+            <!-- 页脚三栏内容：三个栏目各占 1/3、都靠左站，排成一行三列 -->
+            <div class="clearfix">
+
+                <!-- 第一栏：基础知识（放基础类栏目的快捷入口） -->
+                <div class="yefoot-lie">
+                    <h3>基础知识</h3>
+                    <a href="jinrongchangshi.html">金融常识</a>
+                    <a href="chuxulicai.html">储蓄与理财</a>
+                    <a href="xinyongka.html">信用卡知识</a>
+                    <a href="daikuan.html">贷款知识</a>
+                    <a href="baoxian.html">保险知识</a>
+                </div>
+
+                <!-- 第二栏：投资与防范（放投资类和风险防范栏目的入口） -->
+                <div class="yefoot-lie">
+                    <h3>投资与防范</h3>
+                    <a href="jijin.html">基金知识</a>
+                    <a href="gupiao.html">股票知识</a>
+                    <a href="zhaiquan.html">债券知识</a>
+                    <a href="waihui.html">外汇知识</a>
+                    <a href="fengxianfangfan.html">金融风险防范</a>
+                </div>
+
+                <!-- 第三栏：关于本站（放制作信息） -->
+                <div class="yefoot-lie">
+                    <h3>关于本站</h3>
+                    <p>制作人：赵志浩</p>
+                    <p>指导教师：刘志静</p>
+                    <p>石家庄邮电职业技术学院</p>
+                    <p>计算机应用技术（金融信息技术方向）</p>
+                </div>
+
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="banquan">
+                <p>版权所有 &copy; 2026 金融知识科普网　赵志浩保留所有权利</p>
+                <p>本站内容仅用于金融知识普及与教学演示，部分数据有所偏差。</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 引入本页脚本（相对路径）：本页全部 JavaScript 都集中在这一个文件里 -->
+    <script src="js/zhengxin.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<!-- 文件名：shouye.html -->
+<!-- 功能描述：金融科普网站首页，包含导航栏、图片轮播图、金融小知识列表、底部页脚 -->
+
+<html lang="zh-CN">
+<!-- lang="zh-CN" 是在说明这个网页主要用简体中文写的，读屏软件能据此正确。 -->
+
+<head>
+    <!-- <meta charset="utf-8"> 指定了网页的字符编码。
+         utf-8 是现在最通用的，中文和各类符号都能正常显示；不写或写错，中文就会变成乱码。 -->
+    <meta charset="utf-8">
+    <!-- <title> 里的字会显示在浏览器标签页顶上，也是一个页面最重要的文字信息。 -->
+    <title>金融知识科普网 - 首页</title>
+    <!-- 浏览器标签页上那个小图标（favicon），直接拿裁好的 logo 图标来用 -->
+    <link rel="icon" href="images/logotubiao.png">
+    <!-- 把首页的样式表引进来（用的是相对路径）。这一页的样式全集中在这一个文件里。 -->
+    <link rel="stylesheet" href="css/shouye.css">
+</head>
+
+<body>
+
+    <!-- ==================== 顶部头部（固定定位） ==================== -->
+    <!-- 用 <header>、<nav> 这种一看名字就知道装啥的标签（别全用 <div>），结构会清楚很多：
+         <header> 就是“页面头部”，<nav> 就是“导航那一块”。
+         整条头部用固定定位钉在窗口顶上，页面往下滚它也一直在。 -->
+    <header class="dingbu">
+
+        <!-- 第一行：左边放 logo、网站名字和宣传语 -->
+        <div class="dingbu-shang">
+            <!-- 这一行里 logo、网站名、宣传语都靠左或靠右横着排，会离开原本竖着排队的位置。
+                 这样一来父容器就量不出自己有多高、高度缩成 0，下面的导航栏就会往上顶。
+                 给容器加上 class="clearfix" 就是专门把它重新撑开的。 -->
+            <div class="banxin clearfix">
+                <!-- 网站 logo，用的是 images 目录里的那个图标（从原来的 logo.png 裁出来的图标部分） -->
+                <img class="logo" src="images/logotubiao.png" alt="金融知识科普网logo" width="58" height="58">
+                <!-- 网站名称。这是全站唯一的 h1——一个页面只该有一个 h1，它代表页面的主标题。 -->
+                <h1 class="wangzhanming">金融知识科普网</h1>
+                <!-- 网站宣传语，靠右横着排 -->
+                <p class="xuanchuanyu">普及金融知识 · 提升金融素养 · 防范金融风险</p>
+            </div>
+        </div>
+
+        <!-- 第二行：主导航栏，15 个页面的链接都在这儿 -->
+        <nav class="daohang">
+            <div class="banxin clearfix">
+                <!-- 导航栏说白了就是一串链接的清单，用 <ul>、<li> 这种列表来写最顺。
+                     每个 <li> 靠左横着排，一个个就并成了一行。 -->
+                <ul class="clearfix">
+                    <li><a href="shouye.html">首页</a></li>
+                    <li><a href="jinrongchangshi.html">金融常识</a></li>
+                    <li><a href="chuxulicai.html">储蓄理财</a></li>
+                    <li><a href="xinyongka.html">信用卡</a></li>
+                    <li><a href="daikuan.html">贷款</a></li>
+                    <li><a href="baoxian.html">保险</a></li>
+                    <li><a href="jijin.html">基金</a></li>
+                    <li><a href="gupiao.html">股票</a></li>
+                    <li><a href="zhaiquan.html">债券</a></li>
+                    <li><a href="waihui.html">外汇</a></li>
+                    <li><a href="fengxianfangfan.html">风险防范</a></li>
+                    <li><a href="zhengxin.html">个人征信</a></li>
+                    <li><a href="shuzihuobi.html">数字货币</a></li>
+                    <li><a href="jinrongfagui.html">金融法规</a></li>
+                    <li><a href="guanyuwomen.html">关于我们</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- ==================== 页面主体 ==================== -->
+    <!-- <main> 就是“这一页的主要那块内容”，一个页面只放一个。 -->
+    <main>
+
+        <!-- ---------- 一、图片轮播图 ---------- -->
+        <!-- 用 <section> 把主体切成一块一块，每块讲一个主题。
+             这样结构清楚，CSS 和 JS 想找哪块也好找。 -->
+        <section class="banxin">
+            <!-- 轮播图的容器。JS 靠 id="lunbo" 找到它，给鼠标移进来、移出去都挂上动作。 -->
+            <div class="lunbo" id="lunbo">
+
+                <!-- 幻灯片列表：4 张幻灯片叠在同一个地方，由 JS 决定这一刻显示哪张。 -->
+                <ul class="lunbo-list" id="lunboliebiao">
+
+                    <!-- 第 1 张幻灯片：里面的字从上到下依次是分类小标签、主标题、副标题、行动按钮 -->
+                    <li class="lunbo-item on">
+                        <!-- 分类小标签：一个胶囊形状的小牌子，标一下这张幻灯片属于哪个主题 -->
+                        <span class="lunbo-biaoqian">入门必读</span>
+                        <!-- 主标题：整张幻灯片最要紧的那句话，字号最大，得让人一眼看见。
+                             两个半句各用一个 span 包着，中间故意不留空白：
+                             电脑上两个 span 排在同一行，靠 margin 撑出中间那道缝；
+                             手机上把 span 改成一块一块的，标题就正好在“两个半句中间”
+                             整齐地断成两行，不会出现“……诈 / 骗”这种把词切一半的难看折行。 -->
+                        <h2><span>认识金融</span><span>从点滴开始</span></h2>
+                        <!-- 副标题：给主标题补一句说明，字号小一点 -->
+                        <p>了解金融基础知识，看懂身边发生的金融现象</p>
+                        <!-- 行动按钮：点一下跳到对应的知识板块。只是个引导，不点也不影响看本页。 -->
+                        <a class="lunbo-btn" href="jinrongchangshi.html">从金融常识开始</a>
+                    </li>
+
+                    <!-- 第 2 张幻灯片 -->
+                    <li class="lunbo-item">
+                        <span class="lunbo-biaoqian">理财进阶</span>
+                        <h2><span>理性理财</span><span>拒绝盲目跟风</span></h2>
+                        <p>储蓄、基金、股票、债券，总有一种适合你</p>
+                        <a class="lunbo-btn" href="chuxulicai.html">看看储蓄与理财</a>
+                    </li>
+
+                    <!-- 第 3 张幻灯片 -->
+                    <li class="lunbo-item">
+                        <span class="lunbo-biaoqian">重点提醒</span>
+                        <h2><span>守护钱袋子</span><span>防范金融诈骗</span></h2>
+                        <p>识别电信诈骗与非法集资，守好自己的血汗钱</p>
+                        <a class="lunbo-btn" href="fengxianfangfan.html">学防范技巧</a>
+                    </li>
+
+                    <!-- 第 4 张幻灯片 -->
+                    <li class="lunbo-item">
+                        <span class="lunbo-biaoqian">信用生活</span>
+                        <h2><span>珍爱信用记录</span><span>享受幸福人生</span></h2>
+                        <p>了解个人征信报告，维护良好的信用记录</p>
+                        <a class="lunbo-btn" href="zhengxin.html">了解个人征信</a>
+                    </li>
+
+                </ul>
+
+                <!-- 左右两个切换箭头：href 写成 javascript:; 是防止点了之后页面一下子跳回顶部。
+                     箭头本身不写文字，交给 CSS 的 ::before 凭空画出来——
+                     拿两条边框 + transform: rotate() 拼出个尖角，线多粗、什么颜色全由自己定，
+                     不会像 < > 这俩字符那样跟着系统字体忽大忽小、粗细不均。 -->
+                <a class="lunbo-anniu shangyi" id="shangyi" href="javascript:;"></a>
+                <a class="lunbo-anniu xiayi" id="xiayi" href="javascript:;"></a>
+
+                <!-- 底下那排小圆点：默认把第 1 个点亮 -->
+                <ol class="lunbo-dian" id="lunbodian">
+                    <li class="on">1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                </ol>
+
+            </div>
+        </section>
+
+        <!-- ---------- 二、网站内容板块（卡片区） ---------- -->
+        <section class="jianjie">
+            <div class="banxin">
+
+                <!-- 这一块的大标题 -->
+                <div class="qukubiaoti">
+                    <h2>网站内容板块</h2>
+                    <p>从基础常识到风险防范，一站式了解你身边的金融知识</p>
+                </div>
+
+                <!-- 内容预览卡片：4 张靠左横着排成一行 -->
+                <div class="clearfix">
+
+                    <!-- 卡片一：储蓄与理财 -->
+                    <div class="kapian">
+                        <div class="kapian-tubiao">储</div>
+                        <h3>储蓄与理财</h3>
+                        <p>活期存款、定期存款、大额存单有什么区别？银行理财产品的风险等级怎么看？这一板块带你弄懂“钱放哪里更合适”。</p>
+                    </div>
+
+                    <!-- 卡片二：信用卡与贷款 -->
+                    <div class="kapian">
+                        <div class="kapian-tubiao">贷</div>
+                        <h3>信用卡与贷款</h3>
+                        <p>信用卡怎么申请、怎么还款最划算？房贷、车贷的等额本息和等额本金差在哪里？用表格对比，一眼看懂还款方式。</p>
+                    </div>
+
+                    <!-- 卡片三：投资品种 -->
+                    <div class="kapian">
+                        <div class="kapian-tubiao">投</div>
+                        <h3>投资与理财工具</h3>
+                        <p>基金、股票、债券、外汇各有什么特点？风险等级如何划分？适合什么类型的投资者？本板块用通俗的语言讲清楚。</p>
+                    </div>
+
+                    <!-- 卡片四：风险防范 -->
+                    <div class="kapian">
+                        <div class="kapian-tubiao">防</div>
+                        <h3>金融风险防范</h3>
+                        <p>电信诈骗、网络钓鱼、非法集资、高息诱惑，这些骗局的套路你了解多少？掌握防范技巧，守住自己的钱袋子。</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- 三、金融小知识 ---------- -->
+        <section class="xiaozhishi">
+            <div class="banxin">
+
+                <!-- 这一块的大标题 -->
+                <div class="qukubiaoti">
+                    <h2>金融小知识</h2>
+                    <p>每天了解一点点，金融素养多一点</p>
+                </div>
+
+                <!-- 小知识一条条列在这儿 -->
+                <ul class="zsdian clearfix">
+
+                    <!-- 第 1 条 -->
+                    <li class="zsdian-item">
+                        <div class="zsdian-num">01</div>
+                        <div class="zsdian-wenzi">
+                            <h3>存款保险制度：最高偿付限额 50 万元</h3>
+                            <p>我国自2015年起施行《存款保险条例》。同一存款人在同一家投保机构的存款本金和利息合计在50万元以内的，由存款保险基金全额偿付，所以普通储户把钱存在正规银行是有保障的。</p>
+                        </div>
+                    </li>
+
+                    <!-- 第 2 条 -->
+                    <li class="zsdian-item">
+                        <div class="zsdian-num">02</div>
+                        <div class="zsdian-wenzi">
+                            <h3>信用卡免息期不是“可以不还钱”</h3>
+                            <p>信用卡从银行记账日到到期还款日之间是免息期，最长可达50天左右。只要在到期还款日前还清当期账单全额，就不用支付利息；一旦只还最低还款额，未还部分就会按日计收利息。</p>
+                        </div>
+                    </li>
+
+                    <!-- 第 3 条 -->
+                    <li class="zsdian-item">
+                        <div class="zsdian-num">03</div>
+                        <div class="zsdian-wenzi">
+                            <h3>利率是怎么算出来的</h3>
+                            <p>利息 = 本金 × 利率 × 期限。例如把1万元存一年定期，年利率1.5%，到期利息就是 10000 × 1.5% × 1 = 150元。比较不同产品时，一定要看清标注的是年利率、月利率还是日利率。</p>
+                        </div>
+                    </li>
+
+                    <!-- 第 4 条 -->
+                    <li class="zsdian-item">
+                        <div class="zsdian-num">04</div>
+                        <div class="zsdian-wenzi">
+                            <h3>警惕“保本高息”：收益越高风险越大</h3>
+                            <p>金融领域有一条铁律——风险与收益成正比。凡是承诺“保本保息、年化收益20%以上”的产品，基本可以判断为非法集资或诈骗。正规金融机构不得承诺保本保收益。</p>
+                        </div>
+                    </li>
+
+                    <!-- 第 5 条 -->
+                    <li class="zsdian-item">
+                        <div class="zsdian-num">05</div>
+                        <div class="zsdian-wenzi">
+                            <h3>个人征信报告：你的“经济身份证”</h3>
+                            <p>个人征信报告记录了信用卡、贷款的还款情况以及逾期记录等信息。银行审批贷款、信用卡时都会先查征信。每人每年可通过中国人民银行征信中心官网免费查询2次，逾期记录自结清之日起保留5年。</p>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <!-- <footer> 就是页面最底下那块收尾的地方，放版权、联系方式、一些辅助链接，
+         每个页面差不多都有这么一段。 -->
+    <footer class="yejiao">
+        <div class="banxin">
+
+            <!-- 页脚分三栏：每栏各占三分之一，靠左横着排，并成一行三列 -->
+            <div class="clearfix">
+
+                <!-- 第一栏：快速导航 -->
+                <div class="yefoot-lie">
+                    <h3>基础知识</h3>
+                    <a href="jinrongchangshi.html">金融常识</a>
+                    <a href="chuxulicai.html">储蓄与理财</a>
+                    <a href="xinyongka.html">信用卡知识</a>
+                    <a href="daikuan.html">贷款知识</a>
+                    <a href="baoxian.html">保险知识</a>
+                </div>
+
+                <!-- 第二栏：投资与防范 -->
+                <div class="yefoot-lie">
+                    <h3>投资与防范</h3>
+                    <a href="jijin.html">基金知识</a>
+                    <a href="gupiao.html">股票知识</a>
+                    <a href="zhaiquan.html">债券知识</a>
+                    <a href="waihui.html">外汇知识</a>
+                    <a href="fengxianfangfan.html">金融风险防范</a>
+                </div>
+
+                <!-- 第三栏：联系方式 -->
+                <div class="yefoot-lie">
+                    <h3>关于本站</h3>
+                    <p>制作人：赵志浩</p>
+                    <p>指导教师：刘志静</p>
+                    <p>石家庄邮电职业技术学院</p>
+                    <p>计算机应用技术（金融信息技术方向）</p>
+                </div>
+
+            </div>
+
+            <!-- 最底下的版权信息 -->
+            <div class="banquan">
+                <p>版权所有 &copy; 2026 金融知识科普网　赵志浩保留所有权利</p>
+                <p>本站内容仅用于金融知识普及与教学演示，部分数据有所偏差。</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 把首页的脚本引进来（相对路径）。这一页的 JavaScript 全集中在这一个文件里。 -->
+    <script src="js/shouye.js"></script>
+
+</body>
+
+</html>

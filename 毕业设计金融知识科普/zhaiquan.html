@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<!-- 文件名：zhaiquan.html -->
+<!-- 功能描述：金融科普网站债券知识页，包含页面横幅、左侧正文（什么是债券、债券分类、
+             债券基本要素、债券与股票的区别）、债券收益试算、页脚 -->
+
+
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <title>金融知识科普网 - 债券</title>
+    <!-- 浏览器标签页上的logo 图标 、`rel="icon"`：代表这个外部的资源是网页图标-->
+    <link rel="icon" href="images/logotubiao.png">
+    <!-- 引入本页对应的CSS（相对路径）：本页全部样式都集中在这一个文件里 -->
+    <link rel="stylesheet" href="css/zhaiquan.css">
+</head>
+
+<body>
+
+    <!-- ==================== 顶部头部（固定定位） ==================== -->
+    <!-- 头部区域用 <header>、导航用 <nav>
+         <header> 就是"页面的头部区域"、<nav> 就是"导航区域"。用这些
+         看名字就懂的标签，网页结构对浏览器、对对读代码的人都更清楚。
+         整条头部用 CSS 固定定位钉在窗口顶部，页面滚动时始终可见。 -->
+    <header class="dingbu">
+
+        <!-- 第一行：logo、网站名称、宣传语 -->
+        <div class="dingbu-shang">
+            <!-- clearfix 是干吗的：
+                 这一行里 logo、网站名、宣传语都用了 float，这些小东西
+                 一“飘”起来，外面的父盒子就量不出它们有多高、自己缩没了。
+                 给父盒子加上 class="clearfix"，高度就能重新撑起来，
+                 免得下面的导航栏顶上来。 -->
+            <div class="banxin clearfix">
+                <!-- 网站 logo：使用 images 目录下的 logo 图标 -->
+                <img class="logo" src="images/logotubiao.png" alt="金融知识科普网logo" width="58" height="58">
+                <!-- 网站名称：全站唯一的 h1（一个页面只应有一个 h1，表示页面主标题） -->
+                <h1 class="wangzhanming">金融知识科普网</h1>
+                <!-- 网站宣传语：让它靠右站，贴到最右边 -->
+                <p class="xuanchuanyu">普及金融知识 · 提升金融素养 · 防范金融风险</p>
+            </div>
+        </div>
+
+        <!-- 第二行：主导航栏，包含全部 15 个页面的链接。
+             当前页面对应的菜单项由本页 JavaScript 自动加高亮类，HTML 里不用手写 -->
+        <nav class="daohang">
+            <!-- 外层再套一个版心，让 15 个菜单项和下面正文保持左右对齐 -->
+            <div class="banxin clearfix">
+                <!-- 导航就是一串链接，用 <ul><li> 的清单来装最顺手；
+                     每个 <li> 加上 float: left 之后，就从竖着排变成横向一行。 -->
+                <ul class="clearfix">
+                    <li><a href="shouye.html">首页</a></li>
+                    <li><a href="jinrongchangshi.html">金融常识</a></li>
+                    <li><a href="chuxulicai.html">储蓄理财</a></li>
+                    <li><a href="xinyongka.html">信用卡</a></li>
+                    <li><a href="daikuan.html">贷款</a></li>
+                    <li><a href="baoxian.html">保险</a></li>
+                    <li><a href="jijin.html">基金</a></li>
+                    <li><a href="gupiao.html">股票</a></li>
+                    <li><a href="zhaiquan.html">债券</a></li>
+                    <li><a href="waihui.html">外汇</a></li>
+                    <li><a href="fengxianfangfan.html">风险防范</a></li>
+                    <li><a href="zhengxin.html">个人征信</a></li>
+                    <li><a href="shuzihuobi.html">数字货币</a></li>
+                    <li><a href="jinrongfagui.html">金融法规</a></li>
+                    <li><a href="guanyuwomen.html">关于我们</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- ==================== 页面主体 ==================== -->
+    <!-- main 把这一页最要紧的内容圈起来，一个页面只放一个。这一页的结构和其它知识页一样：上面一条横幅，左边一大块正文，右边一条边栏。 -->
+    <main>
+
+        <!-- ---------- 页面横幅 ---------- -->
+        <section class="yemiantou">
+            <div class="banxin">
+                <h1>债券知识</h1>
+                <p>把钱借出去，换取一份事先约定的利息</p>
+                <div class="mianbaoxie">
+                    <a href="shouye.html">首页</a> &gt; 债券知识
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- 内容区：要素卡 + 通栏正文 + 试算条 + 底部通栏 ---------- -->
+        <!-- 本页不分左右栏。最上面三张卡把债券的三个关键数摆出来，
+             中间正文通栏铺开（本页有两张对比表，宽着才看得清），
+             下面是一条试算器和一条通栏的提示带。 -->
+        <div class="neirong">
+
+            <!-- ---------- 三张要素卡 ---------- -->
+            <div class="banxin">
+                <div class="yaosu-dai clearfix">
+
+                    <div class="yaosu-ka">
+                        <span>100 元</span>
+                        <h3>面值</h3>
+                        <p>一张债券票面上标的钱，到期要还的就是这个数。</p>
+                    </div>
+
+                    <div class="yaosu-ka">
+                        <span>按面值算</span>
+                        <h3>票面利率</h3>
+                        <p>利息 = 面值 × 票面利率，和你的买入价格没有关系。</p>
+                    </div>
+
+                    <div class="yaosu-ka">
+                        <span>越久越高</span>
+                        <h3>期限</h3>
+                        <p>钱借出去得越久，不确定越大，给的利率一般也越高。</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ---------- 通栏正文 ---------- -->
+            <div class="banxin">
+                <article class="zhuneirong tonglan">                    <!-- 第一小节：一段图配一段字 -->
+                    <!-- .tuwen 就是“图在左边、字绕到右边”的排版：图片让它靠左横着排，文字自然就流到图片右边去了；这一行末尾的 clearfix 负责把飘起来的图片重新管住，别让下面的内容接不上。 -->
+                    <h2 class="tongyibiaoti">一、什么是债券</h2>
+                    <div class="tuwen clearfix">
+                        <img src="images/zhaiquan-gainian.jpg" alt="债券基本概念示意图" width="240" height="149">
+                        <p>债券是一种<strong>债权债务凭证</strong>。发行债券的一方（政府、金融机构或企业）向购买债券的投资者借了一笔钱，并承诺在约定的时间按约定的利率支付利息、到期归还本金。对投资者来说，买债券就相当于把钱借出去，赚的是利息。</p>
+                        <p>和存款相比，债券可以在市场上买卖，价格会随市场利率变化而波动；和股票相比，债券的收益相对确定，持有到期能拿回本金，只有在发行方违约时才会损失本金。所以债券通常被看作风险介于存款和股票之间的投资品种。</p>
+                    </div>
+
+                    <!-- 第二小节 -->
+                    <!-- 第一张表格：按“谁来发行”把债券分成几类。上面一排是表头，下面若干行一行一类。 -->
+                    <h2 class="tongyibiaoti">二、债券的分类</h2>
+                    <div class="zhengwen">
+                        <p>按发行主体划分，是债券最常用的分类方式，因为发行主体直接决定了债券的信用等级和利率高低。</p>
+                    </div>
+                    <table class="biaoge">
+                        <caption>表 1　按发行主体划分的债券类型</caption>
+                        <thead>
+                            <tr>
+                                <th>债券类型</th>
+                                <th>发行主体</th>
+                                <th>信用等级</th>
+                                <th>主要特点</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="biaoge-zhong">国债</td>
+                                <td>国家财政部</td>
+                                <td>最高</td>
+                                <td>以国家信用作担保，被称为“无风险债券”，利率在各类债券中最低</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">地方政府债券</td>
+                                <td>省级政府</td>
+                                <td>很高</td>
+                                <td>以地方财政收入作还款来源，利率略高于国债，多用于地方基础设施建设</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">金融债券</td>
+                                <td>银行等金融机构</td>
+                                <td>较高</td>
+                                <td>由政策性银行、商业银行发行，信用等级较高，利率高于国债</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">企业债券／公司债券</td>
+                                <td>企业（公司）</td>
+                                <td>视企业资质而定</td>
+                                <td>利率最高，但信用风险也最大，需要关注发行企业的偿债能力</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="zhengwen">
+                        <p>除了按发行主体划分，还可以按付息方式分为<strong>附息债券</strong>（按期支付利息）和<strong>贴现债券</strong>（以低于面值的价格买入，到期按面值兑付，差价就是利息）；按是否能转成股票分为普通债券和<strong>可转换债券</strong>。</p>
+                    </div>
+
+                    <!-- 第三小节 -->
+                    <!-- 用 dl/dt/dd 这种“一个词 + 一段解释”成对出现的列表，来讲债券的几个基本要素，看着整整齐齐。 -->
+                    <h2 class="tongyibiaoti">三、债券的基本要素</h2>
+                    <div class="zhengwen">
+                        <p>任何一张债券，都可以用下面几个要素把它说清楚。看债券产品时，重点也是看这几项。</p>
+                    </div>
+                    <dl class="shuyu-dingyi">
+                        <dt>面值</dt>
+                        <dd>债券票面上标明的金额，也就是发行方到期必须偿还的本金。我国债券的面值通常是每张 100 元。</dd>
+                        <dt>票面利率</dt>
+                        <dd>发行时约定的利率，决定每期支付多少利息。利息 = 面值 × 票面利率，注意这个利息是按面值算的，与你的买入价格无关。</dd>
+                        <dt>期限</dt>
+                        <dd>从发行日到到期日的时长，也就是这笔钱要借出去多久。期限越长，不确定性越大，利率一般也越高。</dd>
+                        <dt>付息方式</dt>
+                        <dd>约定利息怎么给：到期一次还本付息，还是每年（每半年）定期付息。定期付息可以让投资者更早拿到现金流。</dd>
+                        <dt>发行价格</dt>
+                        <dd>债券实际卖给你的价格。可以等于面值（平价发行）、低于面值（折价发行）或高于面值（溢价发行）。</dd>
+                    </dl>
+
+                    <!-- 第四小节 -->
+                    <!-- 第二张表格：把债券和股票摆在一起，一列一列对着比。 -->
+                    <h2 class="tongyibiaoti">四、债券与股票的区别</h2>
+                    <div class="zhengwen">
+                        <p>债券和股票是企业最主要的两种融资方式，一个是“借钱”，一个是“入股”，由此带来一系列差别。</p>
+                    </div>
+                    <table class="biaoge">
+                        <caption>表 2　债券与股票的核心区别</caption>
+                        <thead>
+                            <tr>
+                                <th>对比项</th>
+                                <th>债券</th>
+                                <th>股票</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="biaoge-zhong">身份性质</td>
+                                <td>债权凭证，投资者是债权人</td>
+                                <td>所有权凭证，投资者是股东</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">收益来源</td>
+                                <td>按约定利率取得的利息</td>
+                                <td>公司分红和股价涨跌带来的差价</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">收益确定性</td>
+                                <td>较高，持有到期本息可预期</td>
+                                <td>不确定，随公司经营和市场行情波动</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">本金偿还顺序</td>
+                                <td>先于股东，公司清算时优先受偿</td>
+                                <td>最后受偿，公司破产时可能血本无归</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">参与经营</td>
+                                <td>无权参与公司经营管理</td>
+                                <td>可按持股比例参与表决</td>
+                            </tr>
+                            <tr>
+                                <td class="biaoge-zhong">风险水平</td>
+                                <td>较低（信用风险为主）</td>
+                                <td>较高（经营风险与市场风险叠加）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="zhengwen">
+                        <p>正因为债券的受偿顺序排在股票之前、收益又相对确定，它常常被用来<strong>平衡整个投资组合的波动</strong>。当股市下跌时，债券资产往往表现相对稳定，能起到缓冲作用。这就是“股债搭配”成为常见配置思路的原因。</p>
+                    </div>                </article>
+            </div>
+
+            <!-- ---------- 试算条 ---------- -->
+            <!-- 三个输入框横着排成一条，和别的页把试算器竖着塞进边栏不一样，
+                 看着更像一条工具条，占的地方也小。 -->
+            <div class="banxin">
+                <div class="suanqi suanqi-tiao">
+                        <h3>债券收益试算器</h3>
+
+                        <div class="suanqi-hang">
+                            <label for="mianzhi">债券面值（元／张）</label>
+                            <input class="suanqi-shuru" id="mianzhi" type="text" value="100">
+                        </div>
+
+                        <div class="suanqi-hang">
+                            <label for="piaomianlilv">票面利率（%）</label>
+                            <input class="suanqi-shuru" id="piaomianlilv" type="text" value="3.0">
+                        </div>
+
+                        <div class="suanqi-hang">
+                            <label for="mairujiage">买入价格（元／张）</label>
+                            <input class="suanqi-shuru" id="mairujiage" type="text" value="100">
+                        </div>
+
+                        <div class="suanqi-hang">
+                            <label for="chiyounianxian">持有年限（年）</label>
+                            <input class="suanqi-shuru" id="chiyounianxian" type="text" value="3">
+                        </div>
+
+                        <button class="suanqi-anniu" id="zhaiquananniu" type="button">开始试算</button>
+
+                        <!-- 结果区分成五块并排：每年利息、利息总额、到期总收益、总收益率、折合年化。
+                             五块横着铺满整行，比原来竖着五条、右边空一大片要整齐得多。
+                             这里填的是默认那组数据的答案，一点按钮 JS 会重算后覆盖掉。 -->
+                        <div class="suanqi-jieguo" id="zhaiquanjieguo">
+                            <div class="jieguo-kuai">
+                                <span>每年利息</span>
+                                <strong>3.00</strong>
+                                <em>元</em>
+                            </div>
+                            <div class="jieguo-kuai">
+                                <span>利息总额</span>
+                                <strong>9.00</strong>
+                                <em>元</em>
+                            </div>
+                            <div class="jieguo-kuai">
+                                <span>到期总收益</span>
+                                <strong>9.00</strong>
+                                <em>元</em>
+                            </div>
+                            <div class="jieguo-kuai">
+                                <span>总收益率</span>
+                                <strong>9.00</strong>
+                                <em>%</em>
+                            </div>
+                            <div class="jieguo-kuai">
+                                <span>折合年化</span>
+                                <strong>3.00</strong>
+                                <em>%</em>
+                            </div>
+                        </div>
+                </div>
+            </div>
+
+            <!-- ---------- 底部的推荐条和提示带 ---------- -->
+            <div class="banxin">
+
+                <div class="cebian-ka tuijian-tiao">
+                        <h3>相关知识点推荐</h3>
+                        <ul class="cebian-liebiao">
+                            <li><a href="jijin.html">基金知识：债券基金投的什么</a></li>
+                            <li><a href="gupiao.html">股票知识：股债如何搭配</a></li>
+                            <li><a href="chuxulicai.html">储蓄理财：和定期存款比一比</a></li>
+                            <li><a href="jinrongfagui.html">金融法规：存款保险制度</a></li>
+                        </ul>
+                    </div>
+
+                <!-- 提示带：提醒一句"利率一涨，债券价格就跌" -->
+
+                <div class="cebian-tishi tishi-dai">
+                        <h3>利率一涨，债券价格就跌</h3>
+                        <p>债券价格与市场利率<strong>反向变动</strong>：市场利率上升，已发行债券的吸引力下降，价格随之下跌。所以买长期债券，也要承受利率波动带来的价格风险。</p>
+                    </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <!-- 页脚用 <footer>
+         <footer> 就是"页面的页脚区域"，放的是版权、联系方式、辅助链接
+         这类每个页面都有的收尾内容，比用 <div> 更清楚。 -->
+    <footer class="yejiao">
+        <div class="banxin">
+
+            <!-- 页脚三栏内容：三个栏目各占 1/3、都靠左站，排成一行三列 -->
+            <div class="clearfix">
+
+                <!-- 第一栏：基础知识（放基础类栏目的快捷入口） -->
+                <div class="yefoot-lie">
+                    <h3>基础知识</h3>
+                    <a href="jinrongchangshi.html">金融常识</a>
+                    <a href="chuxulicai.html">储蓄与理财</a>
+                    <a href="xinyongka.html">信用卡知识</a>
+                    <a href="daikuan.html">贷款知识</a>
+                    <a href="baoxian.html">保险知识</a>
+                </div>
+
+                <!-- 第二栏：投资与防范（放投资类和风险防范栏目的入口） -->
+                <div class="yefoot-lie">
+                    <h3>投资与防范</h3>
+                    <a href="jijin.html">基金知识</a>
+                    <a href="gupiao.html">股票知识</a>
+                    <a href="zhaiquan.html">债券知识</a>
+                    <a href="waihui.html">外汇知识</a>
+                    <a href="fengxianfangfan.html">金融风险防范</a>
+                </div>
+
+                <!-- 第三栏：关于本站（放制作信息） -->
+                <div class="yefoot-lie">
+                    <h3>关于本站</h3>
+                    <p>制作人：赵志浩</p>
+                    <p>指导教师：刘志静</p>
+                    <p>石家庄邮电职业技术学院</p>
+                    <p>计算机应用技术（金融信息技术方向）</p>
+                </div>
+
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="banquan">
+                <p>版权所有 &copy; 2026 金融知识科普网　赵志浩保留所有权利</p>
+                <p>本站内容仅用于金融知识普及与教学演示，部分数据有所偏差。</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 引入本页脚本（相对路径）：本页全部 JavaScript 都集中在这一个文件里 -->
+    <script src="js/zhaiquan.js"></script>
+
+</body>
+
+</html>
